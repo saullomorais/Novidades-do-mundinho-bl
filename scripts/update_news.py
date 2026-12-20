@@ -58,11 +58,14 @@ CREATOR_HANDLES = [
     "Marthaoliver_", "Lucassenna.bfbl", "Mayasanax", "Tathianahoffmanbls",
     "Milaasantana_", "Tayalvarenga", "Nennyandwatch",
 ]
-# Busca individual por cada perfil indicado, sem presumir que todos usem a mesma rede.
-QUERIES.extend(
-    (f'"{handle}" (BL OR "Boys Love" OR "série BL" OR "Thai BL" OR dorama)', "BRASIL", "CRIADORES BRASIL")
-    for handle in CREATOR_HANDLES
-)
+# Busca individual por cada perfil indicado nas duas plataformas informadas.
+# A indexação pública varia: estas consultas encontram apenas posts/páginas que os buscadores conseguem indexar.
+for handle in CREATOR_HANDLES:
+    QUERIES.extend([
+        (f'"{handle}" (BL OR "Boys Love" OR "série BL" OR dorama OR vídeo OR entrevista)', "BRASIL", "CRIADORES BRASIL"),
+        (f'site:instagram.com "{handle}" (BL OR vídeo OR reels OR publicação)', "BRASIL", "CRIADORES BRASIL"),
+        (f'site:tiktok.com "{handle}" (BL OR vídeo OR TikTok)', "BRASIL", "CRIADORES BRASIL"),
+    ])
 
 DIRECT_FEEDS = [
     ("https://mikothai.com/category/boys-love/feed/", "TAILÂNDIA", "BL", "MiKO News"),
