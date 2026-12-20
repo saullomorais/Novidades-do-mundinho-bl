@@ -41,7 +41,7 @@ def fetch_text(url):
         raw = response.read().decode("utf-8", "replace")
     parser = TextExtractor()
     parser.feed(raw)
-    return " | ".join(parser.parts)
+    return parser.parts
 
 def country_near(text):
     low = text.lower()
@@ -50,46 +50,47 @@ def country_near(text):
             return value
     return ""
 
-def parse_matcha(text):
+def parse_matcha(parts):
     results = []
-    pattern = re.compile(
-        r"([^|]{2,140}?)\\s+"
-        r"(January|February|March|April|May|June|July|August|September|October|November|December)"
-        r"\\s+(\\d{1,2}),\\s*(\\d{4})",
+    date_pattern = re.compile(
+        r"(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(\\d{1,2}),\\s*(\\d{4})",
         re.I
     )
-    for match in pattern.finditer(text):
-        title = re.sub(r"^[^|]*\\|\\s*", "", match.group(1)).strip(" |•-")
-        context = text[match.end():match.end()+100]
-        country = country_near(context)
-        if not country:
-            country = country_near(match.group(1))
-        if not title or not country:
+    for index, part in enumerate(parts):
+        match = date_pattern.search(part)
+        if not match:
             continue
+        title = part[:match.start()].strip(" |•-") or (parts[index-1] if index else "")
+        context = " ".join(parts[index+1:index+5])
+        country = country_near(context) or country_near(part)
         try:
-            release = date(int(match.group(4)), MONTHS[match.group(2).lower()], int(match.group(3)))
+            release = date(int(match.group(3)), MONTHS[match.group(1).lower()], int(match.group(2)))
         except ValueError:
-            continue
-        results.append((title, country, release))
-    return results
-
-def parse_dramabl(text):
-    results = []
-    pattern = re.compile(
-        r"([^|]{2,140}?)\\s+(Thailand|China|Japan|South Korea|Taiwan|Philippines)"
-        r"\\s+(?:Data de estreia|Starts|Premieres)\\s+"
-        r"(\\d{1,2})\\s+(?:de\\s+)?([A-Za-zÀ-ÿ]+)\\s+(?:de\\s+)?(\\d{4})",
-        re.I
-    )
-    for match in pattern.finditer(text):
-        title = match.group(1).strip(" |•-")
-        country = COUNTRIES.get(match.group(2).lower(), "")
-        try:
-            release = date(int(match.group(5)), MONTHS[match.group(4).lower()], int(match.group(3)))
-        except (ValueError, KeyError):
             continue
         if title and country:
             results.append((title, country, release))
+    return results
+
+def parse_dramabl(parts):
+    results = []
+    pattern = re.compile(
+        r"(?:Data de estreia|Starts|Premieres)\\s+(\\d{1,2})\\s+(?:de\\s+)?([A-Za-zÀ-ÿ]+)\\s+(?:de\\s+)?(\\d{4})",
+        re.I
+    )
+    for index, part in enumerate(parts):
+        match = pattern.search(part)
+        if not match:
+            continue
+        context = " ".join(parts[max(0,index-4):index+3])
+        country = country_near(context)
+        title = parts[max(0,index-2)].strip(" |•-") if index else ""
+        if not title or not country:
+            continue
+        try:
+            release = date(int(match.group(3)), MONTHS[match.group(2).lower()], int(match.group(1)))
+        except (ValueError, KeyError):
+            continue
+        results.append((title, country, release))
     return results
 
 def clean_title(value):
@@ -131,7 +132,7 @@ def main():
         return
 
     titles = sorted(found.values(), key=lambda item: (item["date"], item["title"].lower()))
-    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
+    if not titles:\n        print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")\n        return\n\n    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
     OUT.write_text(json.dumps({
         "updatedAt": datetime.now().astimezone().isoformat(),
         "note": previous_note,
