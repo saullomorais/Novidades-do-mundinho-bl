@@ -1,6 +1,11 @@
 name: Atualizar notícias do Mundinho BL
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_news.py"
+      - ".github/workflows/update-news.yml"
   schedule:
     - cron: "0 */3 * * *"
   workflow_dispatch:
