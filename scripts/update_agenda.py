@@ -31,7 +31,7 @@ class TextExtractor(HTMLParser):
         super().__init__()
         self.parts = []
     def handle_data(self, data):
-        value = re.sub(r"\\s+", " ", html.unescape(data)).strip()
+        value = re.sub(r"\s+", " ", html.unescape(data)).strip()
         if value:
             self.parts.append(value)
 
@@ -53,7 +53,7 @@ def country_near(text):
 def parse_matcha(parts):
     results = []
     date_pattern = re.compile(
-        r"(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(\\d{1,2}),\\s*(\\d{4})",
+        r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(\d{4})",
         re.I
     )
     for index, part in enumerate(parts):
@@ -74,7 +74,7 @@ def parse_matcha(parts):
 def parse_dramabl(parts):
     results = []
     pattern = re.compile(
-        r"(?:Data de estreia|Starts|Premieres)\\s+(\\d{1,2})\\s+(?:de\\s+)?([A-Za-zÀ-ÿ]+)\\s+(?:de\\s+)?(\\d{4})",
+        r"(?:Data de estreia|Starts|Premieres)\s+(\d{1,2})\s+(?:de\s+)?([A-Za-zÀ-ÿ]+)\s+(?:de\s+)?(\d{4})",
         re.I
     )
     for index, part in enumerate(parts):
@@ -94,8 +94,8 @@ def parse_dramabl(parts):
     return results
 
 def clean_title(value):
-    value = re.sub(r"\\s+", " ", value).strip(" |•-")
-    value = re.sub(r"\\s*\\[[^]]*\\]$", "", value)
+    value = re.sub(r"\s+", " ", value).strip(" |•-")
+    value = re.sub(r"\s*\[[^]]*\]$", "", value)
     return value[:160]
 
 def main():
@@ -112,7 +112,7 @@ def main():
                 if release < today or not title:
                     continue
                 # Keep only series-level premieres, not episode calendar entries.
-                if re.search(r"episode\\s*\\d|episódio\\s*\\d|season\\s*\\d", title, re.I):
+                if re.search(r"episode\s*\d|episódio\s*\d|season\s*\d", title, re.I):
                     continue
                 key = (re.sub(r"[^a-z0-9]", "", title.lower()), release.isoformat())
                 found.setdefault(key, {
@@ -132,7 +132,9 @@ def main():
         return
 
     titles = sorted(found.values(), key=lambda item: (item["date"], item["title"].lower()))
-    if not titles:\n        print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")\n        return\n\n    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
+    if not titles:
+        print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")
+        return\n\n    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
     OUT.write_text(json.dumps({
         "updatedAt": datetime.now().astimezone().isoformat(),
         "note": previous_note,
