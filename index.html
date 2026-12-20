@@ -53,6 +53,92 @@
 @media(max-width:800px){.nominee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.nominee-grid{grid-template-columns:1fr 1fr}.nominee-photo{height:120px}}
 
+
+/* NOVA IDENTIDADE VISUAL · AZUL + ROXO · REVISTA BL */
+:root{
+ --ink:#171b3b;--muted:#69708f;--pink:#b8b8ff;--rose:#6558d9;
+ --lilac:#c9c5ff;--paper:#f7f8ff;--line:#e3e5fa;--wine:#4437a8;
+ --blue:#3158d8;--purple:#7652d8;--electric:#8c78ff;--ice:#e8edff;
+}
+body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radial-gradient(ellipse at 92% 12%,#f0eaff 0,transparent 28%),var(--paper);color:var(--ink)}
+.topline{background:linear-gradient(90deg,#253b9c,#5137b4 52%,#7652d8);letter-spacing:.16em}
+.masthead{position:relative;padding:34px 0 26px;border-bottom:1px solid #dfe2fa}
+.masthead:before,.masthead:after{position:absolute;top:35px;color:#8b82e8;font-size:25px;opacity:.75}
+.masthead:before{content:"✦ ♡";left:3%}.masthead:after{content:"♡ ✧";right:3%}
+.eyebrow{color:#6558d9;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.22em}
+.brand{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:900;letter-spacing:-.075em;color:#20265b}
+.brand span{background:linear-gradient(100deg,#3158d8,#7652d8 70%,#9a68dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:#73789b;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:13px}
+.nav{position:sticky;top:0;z-index:20;background:#f9f9ffed;backdrop-filter:blur(14px);border-bottom:1px solid #e1e4fa;box-shadow:0 5px 18px #303b8b0a}
+.nav a{transition:color .18s,transform .18s}.nav a:hover{color:#6558d9;transform:translateY(-1px)}
+.hero{padding:38px 0}
+.hero-main{min-height:410px;border-radius:22px;background:radial-gradient(circle at 80% 18%,#a9a2ff55 0 13%,transparent 14%),linear-gradient(135deg,#1d347f 0%,#344fc0 46%,#744bd0 100%);box-shadow:0 22px 55px #3544a52b}
+.hero-main:before{content:"♡  BL LOVE  ✦";right:-5px;top:34px;font:900 clamp(38px,6vw,72px) Inter,system-ui,sans-serif;color:#ffffff18;letter-spacing:-.07em;transform:rotate(-9deg)}
+.hero-main:after{content:"✦";position:absolute;right:12%;bottom:20%;font-size:54px;color:#ffffff30}
+.hero-main .kicker{color:#dcdcff}
+.hero-main h2{font:900 clamp(36px,5vw,58px)/.99 Inter,system-ui,sans-serif;letter-spacing:-.06em;max-width:640px}
+.hero-main p{font-size:14px;line-height:1.75;max-width:490px}
+.side-card{border-radius:18px;background:linear-gradient(145deg,#e5eaff,#f5f2ff);border:1px solid #dce2ff;box-shadow:0 10px 26px #38479a0c}
+.side-card:nth-child(2){background:linear-gradient(145deg,#eee9ff,#e4edff);border-color:#e0dcff}
+.side-card h3{font:850 25px/1.08 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#252b68}
+.side-card p{color:#68709b}
+.pill{background:#fff;border:1px solid #d9ddff;color:#5146b7;border-radius:999px}
+.section{padding:25px 0 46px}
+.section-head{border-bottom:1px solid #dfe2f7}
+.section-head h2{font:900 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#20265b}
+.section-head p{color:#7a80a2}
+.country-grid{gap:14px}
+.country{position:relative;border-radius:16px;background:linear-gradient(145deg,#fff,#f1f3ff);border:1px solid #e1e4fa;min-height:150px;overflow:hidden}
+.country:after{content:"♡";position:absolute;right:13px;bottom:-13px;font-size:58px;color:#7168db12}
+.country:hover{box-shadow:0 15px 30px #3e4da51a;border-color:#c7cbfa}
+.country small,.label{color:#6558d9}
+.country h3{font:850 22px Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#252b68}
+.feature{border-radius:17px;overflow:hidden;border:1px solid #e0e3f8;box-shadow:0 8px 24px #34418b0a}
+.feature-art{height:165px;background:radial-gradient(circle at 80% 20%,#fff9 0 5%,transparent 6%),linear-gradient(135deg,#dce6ff,#c9c5ff 58%,#e9dcff);font:900 27px Inter,system-ui,sans-serif;letter-spacing:-.05em;color:#4d4eb0}
+.feature:nth-child(2) .feature-art{background:linear-gradient(135deg,#e7e2ff,#cddcff)}
+.feature:nth-child(3) .feature-art{background:linear-gradient(135deg,#d8e8ff,#e6ddff)}
+.feature-body h3,.news-content h3{font:850 20px/1.16 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#20265b}
+.feature-body p,.news-content p{color:#6c7394}
+.status{background:#edf0ff;color:#5146b7;border-radius:999px}
+.companies{gap:11px}
+.company{border-radius:12px;background:#fff;border:1px solid #e0e3f8;color:#343b83;font:800 14px Inter,system-ui,sans-serif;box-shadow:0 5px 14px #343b8308}
+.tpop{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 95% 5%,#8c78ff55 0 16%,transparent 17%),linear-gradient(120deg,#1c2f78,#3f43a9 55%,#6743b8);box-shadow:0 18px 42px #303d9b24}
+.tpop:after{content:"♡  ✦  ♡";position:absolute;right:20px;bottom:8px;font-size:35px;color:#ffffff18;letter-spacing:.18em}
+.tpop h2{font:900 35px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.055em}
+.tpop p{color:#e1e4ff}
+.tpop .pill{background:#ffffff1c;color:#fff;border-color:#ffffff38}
+.tpop-list span{border-radius:10px;background:#ffffff12;border-color:#ffffff25}
+.footer{background:linear-gradient(110deg,#18265f,#342b88 58%,#56349e)}
+.footer h2{font:900 26px Inter,system-ui,sans-serif;letter-spacing:-.04em}
+.footer a{color:#d8d8ff}
+.news-card{border-radius:17px;overflow:hidden;border-color:#e0e3f8;box-shadow:0 8px 24px #34418b0a;transition:transform .2s,box-shadow .2s}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #34418b18}
+.news-image{background:linear-gradient(135deg,#dce6ff,#c9c5ff 58%,#e9dcff);color:#4d4eb0;font:900 23px Inter,system-ui,sans-serif}
+.news-content h3{font-size:19px}
+.news-source{color:#5a50c5;border-top-color:#e8e9fb}
+.search input,.agenda-tools select,.awards-toolbar select{border:1px solid #dfe2f8;border-radius:10px;background:#fff;color:#20265b}
+.search button{background:linear-gradient(100deg,#3158d8,#6948c6);border-radius:10px}
+.notice,.agenda-note,.awards-intro{background:#eef0ff;border-color:#7770df;color:#535b91;border-radius:12px}
+.agenda-card{border:1px solid #e0e3f8;border-radius:15px;box-shadow:0 7px 20px #34418b09}
+.agenda-poster{border-radius:10px;background:linear-gradient(145deg,#dce6ff,#c9c5ff 55%,#e9dcff);color:#4545a4}
+.agenda-country,.agenda-source,.agenda-date{color:#5c53c6}
+.agenda-empty,.news-empty{border-radius:14px;border-color:#c9cdf4;background:#f0f1ff;color:#626a96}
+.awards-intro{border:1px solid #dfe2fa}
+.award-category{border:1px solid #e0e3f8;border-radius:16px;box-shadow:0 7px 22px #34418b09}
+.award-category h3{font:850 22px Inter,system-ui,sans-serif;color:#252b68}
+.nominee-card{border-color:#e0e3f8;border-radius:12px;overflow:hidden}
+.nominee-photo{background:linear-gradient(135deg,#dce6ff,#c9c5ff 58%,#e9dcff);color:#4d4eb0}
+.vote-button{background:linear-gradient(100deg,#3158d8,#6948c6);border-radius:8px}
+.critic-result{background:linear-gradient(110deg,#eef0ff,#f1eaff);border:1px solid #dfe2fa;border-radius:13px}
+.award-message{background:#eef0ff;border-color:#c9cdf4;color:#535b91;border-radius:12px}
+@media(max-width:760px){
+ .masthead:before{left:0}.masthead:after{right:0}
+ .hero{padding:25px 0}.hero-main{min-height:350px;border-radius:18px}
+ .side-card{border-radius:14px}
+ .section-head h2{font-size:27px}
+ .tpop{border-radius:18px}
+}
+
 </style>
 </head>
 <body>
