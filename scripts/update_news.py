@@ -47,7 +47,7 @@ OUT = Path("news.json")
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 def get_text(node, names):
     for name in names:
@@ -72,7 +72,7 @@ def image_for(item):
             if url.startswith("https://") and ("image" in node.attrib.get("type", "") or any(x in url.lower() for x in (".jpg", ".jpeg", ".png", ".webp"))):
                 return url
     desc = get_text(item, ["description"])
-    match = re.search(r'<img[^>]+src=["\\']([^"\\']+)', desc, re.I)
+    match = re.search(r"""<img[^>]+src=["']([^"']+)""", desc, re.I)
     return match.group(1) if match and match.group(1).startswith("https://") else ""
 
 def fetch(query, country, category):
