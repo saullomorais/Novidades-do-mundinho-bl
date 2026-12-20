@@ -16,6 +16,10 @@ QUERIES = [
     ('"Chinese BL" OR danmei drama OR 耽美剧', "CHINA", "BL"),
     ('"Taiwanese BL" OR "Taiwan BL"', "TAIWAN", "BL"),
     ('"Thai T-Pop" OR TPOP Thailand', "TAILÂNDIA", "T-POP"),
+    ('("criador de conteúdo BL" OR "criadores BL" OR "influenciador BL" OR "youtuber BL" OR "tiktoker BL") Brasil', "BRASIL", "CRIADORES BRASIL"),
+    ('("Boys Love" OR "séries BL" OR "comunidade BL") (criador OR influenciador OR youtuber OR tiktoker OR podcast) Brasil', "BRASIL", "CRIADORES BRASIL"),
+    ('site:instagram.com ("criador BL" OR "criadora BL" OR "influenciador BL") Brasil', "BRASIL", "CRIADORES BRASIL"),
+    ('site:youtube.com ("BL brasileiro" OR "Boys Love Brasil") (criador OR canal OR entrevista)', "BRASIL", "CRIADORES BRASIL"),
     ('site:cha-pop.com (T-Pop OR comeback OR single OR concert OR fancon OR "music video")', "TAILÂNDIA", "T-POP"),
     ('site:allpopth.com T-POP (boy group OR girl group OR single OR comeback OR concert)', "TAILÂNDIA", "T-POP"),
     ('Thailand T-Pop new single OR music video OR comeback OR debut', "TAILÂNDIA", "T-POP"),
@@ -67,7 +71,8 @@ BL_TERMS = (
     "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
     "copy a bangkok", "kongthup", "motive village", "gagaoolala",
     "strongberry", "w-story", "tai lai", "mflow entertainment",
-    "t-pop", "tpop", "t-pop thailand", "thai pop", "fan concert", "fancon", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
+    "t-pop", "tpop", "t-pop thailand", "thai pop",
+    "boys love", "boy love", "série bl", "séries bl", "bl brasileiro", "criador de conteúdo", "criadores bl", "influenciador", "youtuber", "tiktoker", "podcast", "fan concert", "fancon", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
 )
 
 def clean(value):
@@ -122,6 +127,10 @@ def translate_to_portuguese(text):
 
 def is_relevant(title, summary, category):
     text = (title + " " + summary).lower()
+    if category == "CRIADORES BRASIL":
+        has_bl = any(term in text for term in ("boys love", "boy love", "bl brasileiro", "série bl", "séries bl", "comunidade bl", "yaoi", "danmei", "bl creator"))
+        has_creator = any(term in text for term in ("criador", "criadora", "influenciador", "influenciadora", "youtuber", "tiktoker", "podcast", "creator", "canal"))
+        return has_bl and has_creator
     if any(term in text for term in BL_TERMS):
         return True
     if category == "REDES SOCIAIS":
