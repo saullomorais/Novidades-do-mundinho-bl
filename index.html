@@ -350,6 +350,14 @@ async function loadAgenda(){
     if(!response.ok) throw new Error('Agenda indisponível');
     const data=await response.json();
     allAgenda=Array.isArray(data.titles)?data.titles:[];
+    const monthNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const selectedMonth=agendaMonth.value;
+    const months=[...new Set(allAgenda.map(item=>String(item.date||'').slice(0,7)).filter(value=>/^\\d{4}-\\d{2}$/.test(value)))].sort();
+    agendaMonth.innerHTML='<option value="">Todos os meses</option>'+months.map(value=>{
+      const [year,month]=value.split('-');
+      return '<option value="'+value+'">'+monthNames[Number(month)-1]+' '+year+'</option>';
+    }).join('');
+    if(months.includes(selectedMonth))agendaMonth.value=selectedMonth;
     renderAgenda();
     if(data.note) document.getElementById('agendaNote').textContent=data.note+' Confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.';
   }catch(error){agendaList.innerHTML='<div class="agenda-empty">Não foi possível carregar a agenda agora. Tente novamente mais tarde.</div>';console.warn(error);}
