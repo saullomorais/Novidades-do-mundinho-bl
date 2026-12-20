@@ -30,6 +30,16 @@ jobs:
           python-version: "3.12"
       - name: Validar sintaxe dos atualizadores
         run: python -m py_compile scripts/update_news.py scripts/update_agenda.py
+      - name: Validar JavaScript do portal
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script[^>]*>([\\s\\S]*?)</script>", html, re.I)
+          Path("/tmp/portal.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/portal.js
       - name: Buscar notícias nos feeds
         run: python scripts/update_news.py
       - name: Atualizar agenda de lançamentos BL
