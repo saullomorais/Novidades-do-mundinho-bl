@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20",
-  "note": "Datas reunidas de calendários especializados e páginas de acompanhamento. Podem mudar; confira sempre o canal oficial da produção ou plataforma da sua região.",
+  "updatedAt": "2026-12-20T17:47:00.369826+00:00",
+  "note": "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais.",
   "titles": [
     {
       "title": "Decade of Devotion",
@@ -11,12 +11,20 @@
       "sourceName": "Matcha & Meow"
     },
     {
+      "title": "One’s Way Home",
+      "country": "China",
+      "date": "2026-12-24",
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
+    },
+    {
       "title": "Love Warriors",
       "country": "China",
       "date": "2026-12-25",
-      "platform": "GagaOOLala",
-      "source": "https://blglflix.com/news/new-bl-gl-series-december-2026/",
-      "sourceName": "BLGLFlix"
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
     },
     {
       "title": "New Born",
@@ -31,13 +39,29 @@
       "country": "Coreia do Sul",
       "date": "2026-12-30",
       "platform": "A confirmar",
-      "source": "https://www.dramabl.com/dramas/upcoming/",
-      "sourceName": "DramaBL"
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
     },
     {
       "title": "Redoing My Youth in Another World",
       "country": "Japão",
       "date": "2027-01-03",
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
+    },
+    {
+      "title": "Echinana",
+      "country": "Japão",
+      "date": "2027-01-04",
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
+    },
+    {
+      "title": "Aoharu Once More",
+      "country": "Japão",
+      "date": "2027-01-07",
       "platform": "A confirmar",
       "source": "https://matchaandmeow.com/upcoming-bl-series/",
       "sourceName": "Matcha & Meow"
@@ -94,6 +118,14 @@
       "title": "Karasugaoka Don’t Be Shy!!",
       "country": "Japão",
       "date": "2027-02-04",
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow"
+    },
+    {
+      "title": "I Joined a Group I Wasn’t Close With on a School Trip THE MOVIE -Graduation Trip",
+      "country": "Japão",
+      "date": "2027-03-26",
       "platform": "A confirmar",
       "source": "https://matchaandmeow.com/upcoming-bl-series/",
       "sourceName": "Matcha & Meow"
