@@ -126,7 +126,7 @@ def parse_feed(xml_bytes, country, category, default_source):
         title = clean(get_text(item, ["title"]))
         desc = clean(get_text(item, ["description", "{http://purl.org/rss/1.0/modules/content/}encoded"]))
         link = get_text(item, ["link"])
-        if not title or not link or not is_relevant(title, desc, category):
+        if not title or not link or (default_source not in ("MiKO News", "Boys Love Insider") and not is_relevant(title, desc, category)):
             continue
         source = clean(get_text(item, ["source"])) or default_source
         results.append({
@@ -169,14 +169,15 @@ def main():
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
     for article in articles:
-        combined = article["title"] + "\n\n" + article["summary"]
+        separator = " [MUNDINHO_BL_SEPARATOR] "
+        combined = article["title"] + separator + article["summary"]
         translated = translate_to_portuguese(combined)
-        if "\n\n" in translated:
-            article["title"], article["summary"] = translated.split("\n\n", 1)
+        if separator in translated:
+            article["title"], article["summary"] = translated.split(separator, 1)
         else:
-            article["title"] = translated
-            article["summary"] = ""
-        article["translationStatus"] = "translated" if translated != combined or not re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", combined) else "fallback"
+            article["title"] = translate_to_portuguese(article["title"])
+            article["summary"] = translate_to_portuguese(article["summary"]) if article["summary"] else ""
+        article["translationStatus"] = "translated" if not re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["title"] + article["summary"]) else "fallback"
         time.sleep(0.12)
 
     OUT.write_text(json.dumps({
