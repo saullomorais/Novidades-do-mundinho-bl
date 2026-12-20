@@ -134,7 +134,9 @@ def main():
     titles = sorted(found.values(), key=lambda item: (item["date"], item["title"].lower()))
     if not titles:
         print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")
-        return\n\n    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
+        return
+
+    previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
     OUT.write_text(json.dumps({
         "updatedAt": datetime.now().astimezone().isoformat(),
         "note": previous_note,
