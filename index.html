@@ -172,6 +172,16 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .tpop-empty{grid-column:1/-1;padding:22px;border:1px dashed #c9cdf4;border-radius:13px;background:#f0f1ff;color:#68709b;font-size:12px;text-align:center}
 @media(max-width:760px){.tpop{grid-template-columns:1fr}.tpop-cover{min-height:210px}.tpop-editorial{grid-template-columns:1fr}.tpop-news-grid{grid-template-columns:1fr}.tpop-section-head h3{font-size:23px}}
 
+/* EDITORIA CREATORS BL BRASIL */
+.creators-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:30px;border-radius:22px;color:#fff;background:radial-gradient(circle at 85% 12%,#a99aff55 0 13%,transparent 14%),linear-gradient(120deg,#1c347f,#3d4bb1 55%,#7650c9);box-shadow:0 18px 42px #303d9b20;overflow:hidden}
+.creators-kicker{font-size:10px;font-weight:900;letter-spacing:.2em;color:#d9dcff}
+.creators-banner h2{font:900 clamp(30px,4vw,43px)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;margin:12px 0}
+.creators-banner p{max-width:520px;color:#e6e8ff;font-size:14px;line-height:1.7}
+.creators-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.creators-tags span{font-size:10px;font-weight:800;padding:8px 10px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff14}
+.creators-cover{min-height:220px;padding:22px;border:1px solid #ffffff45;border-radius:16px;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;transform:rotate(1deg)}
+.creators-cover small{font-size:10px;letter-spacing:.2em;color:#dfe1ff;font-weight:900}.creators-cover strong{font:950 clamp(29px,4vw,48px)/.9 Inter,system-ui,sans-serif;letter-spacing:-.08em;margin:15px 0}.creators-cover span{font-size:9px;letter-spacing:.16em;color:#e4e5ff}
+.creators-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:26px 0 16px;padding-bottom:12px;border-bottom:1px solid #dfe2fa}.creators-heading h3{font:900 25px Inter,system-ui,sans-serif;color:#20265b;margin:7px 0 0;letter-spacing:-.04em}.creators-live{font-size:10px;font-weight:900;letter-spacing:.12em;color:#5c53c6}.creators-note{margin-top:16px;padding:13px 16px;border-radius:12px;background:#eef0ff;color:#626a96;font-size:11px;line-height:1.6}
+@media(max-width:760px){.creators-banner{grid-template-columns:1fr;padding:23px}.creators-cover{min-height:180px}.creators-heading{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -182,7 +192,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   <div class="tagline">Tudo o que acontece no nosso mundinho, em um só lugar.</div>
 </header>
 <nav class="nav" aria-label="Navegação principal">
-  <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#agenda">Agenda</a><a href="#premios">Premiações</a>
+  <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#agenda">Agenda</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
   <section class="hero">
@@ -311,6 +321,12 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="awards-toolbar"><label for="awardEdition">Edição:</label><select id="awardEdition"><option value="">Carregando premiações…</option></select></div>
     <div id="awardContent"><div class="award-message">Carregando as premiações… ♡</div></div>
   </section>
+<section class="section" id="creators">
+    <div class="creators-banner"><div><span class="creators-kicker">EDITORIA BRASILEIRA · BL</span><h2>Creators BL Brasil</h2><p>As novidades de quem cria, comenta e movimenta o universo Boys Love por aqui.</p><div class="creators-tags"><span>✦ Projetos</span><span>♡ Colaborações</span><span>▶ Vídeos e entrevistas</span><span>★ Eventos</span></div></div><div class="creators-cover"><small>BRASIL LOVES BL</small><strong>CREATORS<br>IN THE<br>SPOTLIGHT</strong><span>VOZES · COMUNIDADE · CULTURA</span></div></div>
+    <div class="creators-heading"><div><span class="label">Só conteúdo brasileiro</span><h3>Novidades dos criadores</h3></div><span class="creators-live">RADAR BRASIL ✦</span></div>
+    <div class="latest-grid" id="creatorsNews"><div class="news-empty"><strong>Preparando o radar brasileiro…</strong><p>As notícias sobre criadores de conteúdo BL do Brasil aparecerão aqui quando forem encontradas nas fontes monitoradas.</p></div></div>
+    <div class="creators-note">Esta editoria reúne notícias e publicações públicas. A presença de um criador no radar não representa parceria ou vínculo com o portal.</div>
+  </section>
   <section class="section" id="agenda">
     <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Próximas estreias por data e país.</p></div>
     <div class="agenda-tools">
@@ -375,6 +391,19 @@ function renderNews(items){
   }).join('');
 }
 
+function renderCreatorsNews(articles){
+  const grid=document.getElementById("creatorsNews");
+  if(!grid)return;
+  const items=(articles||[]).filter(a=>String(a.category||"").toUpperCase()==="CRIADORES BRASIL")
+    .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,9);
+  if(!items.length){grid.innerHTML='<div class="news-empty"><strong>O radar brasileiro está ligado! ♡</strong><p>Ainda não encontramos notícias recentes que atendam aos critérios desta editoria. Novas publicações aparecerão aqui nas próximas atualizações.</p></div>';return;}
+  grid.innerHTML=items.map(a=>{
+    const date=a.date?new Date(a.date).toLocaleDateString("pt-BR",{timeZone:"UTC"}):"Atualização recente";
+    const url=typeof a.url==="string"&&a.url.startsWith("https://")?a.url:"#";
+    return '<article class="news-card"><div class="news-image">Creators BL ♡</div><div class="news-content"><div class="news-meta"><span>BRASIL · CRIADORES BL</span><time>'+escapeHTML(date)+'</time></div><h3>'+escapeHTML(a.title||"Novidade da comunidade BL")+'</h3><p>'+escapeHTML(a.summary||"Confira a publicação original para saber mais.")+'</p><a class="news-source" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(a.source||"Publicação original")+' ↗</a></div></article>';
+  }).join("");
+}
+
 function renderTpopNews(articles){
   const grid=document.getElementById('tpopNews');
   if(!grid)return;
@@ -407,6 +436,7 @@ async function loadNews(){
     const data=await response.json();
     allNews=Array.isArray(data.articles)?data.articles:[];
     if(allNews.length) renderNews(allNews);
+    renderCreatorsNews(allNews);
   }catch(error){console.warn('Não foi possível carregar as notícias automáticas:',error);}
 }
 function search(){
