@@ -16,6 +16,14 @@ QUERIES = [
     ('"Chinese BL" OR danmei drama OR 耽美剧', "CHINA", "BL"),
     ('"Taiwanese BL" OR "Taiwan BL"', "TAIWAN", "BL"),
     ('"Thai T-Pop" OR TPOP Thailand', "TAILÂNDIA", "T-POP"),
+    ('site:cha-pop.com (T-Pop OR comeback OR single OR concert OR fancon OR "music video")', "TAILÂNDIA", "T-POP"),
+    ('site:allpopth.com T-POP (boy group OR girl group OR single OR comeback OR concert)', "TAILÂNDIA", "T-POP"),
+    ('Thailand T-Pop new single OR music video OR comeback OR debut', "TAILÂNDIA", "T-POP"),
+    ('Thai boy group BUS OR LYKN OR DICE OR JASP.ER OR PROXIE OR PERSES OR ATLAS OR DEXX news', "TAILÂNDIA", "T-POP"),
+    ('Thai girl group 4EVE OR PiXXiE OR MINDY OR VIIS OR ALALA news', "TAILÂNDIA", "T-POP"),
+    ('Thai singers Billkin OR PP Krit OR Jeff Satur OR Phuwin OR Fourth OR MILLI new music', "TAILÂNDIA", "T-POP"),
+    ('Thai music awards chart streaming T-Pop Thailand', "TAILÂNDIA", "T-POP"),
+    ('Thai T-Pop concert tour fan meeting festival 2027', "TAILÂNDIA", "T-POP"),
     ('GMMTV OR "GMM TV" OR "GMM Studios" BL', "TAILÂNDIA", "EMPRESAS"),
     ('"one31" OR "The One Enterprise" Thai BL', "TAILÂNDIA", "EMPRESAS"),
     ('Domundi OR "Mandee Work" Thai BL', "TAILÂNDIA", "EMPRESAS"),
@@ -59,7 +67,7 @@ BL_TERMS = (
     "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
     "copy a bangkok", "kongthup", "motive village", "gagaoolala",
     "strongberry", "w-story", "tai lai", "mflow entertainment",
-    "t-pop", "tpop", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
+    "t-pop", "tpop", "t-pop thailand", "thai pop", "comeback", "music video", "fan concert", "fancon", "single", "album", "concert", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
 )
 
 def clean(value):
