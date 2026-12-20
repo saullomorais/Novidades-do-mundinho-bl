@@ -30,6 +30,28 @@
 @media(max-width:900px){.agenda-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.agenda-grid{grid-template-columns:1fr}.agenda-tools select{min-width:100%}.agenda-card{grid-template-columns:118px 1fr}}
 @media(max-width:760px){.wrap{width:min(100% - 28px,600px)}.nav{gap:13px;font-size:10px}.hero{grid-template-columns:1fr;padding-top:22px}.hero-main{min-height:330px;padding:25px}.hero-side{display:grid;grid-template-columns:1fr 1fr}.side-card{min-height:170px;padding:17px}.side-card h3{font-size:21px}.country-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.feature-art{height:125px}.tpop{grid-template-columns:1fr;padding:24px}.section-head{align-items:start;gap:10px;flex-direction:column}.footer-inner{align-items:start;flex-direction:column}.latest-grid{grid-template-columns:1fr}.news-image{height:125px}}
+
+.awards-intro{padding:20px;background:linear-gradient(120deg,#f7e8ef,#eee8f8);border:1px solid var(--line);margin-bottom:18px;color:#6e5865;font-size:13px;line-height:1.6}
+.awards-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.awards-toolbar select{min-width:220px;max-width:100%;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit}
+.award-status{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.award-category{background:#fff;border:1px solid var(--line);padding:18px;margin:14px 0}
+.award-category h3{font:700 23px Georgia,serif;margin:6px 0 14px}
+.nominee-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nominee-card{border:1px solid var(--line);background:#fffafc;overflow:hidden;display:flex;flex-direction:column}
+.nominee-photo{height:145px;background:linear-gradient(135deg,#f1dce7,#e7e0f4);display:grid;place-items:center;color:#95647c;font:italic 25px Georgia,serif;overflow:hidden}
+.nominee-photo img{width:100%;height:100%;object-fit:cover}
+.nominee-copy{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.nominee-copy strong{font:700 17px/1.15 Georgia,serif}
+.nominee-copy small{font-size:11px;color:var(--muted)}
+.vote-button{margin-top:auto;border:0;background:var(--wine);color:#fff;padding:10px 12px;font-weight:800;font-size:11px;cursor:pointer}
+.vote-button:disabled{opacity:.55;cursor:not-allowed}
+.vote-result{font-size:11px;color:var(--rose);font-weight:700}
+.award-message{padding:16px;background:#f8eff4;border:1px dashed #dfbfd0;color:#6e5865;font-size:13px;line-height:1.6}
+.award-message.error{background:#fff0f1;border-color:#e7b7c0;color:#8c354b}
+@media(max-width:800px){.nominee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.nominee-grid{grid-template-columns:1fr 1fr}.nominee-photo{height:120px}}
+
 </style>
 </head>
 <body>
@@ -40,7 +62,7 @@
   <div class="tagline">Tudo o que acontece no nosso mundinho, em um só lugar.</div>
 </header>
 <nav class="nav" aria-label="Navegação principal">
-  <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#agenda">Agenda</a>
+  <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#agenda">Agenda</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
   <section class="hero">
@@ -146,6 +168,13 @@
   <section class="section" id="tpop">
     <div class="tpop"><div><span class="pill">T-Pop News</span><h2>Novos sons, novos comebacks.</h2><p>Uma editoria para acompanhar grupos, integrantes, singles, álbuns, videoclipes, apresentações e novidades da cena pop tailandesa.</p></div><div class="tpop-list"><span>♪ Lançamentos musicais</span><span>✦ Teasers e MVs</span><span>♡ Notícias dos grupos</span><span>★ Shows e apresentações</span><span>♫ Singles e álbuns</span><span>✧ Novos artistas</span></div></div>
   </section>
+
+  <section class="section" id="premios">
+    <div class="section-head"><h2>Prêmios do Mundinho BL</h2><p>A comunidade escolhe os seus favoritos.</p></div>
+    <div class="awards-intro">Vote nos seus favoritos sem precisar criar uma conta. A votação é organizada por categoria e cada navegador pode registrar um voto por categoria em cada edição. ♡</div>
+    <div class="awards-toolbar"><label for="awardEdition">Edição:</label><select id="awardEdition"><option value="">Carregando premiações…</option></select></div>
+    <div id="awardContent"><div class="award-message">Carregando as premiações… ♡</div></div>
+  </section>
   <section class="section" id="agenda">
     <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Próximas estreias por data e país.</p></div>
     <div class="agenda-tools">
@@ -219,6 +248,89 @@ function search(){
 }
 document.getElementById('searchButton').addEventListener('click',search);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+
+const SUPABASE_URL='https://lhqgcpahgonxpaabhpjy.supabase.co';
+const SUPABASE_KEY='sb_publishable_nSmQDNlWGSUwwl4401sbug_y_b00VgU';
+const awardEdition=document.getElementById('awardEdition');
+const awardContent=document.getElementById('awardContent');
+let awardList=[];
+let awardCategories=[];
+let awardNominees=[];
+let awardResults={};
+function voterToken(){
+  const key='mundinho_bl_voter_token';
+  let token=localStorage.getItem(key);
+  if(!token){token=crypto.randomUUID();localStorage.setItem(key,token);}
+  return token;
+}
+async function supabaseRequest(path,options={}){
+  const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,{
+    ...options,
+    headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',...(options.headers||{})}
+  });
+  const body=await response.text();
+  let data=null;
+  try{data=body?JSON.parse(body):null;}catch{data=body;}
+  if(!response.ok) throw new Error(data?.message||data?.hint||'Não foi possível comunicar com o banco de dados.');
+  return data;
+}
+function awardMessage(message,isError=false){
+  awardContent.innerHTML='<div class="award-message '+(isError?'error':'')+'">'+escapeHTML(message)+'</div>';
+}
+async function loadAwards(){
+  try{
+    awardList=await supabaseRequest('awards?select=id,name,edition,description,status,starts_at,ends_at&status=in.(open,closed)&order=created_at.desc');
+    if(!awardList.length){awardEdition.innerHTML='<option value="">Nenhuma edição publicada</option>';awardMessage('As premiações estão sendo preparadas. Em breve você poderá votar nos seus favoritos! ♡');return;}
+    awardEdition.innerHTML=awardList.map(a=>'<option value="'+escapeHTML(a.id)+'">'+escapeHTML(a.name+' · '+a.edition)+'</option>').join('');
+    await loadAwardDetails(awardEdition.value);
+  }catch(error){console.error(error);awardEdition.innerHTML='<option value="">Indisponível</option>';awardMessage('Não foi possível carregar as premiações. Confira a configuração do banco e tente novamente.',true);}
+}
+async function loadAwardDetails(awardId){
+  if(!awardId)return;
+  awardMessage('Carregando indicados… ♡');
+  try{
+    awardCategories=await supabaseRequest('award_categories?select=id,award_id,name,description,position&award_id=eq.'+encodeURIComponent(awardId)+'&order=position.asc');
+    const categoryIds=awardCategories.map(c=>c.id);
+    awardNominees=categoryIds.length?await supabaseRequest('award_nominees?select=id,category_id,name,detail,image_url,position&category_id=in.('+categoryIds.join(',')+')&order=position.asc'):[];
+    const results=await supabaseRequest('rpc/get_award_results',{method:'POST',body:JSON.stringify({p_award_id:awardId})});
+    awardResults={};
+    (results||[]).forEach(r=>awardResults[r.nominee_id]=Number(r.total_votes||0));
+    renderAwardDetails();
+  }catch(error){console.error(error);awardMessage('Não foi possível carregar os indicados ou resultados. Verifique as permissões do banco.',true);}
+}
+function renderAwardDetails(){
+  if(!awardCategories.length){awardMessage('Esta edição ainda não tem categorias publicadas. ♡');return;}
+  awardContent.innerHTML=awardCategories.map(category=>{
+    const nominees=awardNominees.filter(n=>n.category_id===category.id);
+    const nomineesHTML=nominees.map(n=>{
+      const photo=n.image_url&&/^https:\/\//i.test(n.image_url)?'<img src="'+escapeHTML(n.image_url)+'" alt="'+escapeHTML(n.name)+'" loading="lazy">':'<span>♡</span>';
+      const status=awardList.find(a=>a.id===category.award_id)?.status;
+      const button=status==='open'?'<button class="vote-button" type="button" data-category="'+escapeHTML(category.id)+'" data-nominee="'+escapeHTML(n.id)+'">Votar neste indicado</button>':'<span class="vote-result">Votação encerrada</span>';
+      return '<article class="nominee-card"><div class="nominee-photo">'+photo+'</div><div class="nominee-copy"><strong>'+escapeHTML(n.name)+'</strong><small>'+escapeHTML(n.detail||'')+'</small><span class="vote-result">'+(awardResults[n.id]??0)+' voto(s)</span>'+button+'</div></article>';
+    }).join('');
+    return '<article class="award-category"><span class="award-status">Categoria</span><h3>'+escapeHTML(category.name)+'</h3>'+(category.description?'<p>'+escapeHTML(category.description)+'</p>':'')+'<div class="nominee-grid">'+(nomineesHTML||'<div class="award-message">Indicados em breve.</div>')+'</div></article>';
+  }).join('');
+  awardContent.querySelectorAll('.vote-button').forEach(button=>button.addEventListener('click',()=>submitAwardVote(button)));
+}
+async function submitAwardVote(button){
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent='Registrando voto…';
+  try{
+    const result=await supabaseRequest('rpc/cast_award_vote',{method:'POST',body:JSON.stringify({p_category_id:button.dataset.category,p_nominee_id:button.dataset.nominee,p_voter_token:voterToken()})});
+    if(result===true){button.textContent='Voto registrado!';}
+    else{button.textContent='Você já votou nesta categoria';}
+    await loadAwardDetails(awardEdition.value);
+  }catch(error){
+    console.error(error);
+    button.disabled=false;
+    button.textContent='Tentar novamente';
+    awardMessage(error.message||'Não foi possível registrar seu voto.',true);
+  }
+}
+awardEdition.addEventListener('change',()=>loadAwardDetails(awardEdition.value));
+loadAwards();
+
 loadNews();
 loadAgenda();
 </script>
