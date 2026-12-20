@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/update_news.py"
+      - "scripts/update_news.py"\n      - "scripts/update_agenda.py"
       - ".github/workflows/update-news.yml"
   schedule:
     - cron: "0 */3 * * *"
@@ -34,7 +34,7 @@ jobs:
           if [[ -n "$(git status --porcelain news.json)" ]]; then
             git config user.name "Mundinho BL Bot"
             git config user.email "actions@users.noreply.github.com"
-            git add news.json
+            git add news.json agenda.json
             git commit -m "Atualiza notícias automaticamente"
             git push
           else
