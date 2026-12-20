@@ -1,6 +1,7 @@
 import json
 import re
 import html
+import time
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -8,42 +9,56 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-# Cobertura editorial: países, produtoras, emissoras, plataformas e selos
-# que produzem, coproduzem ou distribuem conteúdo BL.
 QUERIES = [
-    ("Thailand BL drama", "TAILÂNDIA", "BL"),
-    ('"Thai BL" OR "Boys Love Thailand"', "TAILÂNDIA", "BL"),
-    ('"Korean BL" OR "K-BL" drama', "COREIA DO SUL", "BL"),
-    ('"Japanese BL" OR "J-BL" drama', "JAPÃO", "BL"),
-    ('"Chinese BL" OR danmei drama', "CHINA", "BL"),
+    ('"Thai BL" OR "Boys Love Thailand" OR ซีรีส์วาย', "TAILÂNDIA", "BL"),
+    ('"Korean BL" OR "K-BL" drama OR 한국 BL', "COREIA DO SUL", "BL"),
+    ('"Japanese BL" OR "J-BL" drama OR BLドラマ', "JAPÃO", "BL"),
+    ('"Chinese BL" OR danmei drama OR 耽美剧', "CHINA", "BL"),
     ('"Taiwanese BL" OR "Taiwan BL"', "TAIWAN", "BL"),
     ('"Thai T-Pop" OR TPOP Thailand', "TAILÂNDIA", "T-POP"),
-    ('GMMTV OR "GMM TV" OR "GMM Studios" OR Gemmistry', "TAILÂNDIA", "EMPRESAS"),
-    ('"one31" OR "one 31" OR "The One Enterprise" OR oneD', "TAILÂNDIA", "EMPRESAS"),
-    ('Domundi OR "Mandee Work" OR DMD', "TAILÂNDIA", "EMPRESAS"),
-    ('CHANGE2561 OR "Change 2561"', "TAILÂNDIA", "EMPRESAS"),
-    ('"MFlow Entertainment" OR Mflow', "TAILÂNDIA", "EMPRESAS"),
-    ('"TaiLai Entertainment" OR "TaiLai"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Me Mind Y" OR "Mimynd" OR "MAME 作品"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Be On Cloud" OR "BeOnCloud"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Idol Factory" Thailand OR "Saint Suppapong"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Studio Wabi Sabi" OR "Wabi Sabi"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Star Hunter Entertainment" OR "Star Hunter"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Dee Hup House" OR "Dee Hup"', "TAILÂNDIA", "EMPRESAS"),
-    ('"9NAA Production" OR "9NAA"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Copy A Bangkok" OR "Copy A"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Kongthup Production" OR "Kongthup"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Motive Village" OR "Ultimate Troop"', "TAILÂNDIA", "EMPRESAS"),
-    ('"Studio On Saturn" OR "On Saturn"', "TAILÂNDIA", "EMPRESAS"),
-    ('"YYDS Entertainment" Thailand OR "YYDS"', "TAILÂNDIA", "EMPRESAS"),
+    ('GMMTV OR "GMM TV" OR "GMM Studios" BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"one31" OR "The One Enterprise" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('Domundi OR "Mandee Work" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('CHANGE2561 Thai BL OR series Y', "TAILÂNDIA", "EMPRESAS"),
+    ('"MFlow Entertainment" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"TaiLai Entertainment" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Me Mind Y" Thai BL OR MAME', "TAILÂNDIA", "EMPRESAS"),
+    ('"Be On Cloud" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Idol Factory" Thailand BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Studio Wabi Sabi" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Star Hunter Entertainment" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Dee Hup House" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"9NAA Production" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Copy A Bangkok" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Kongthup Production" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Motive Village" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"Studio On Saturn" Thai BL', "TAILÂNDIA", "EMPRESAS"),
+    ('"YYDS Entertainment" Thai BL', "TAILÂNDIA", "EMPRESAS"),
     ('"GagaOOLala" OR "Portico Media" BL', "TAIWAN", "PLATAFORMAS"),
     ('"Strongberry" OR "W-Story" OR "Idol Romance" Korean BL', "COREIA DO SUL", "EMPRESAS"),
-    ('"MBS" OR "TV Tokyo" Japanese BL drama', "JAPÃO", "EMPRESAS"),
+    ('"MBS" Japanese BL drama OR "TV Tokyo" BL', "JAPÃO", "EMPRESAS"),
     ('"Tencent Video" OR YOUKU OR iQIYI OR "Mango TV" danmei BL', "CHINA", "PLATAFORMAS"),
+    ('site:x.com (GMMTV OR Domundi OR CHANGE2561 OR "Be On Cloud" OR "Me Mind Y") ("BL" OR "Boys Love" OR "ซีรีส์วาย")', "TAILÂNDIA", "REDES SOCIAIS"),
+    ('site:twitter.com (Thai BL OR Korean BL OR Japanese BL OR danmei)', "ÁSIA", "REDES SOCIAIS"),
+]
+DIRECT_FEEDS = [
+    ("https://mikothai.com/category/boys-love/feed/", "TAILÂNDIA", "BL", "MiKO News"),
+    ("https://boysloveinsider.com/category/news/feed/", "ÁSIA", "BL", "Boys Love Insider"),
+    ("https://www.thaistarcentral.com/feed/", "TAILÂNDIA", "BL", "Thai Star Central"),
 ]
 BASE = "https://news.google.com/rss/search?q={}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MundinhoBLNewsBot/1.0)"}
 OUT = Path("news.json")
+BL_TERMS = (
+    "boys love", "boy love", "thai bl", "korean bl", "japanese bl", "chinese bl",
+    "taiwanese bl", "danmei", "yaoi", "series y", "série bl", "séries bl",
+    "ซีรีส์วาย", "วาย", "bl drama", "bl series", "bl actor", "bl couple",
+    "gmmtv", "domundi", "mandee", "change2561", "be on cloud", "me mind y",
+    "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
+    "copy a bangkok", "kongthup", "motive village", "gagaoolala",
+    "strongberry", "w-story", "tai lai", "mflow entertainment",
+    "t-pop", "tpop", "boys' love", "boys’ love"
+)
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
@@ -75,43 +90,101 @@ def image_for(item):
     match = re.search(r"""<img[^>]+src=["']([^"']+)""", desc, re.I)
     return match.group(1) if match and match.group(1).startswith("https://") else ""
 
-def fetch(query, country, category):
-    url = BASE.format(urllib.parse.quote(query))
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25) as response:
-        root = ET.fromstring(response.read())
+def translate_to_portuguese(text):
+    if not text:
+        return text
+    endpoint = "https://translate.googleapis.com/translate_a/single"
+    params = urllib.parse.urlencode({
+        "client": "gtx", "sl": "auto", "tl": "pt", "dt": "t", "q": text[:1800]
+    })
+    request = urllib.request.Request(endpoint + "?" + params, headers=HEADERS)
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=18) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            translated = "".join(part[0] for part in payload[0] if part and part[0])
+            return translated.strip() or text
+        except Exception as exc:
+            print(f"Tradução temporariamente indisponível: {exc}")
+            if attempt == 0:
+                time.sleep(1.5)
+    return text
+
+def is_relevant(title, summary, category):
+    text = (title + " " + summary).lower()
+    if any(term in text for term in BL_TERMS):
+        return True
+    if category == "REDES SOCIAIS":
+        return False
+    return False
+
+def parse_feed(xml_bytes, country, category, default_source):
+    root = ET.fromstring(xml_bytes)
+    items = root.findall(".//item")
     results = []
-    for item in root.findall("./channel/item"):
+    for item in items:
         title = clean(get_text(item, ["title"]))
-        desc = clean(get_text(item, ["description"]))
+        desc = clean(get_text(item, ["description", "{http://purl.org/rss/1.0/modules/content/}encoded"]))
         link = get_text(item, ["link"])
-        if not title or not link:
+        if not title or not link or not is_relevant(title, desc, category):
             continue
+        source = clean(get_text(item, ["source"])) or default_source
         results.append({
+            "originalTitle": title,
+            "originalSummary": desc[:700],
             "title": title,
-            "summary": desc[:420],
+            "summary": desc[:700],
             "url": link,
             "date": parse_date(get_text(item, ["pubDate"])),
             "country": country,
             "category": category,
-            "source": clean(get_text(item, ["source"])) or "Google Notícias",
+            "source": source,
             "image": image_for(item),
+            "translationStatus": "pending",
         })
     return results
 
+def fetch_url(url, country, category, source):
+    request = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return parse_feed(response.read(), country, category, source)
+
 def main():
     found = {}
+    for url, country, category, source in DIRECT_FEEDS:
+        try:
+            for article in fetch_url(url, country, category, source):
+                found.setdefault(article["url"], article)
+            print(f"Fonte direta consultada: {source}")
+        except Exception as exc:
+            print(f"Feed direto indisponível ({source}): {exc}")
+
     for query, country, category in QUERIES:
         try:
-            for article in fetch(query, country, category):
-                key = article["url"].split("&")[0]
-                if key not in found:
-                    found[key] = article
+            url = BASE.format(urllib.parse.quote(query))
+            for article in fetch_url(url, country, category, "Google Notícias"):
+                found.setdefault(article["url"], article)
         except Exception as exc:
-            print(f"Feed indisponível ({query}): {exc}")
-    articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
-    OUT.write_text(json.dumps({"updatedAt": datetime.now(timezone.utc).isoformat(), "articles": articles}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{len(articles)} notícias encontradas.")
+            print(f"Busca indisponível ({query}): {exc}")
 
+    articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
+    for article in articles:
+        combined = article["title"] + "\n\n" + article["summary"]
+        translated = translate_to_portuguese(combined)
+        if "\n\n" in translated:
+            article["title"], article["summary"] = translated.split("\n\n", 1)
+        else:
+            article["title"] = translated
+            article["summary"] = ""
+        article["translationStatus"] = "translated" if translated != combined or not re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", combined) else "fallback"
+        time.sleep(0.12)
+
+    OUT.write_text(json.dumps({
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "articles": articles
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    translated_count = sum(1 for a in articles if a["translationStatus"] == "translated")
+    print(f"{len(articles)} notícias relevantes encontradas; {translated_count} traduzidas para português.")
+    
 if __name__ == "__main__":
     main()
