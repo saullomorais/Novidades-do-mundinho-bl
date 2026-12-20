@@ -61,11 +61,11 @@ CREATOR_HANDLES = [
 # Busca individual por cada perfil indicado nas duas plataformas informadas.
 # A indexação pública varia: estas consultas encontram apenas posts/páginas que os buscadores conseguem indexar.
 for handle in CREATOR_HANDLES:
-    QUERIES.extend([
-        (f'"{handle}" (BL OR "Boys Love" OR "série BL" OR dorama OR vídeo OR entrevista)', "BRASIL", "CRIADORES BRASIL"),
-        (f'site:instagram.com "{handle}" (BL OR vídeo OR reels OR publicação)', "BRASIL", "CRIADORES BRASIL"),
-        (f'site:tiktok.com "{handle}" (BL OR vídeo OR TikTok)', "BRASIL", "CRIADORES BRASIL"),
-    ])
+    QUERIES.append((
+        f'(site:instagram.com OR site:tiktok.com OR "{handle}") "{handle}" (BL OR "Boys Love" OR "série BL" OR dorama OR vídeo OR entrevista OR reels)',
+        "BRASIL",
+        "CRIADORES BRASIL",
+    ))
 
 DIRECT_FEEDS = [
     ("https://mikothai.com/category/boys-love/feed/", "TAILÂNDIA", "BL", "MiKO News"),
@@ -199,7 +199,7 @@ def parse_feed(xml_bytes, country, category, default_source):
 
 def fetch_url(url, country, category, source):
     request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=25) as response:
+    with urllib.request.urlopen(request, timeout=15) as response:
         return parse_feed(response.read(), country, category, source)
 
 def main():
