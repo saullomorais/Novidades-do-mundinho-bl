@@ -53,6 +53,17 @@ QUERIES = [
     ('site:x.com (GMMTV OR Domundi OR CHANGE2561 OR "Be On Cloud" OR "Me Mind Y") ("BL" OR "Boys Love" OR "ซีรีส์วาย")', "TAILÂNDIA", "REDES SOCIAIS"),
     ('site:twitter.com (Thai BL OR Korean BL OR Japanese BL OR danmei)', "ÁSIA", "REDES SOCIAIS"),
 ]
+CREATOR_HANDLES = [
+    "Giulli_angel_bls", "Saullo.morais", "Taty.blzinha", "Lulliagron",
+    "Marthaoliver_", "Lucassenna.bfbl", "Mayasanax", "Tathianahoffmanbls",
+    "Milaasantana_", "Tayalvarenga", "Nennyandwatch",
+]
+# Busca individual por cada perfil indicado, sem presumir que todos usem a mesma rede.
+QUERIES.extend(
+    (f'"{handle}" (BL OR "Boys Love" OR "série BL" OR "Thai BL" OR dorama)', "BRASIL", "CRIADORES BRASIL")
+    for handle in CREATOR_HANDLES
+)
+
 DIRECT_FEEDS = [
     ("https://mikothai.com/category/boys-love/feed/", "TAILÂNDIA", "BL", "MiKO News"),
     ("https://boysloveinsider.com/category/news/feed/", "ÁSIA", "BL", "Boys Love Insider"),
@@ -128,6 +139,10 @@ def translate_to_portuguese(text):
 def is_relevant(title, summary, category):
     text = (title + " " + summary).lower()
     if category == "CRIADORES BRASIL":
+        # Para buscas por perfil, exige a menção exata do @ e algum contexto BL/criação.
+        mentioned_profile = any(handle.lower() in text for handle in CREATOR_HANDLES)
+        if mentioned_profile:
+            return any(term in text for term in ("bl", "boys love", "boy love", "dorama", "série", "series", "criador", "creator", "vídeo", "video", "entrevista", "live", "evento"))
         has_bl = any(term in text for term in ("boys love", "boy love", "bl brasileiro", "série bl", "séries bl", "comunidade bl", "yaoi", "danmei", "bl creator"))
         has_creator = any(term in text for term in ("criador", "criadora", "influenciador", "influenciadora", "youtuber", "tiktoker", "podcast", "creator", "canal"))
         return has_bl and has_creator
