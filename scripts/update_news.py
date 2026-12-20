@@ -45,6 +45,8 @@ DIRECT_FEEDS = [
     ("https://mikothai.com/category/boys-love/feed/", "TAILÂNDIA", "BL", "MiKO News"),
     ("https://boysloveinsider.com/category/news/feed/", "ÁSIA", "BL", "Boys Love Insider"),
     ("https://www.thaistarcentral.com/feed/", "TAILÂNDIA", "BL", "Thai Star Central"),
+    ("https://citywriterl.com/category/tpop/feed/", "TAILÂNDIA", "T-POP", "City Writer"),
+    ("https://cha-pop.com/category/news/feed/", "TAILÂNDIA", "T-POP", "ChaPop"),
 ]
 BASE = "https://news.google.com/rss/search?q={}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MundinhoBLNewsBot/1.0)"}
@@ -57,7 +59,7 @@ BL_TERMS = (
     "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
     "copy a bangkok", "kongthup", "motive village", "gagaoolala",
     "strongberry", "w-story", "tai lai", "mflow entertainment",
-    "t-pop", "tpop", "boys' love", "boys’ love"
+    "t-pop", "tpop", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
 )
 
 def clean(value):
