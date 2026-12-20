@@ -67,7 +67,7 @@ BL_TERMS = (
     "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
     "copy a bangkok", "kongthup", "motive village", "gagaoolala",
     "strongberry", "w-story", "tai lai", "mflow entertainment",
-    "t-pop", "tpop", "t-pop thailand", "thai pop", "comeback", "music video", "fan concert", "fancon", "single", "album", "concert", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
+    "t-pop", "tpop", "t-pop thailand", "thai pop", "fan concert", "fancon", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
 )
 
 def clean(value):
