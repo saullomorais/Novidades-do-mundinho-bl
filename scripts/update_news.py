@@ -221,7 +221,28 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
+    # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
+    previous = {}
+    try:
+        previous_data = json.loads(OUT.read_text(encoding="utf-8"))
+        previous = {
+            item.get("url"): item
+            for item in previous_data.get("articles", [])
+            if item.get("url") and item.get("translationStatus") == "translated"
+        }
+    except (OSError, ValueError, TypeError):
+        pass
+
+    translated_count = 0
     for article in articles:
+        cached = previous.get(article["url"])
+        if cached:
+            article["title"] = cached.get("title") or article["title"]
+            article["summary"] = cached.get("summary") or article["summary"]
+            article["translationStatus"] = "translated"
+            translated_count += 1
+            continue
+
         separator = " [MUNDINHO_BL_SEPARATOR] "
         combined = article["title"] + separator + article["summary"]
         translated = translate_to_portuguese(combined)
@@ -231,13 +252,14 @@ def main():
             article["title"] = translate_to_portuguese(article["title"])
             article["summary"] = translate_to_portuguese(article["summary"]) if article["summary"] else ""
         article["translationStatus"] = "translated" if not re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["title"] + article["summary"]) else "fallback"
-        time.sleep(0.12)
+        if article["translationStatus"] == "translated":
+            translated_count += 1
+        time.sleep(0.7)
 
     OUT.write_text(json.dumps({
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "articles": articles
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    translated_count = sum(1 for a in articles if a["translationStatus"] == "translated")
     print(f"{len(articles)} notícias relevantes encontradas; {translated_count} traduzidas para português.")
     
 if __name__ == "__main__":
