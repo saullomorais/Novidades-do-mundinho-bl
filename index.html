@@ -139,6 +139,39 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
  .tpop{border-radius:18px}
 }
 
+
+/* EDITORIA T-POP */
+.tpop{grid-template-columns:1.15fr .85fr;gap:28px;padding:34px}
+.tpop-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tpop-tags span{padding:8px 11px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;font-size:11px;font-weight:750}
+.tpop-cover{min-height:250px;position:relative;overflow:hidden;border:1px solid #ffffff35;border-radius:18px;padding:24px;background:radial-gradient(circle at 85% 18%,#b5aaff88 0 9%,transparent 10%),linear-gradient(145deg,#7187ed,#6745c5 58%,#a36be2);display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 50px #151b5a35}
+.tpop-cover:before,.tpop-cover:after{content:"✦";position:absolute;color:#ffffff55;font-size:36px}
+.tpop-cover:before{top:18px;right:24px}.tpop-cover:after{bottom:20px;left:22px;font-size:24px}
+.tpop-cover-kicker,.tpop-cover small{font-size:9px;font-weight:900;letter-spacing:.22em;color:#e5e7ff}
+.tpop-cover strong{font:950 clamp(35px,5vw,58px)/.86 Inter,system-ui,sans-serif;letter-spacing:-.09em;color:#fff;margin:17px 0;text-shadow:0 8px 22px #1d236955}
+.tpop-cover-heart{position:absolute;right:18px;bottom:10px;color:#ffffff35;font-size:92px}
+.tpop-editorial{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:22px;margin-top:24px}
+.tpop-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px;border-bottom:1px solid #dfe2fa;padding-bottom:12px}
+.tpop-section-head h3,.tpop-sidebar h3{font:900 25px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.05em;color:#252b68;margin:6px 0 0}
+.tpop-live{font-size:9px;font-weight:900;letter-spacing:.13em;color:#5548c2;background:#eceeff;border-radius:999px;padding:7px 10px;white-space:nowrap}
+.tpop-news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tpop-news-card{display:flex;flex-direction:column;min-height:190px;background:#fff;border:1px solid #e0e3f8;border-radius:15px;padding:17px;box-shadow:0 8px 22px #34418b09;transition:transform .2s,box-shadow .2s}
+.tpop-news-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px #34418b15}
+.tpop-news-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#777da0;font-size:10px}
+.tpop-news-tag{background:#eef0ff;color:#5146b7;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.tpop-news-card h4{font:850 18px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#242a65;margin:13px 0 8px}
+.tpop-news-card p{font-size:12px;line-height:1.6;color:#69708f;margin:0 0 14px}
+.tpop-news-card a{margin-top:auto;color:#5146c1;font-size:11px;font-weight:850}
+.tpop-sidebar{align-self:start;background:linear-gradient(150deg,#f0f1ff,#f4edff);border:1px solid #dfe2fa;border-radius:17px;padding:20px}
+.tpop-sidebar>p{font-size:12px;line-height:1.55;color:#69708f}
+.tpop-roster{display:grid;gap:10px;margin-top:17px}
+.tpop-roster>div{padding:12px;background:#ffffffc9;border:1px solid #e0e3fa;border-radius:11px}
+.tpop-roster small{display:block;font-size:9px;letter-spacing:.15em;font-weight:900;color:#6359c9;margin-bottom:7px}
+.tpop-roster strong{display:block;font-size:12px;line-height:1.6;color:#30366f}
+.tpop-note{margin-top:14px;font-size:10px;line-height:1.6;color:#73799b}
+.tpop-empty{grid-column:1/-1;padding:22px;border:1px dashed #c9cdf4;border-radius:13px;background:#f0f1ff;color:#68709b;font-size:12px;text-align:center}
+@media(max-width:760px){.tpop{grid-template-columns:1fr}.tpop-cover{min-height:210px}.tpop-editorial{grid-template-columns:1fr}.tpop-news-grid{grid-template-columns:1fr}.tpop-section-head h3{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -253,7 +286,23 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="companies"><span class="company">GMMTV</span><span class="company">Domundi</span><span class="company">CHANGE2561</span><span class="company">ONE31</span><span class="company">Tailai</span><span class="company">MFlow Entertainment</span></div>
   </section>
   <section class="section" id="tpop">
-    <div class="tpop"><div><span class="pill">T-Pop News</span><h2>Novos sons, novos comebacks.</h2><p>Uma editoria para acompanhar grupos, integrantes, singles, álbuns, videoclipes, apresentações e novidades da cena pop tailandesa.</p></div><div class="tpop-list"><span>♪ Lançamentos musicais</span><span>✦ Teasers e MVs</span><span>♡ Notícias dos grupos</span><span>★ Shows e apresentações</span><span>♫ Singles e álbuns</span><span>✧ Novos artistas</span></div></div>
+    <div class="tpop"><div><span class="pill">T-Pop News · Tailândia</span><h2>O som tailandês está no repeat.</h2><p>Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.</p><div class="tpop-tags"><span>♪ Comebacks</span><span>✦ Novos MVs</span><span>♡ Boy & girl groups</span><span>★ Shows e festivais</span></div></div><div class="tpop-cover"><span class="tpop-cover-kicker">THE SOUND OF THAILAND</span><strong>T-POP<br>ON THE<br>SPOTLIGHT</strong><small>NEWS · MUSIC · ARTISTS</small><span class="tpop-cover-heart">♡</span></div></div>
+    <div class="tpop-editorial">
+      <div class="tpop-main-column">
+        <div class="tpop-section-head"><div><span class="label">Atualizações musicais</span><h3>Últimas do T-Pop</h3></div><span class="tpop-live">RADAR ATIVO ✦</span></div>
+        <div class="tpop-news-grid" id="tpopNews"><div class="tpop-empty">Carregando novidades musicais… ♡</div></div>
+      </div>
+      <aside class="tpop-sidebar">
+        <span class="label">Guia do mundinho</span><h3>Artistas no nosso radar</h3>
+        <p>Grupos e artistas solo para acompanhar de perto.</p>
+        <div class="tpop-roster">
+          <div><small>BOY GROUPS</small><strong>BUS · LYKN · DICE · JASP.ER · PROXIE · PERSES · ATLAS · DEXX</strong></div>
+          <div><small>GIRL GROUPS</small><strong>4EVE · PiXXiE · MINDY · VIIS</strong></div>
+          <div><small>SOLO & DUOS</small><strong>Billkin · PP Krit · Jeff Satur · Phuwin · Fourth · Perth · MILLI · Nont Tanont</strong></div>
+        </div>
+        <div class="tpop-note">A editoria acompanha lançamentos, anúncios oficiais, turnês, premiações e novidades dos artistas. Datas e informações podem mudar, então confira a fonte original.</div>
+      </aside>
+    </div>
   </section>
 
   <section class="section" id="premios">
@@ -317,6 +366,32 @@ function renderNews(items){
     return '<article class="news-card">'+visual+'<div class="news-content"><div class="news-meta"><span>'+escapeHTML(article.country)+' · '+escapeHTML(article.category)+'</span><time>'+escapeHTML(dateText)+'</time></div><h3>'+escapeHTML(article.title)+'</h3><p>'+escapeHTML(article.summary||'Confira a publicação original para saber mais.')+'</p><a class="news-source" href="'+escapeHTML(article.url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(article.source||'Publicação original')+' ↗</a></div></article>';
   }).join('');
 }
+
+function renderTpopNews(articles){
+  const grid=document.getElementById('tpopNews');
+  if(!grid)return;
+  const items=(articles||[]).filter(a=>String(a.category||'').toUpperCase().includes('T-POP')||String(a.category||'').toUpperCase()==='TPOP')
+    .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,8);
+  if(!items.length){grid.innerHTML='<div class="tpop-empty">As próximas notícias musicais aparecerão aqui assim que forem encontradas pelas fontes monitoradas. ♡</div>';return;}
+  grid.innerHTML=items.map(a=>{
+    const date=a.date?new Date(a.date).toLocaleDateString('pt-BR',{timeZone:'UTC'}):'Atualização recente';
+    const url=typeof a.url==='string'&&a.url.startsWith('https://')?a.url:'#';
+    return '<article class="tpop-news-card"><div class="tpop-news-meta"><span class="tpop-news-tag">T-Pop</span><time>'+escapeHTML(date)+'</time></div><h4>'+escapeHTML(a.title||'Novidade musical')+'</h4><p>'+escapeHTML(a.summary||'Confira os detalhes na publicação original.')+'</p><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Ler na fonte original ↗</a></article>';
+  }).join('');
+}
+async function loadTpop(){
+  try{
+    const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Feed indisponível');
+    const data=await response.json();
+    renderTpopNews(data.articles||[]);
+  }catch(error){
+    console.warn('Não foi possível carregar as notícias de T-Pop:',error);
+    const grid=document.getElementById('tpopNews');
+    if(grid)grid.innerHTML='<div class="tpop-empty">Não foi possível atualizar o radar musical agora. Tente novamente mais tarde. ♡</div>';
+  }
+}
+
 async function loadNews(){
   try{
     const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
@@ -421,6 +496,7 @@ awardEdition.addEventListener('change',()=>loadAwardDetails(awardEdition.value))
 loadAwards();
 
 loadNews();
+loadTpop();
 loadAgenda();
 </script>
 </body>
