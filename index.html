@@ -134,9 +134,38 @@
 <footer class="footer"><div class="wrap footer-inner"><div><h2>Novidades do Mundinho BL</h2><p>Um portal feito por fãs, para quem acompanha cada novidade.</p></div><a href="#inicio">Voltar ao topo ↑</a></div></footer>
 <script>
 const input=document.getElementById('searchInput'), result=document.getElementById('searchResult');
-function search(){const q=input.value.trim();result.textContent=q?'A busca será ativada quando as matérias forem cadastradas no portal.':'Digite algo para pesquisar.'}
+const latest=document.getElementById('latestNews');
+const escapeHTML=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let allNews=[];
+function renderNews(items){
+  if(!items.length){latest.innerHTML='<div class="news-empty"><strong>Estamos buscando novidades! ♡</strong><p>As notícias novas aparecerão aqui assim que forem encontradas nas fontes monitoradas.</p></div>';return;}
+  latest.innerHTML=items.map(article=>{
+    const date=article.date?new Date(article.date):null;
+    const dateText=date&&!isNaN(date)?date.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'Atualização recente';
+    const image=article.image&&/^https:\/\//i.test(article.image)?article.image:'';
+    const visual=image?'<div class="news-image" style="background-image:url(\''+escapeHTML(image)+'\');background-size:cover;background-position:center" role="img" aria-label="Imagem da notícia"></div>':'<div class="news-image">Mundinho BL ✦</div>';
+    return '<article class="news-card">'+visual+'<div class="news-content"><div class="news-meta"><span>'+escapeHTML(article.country)+' · '+escapeHTML(article.category)+'</span><time>'+escapeHTML(dateText)+'</time></div><h3>'+escapeHTML(article.title)+'</h3><p>'+escapeHTML(article.summary||'Confira a publicação original para saber mais.')+'</p><a class="news-source" href="'+escapeHTML(article.url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(article.source||'Publicação original')+' ↗</a></div></article>';
+  }).join('');
+}
+async function loadNews(){
+  try{
+    const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
+    if(!response.ok) throw new Error('Notícias ainda não disponíveis');
+    const data=await response.json();
+    allNews=Array.isArray(data.articles)?data.articles:[];
+    if(allNews.length) renderNews(allNews);
+  }catch(error){console.warn('Não foi possível carregar as notícias automáticas:',error);}
+}
+function search(){
+  const q=input.value.trim().toLocaleLowerCase('pt-BR');
+  if(!q){result.textContent='Digite algo para pesquisar.';renderNews(allNews);return;}
+  const matches=allNews.filter(a=>[a.title,a.summary,a.country,a.category,a.source].join(' ').toLocaleLowerCase('pt-BR').includes(q));
+  result.textContent=matches.length?matches.length+' notícia(s) encontrada(s).':'Nenhuma notícia automática encontrada para essa busca.';
+  renderNews(matches);
+}
 document.getElementById('searchButton').addEventListener('click',search);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+loadNews();
 </script>
 </body>
 </html>
