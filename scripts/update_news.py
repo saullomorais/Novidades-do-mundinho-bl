@@ -85,8 +85,15 @@ BL_TERMS = (
     "idol factory", "wabi sabi", "star hunter", "dee hup", "9naa",
     "copy a bangkok", "kongthup", "motive village", "gagaoolala",
     "strongberry", "w-story", "tai lai", "mflow entertainment",
-    "t-pop", "tpop", "t-pop thailand", "thai pop",
-    "boys love", "boy love", "série bl", "séries bl", "bl brasileiro", "criador de conteúdo", "criadores bl", "influenciador", "youtuber", "tiktoker", "podcast", "fan concert", "fancon", "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn", "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx", "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover", "boys' love", "boys’ love"
+    "bl brasileiro", "criadores bl", "comunidade bl", "fan concert", "fancon",
+    "boys' love", "boys’ love"
+)
+TPOP_TERMS = (
+    "t-pop", "tpop", "thai pop", "thai music", "boy group", "girl group",
+    "comeback", "music video", "single", "album", "concert", "fancon",
+    "jasp.er", "bus because of you i shine", "mindy", "phuwin", "lykn",
+    "dice", "proxie", "4eve", "pixxie", "perses", "atlas", "dexx",
+    "billkin", "pp krit", "jeff satur", "nont tanont", "clo’ver", "clover"
 )
 
 def clean(value):
@@ -142,17 +149,26 @@ def translate_to_portuguese(text):
 def is_relevant(title, summary, category):
     text = (title + " " + summary).lower()
     if category == "CRIADORES BRASIL":
-        # Para buscas por perfil, exige a menção exata do @ e algum contexto BL/criação.
         mentioned_profile = any(handle.lower() in text for handle in CREATOR_HANDLES)
+        creator_context = any(term in text for term in (
+            "boys love", "boy love", "bl", "dorama", "yaoi", "danmei",
+            "série", "series", "ship", "ator", "atriz", "casal"
+        ))
         if mentioned_profile:
-            return any(term in text for term in ("bl", "boys love", "boy love", "dorama", "série", "series", "criador", "creator", "vídeo", "video", "entrevista", "live", "evento"))
-        has_bl = any(term in text for term in ("boys love", "boy love", "bl brasileiro", "série bl", "séries bl", "comunidade bl", "yaoi", "danmei", "bl creator"))
-        has_creator = any(term in text for term in ("criador", "criadora", "influenciador", "influenciadora", "youtuber", "tiktoker", "podcast", "creator", "canal"))
+            return creator_context
+        has_bl = any(term in text for term in (
+            "boys love", "boy love", "bl brasileiro", "série bl",
+            "séries bl", "comunidade bl", "yaoi", "danmei"
+        ))
+        has_creator = any(term in text for term in (
+            "criador", "criadora", "influenciador", "influenciadora",
+            "youtuber", "tiktoker", "podcast", "creator", "canal"
+        ))
         return has_bl and has_creator
-    if any(term in text for term in BL_TERMS):
-        return True
-    if category == "REDES SOCIAIS":
-        return False
+    if category == "T-POP":
+        return any(term in text for term in TPOP_TERMS)
+    if category in ("BL", "EMPRESAS", "PLATAFORMAS", "REDES SOCIAIS"):
+        return any(term in text for term in BL_TERMS)
     return False
 
 def parse_feed(xml_bytes, country, category, default_source):
