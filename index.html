@@ -233,7 +233,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 @media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-body{padding:14px}.admin-head{padding:16px}.admin-head h2{font-size:18px}}
 
 
-.agenda-details-btn{margin-top:10px;align-self:flex-start;border:0;border-radius:3px;background:#393b82;color:#fff;padding:9px 12px;font:700 11px inherit;cursor:pointer}
+.agenda-details-btn{margin-top:10px;align-self:flex-start;border:0;border-radius:3px;background:#393b82;color:#fff;padding:9px 12px;font:700 11px/1.2 system-ui,sans-serif;cursor:pointer}
 .agenda-details-btn:hover{background:#5865c8}
 .agenda-modal{position:fixed;inset:0;z-index:9999;background:#171832b8;display:none;align-items:center;justify-content:center;padding:18px}
 .agenda-modal.open{display:flex}
@@ -945,7 +945,7 @@ loadAgenda();
    if(typeof renderInterviewNews==='function')renderInterviewNews(allNews);
    const agendaResponse=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
    if(agendaResponse.ok){const agendaData=await agendaResponse.json();allAgenda=Array.isArray(agendaData.titles)?agendaData.titles:[];}
-   const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||''}));
+   const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',synopsis:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||''}));
    allAgenda=[...agendaRows,...allAgenda];
    if(typeof renderAgenda==='function')renderAgenda();
   }catch(e){console.warn('Conteúdo editorial manual indisponível:',e.message)}
