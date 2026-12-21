@@ -43,6 +43,49 @@ def fetch_text(url):
     parser.feed(raw)
     return parser.parts
 
+def fetch_html(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=35) as response:
+        return response.read().decode("utf-8", "replace"), response.geturl()
+
+def poster_for(title, source_url):
+    """Extrai o pôster do próprio cartão do título no calendário consultado."""
+    try:
+        page, base_url = fetch_html(source_url)
+        escaped = html.escape(title, quote=False)
+        candidates = [title, escaped]
+        position = -1
+        for candidate in candidates:
+            position = page.lower().find(candidate.lower())
+            if position >= 0:
+                break
+        if position < 0:
+            return ""
+        # Janela curta em torno do título para não capturar a foto de outro BL.
+        window = page[max(0, position - 1400):position + len(title) + 1400]
+        tags = re.findall(r"<img\\b[^>]*>", window, re.I)
+        ranked = []
+        for tag in tags:
+            attrs = dict((key.lower(), html.unescape(value)) for key, value in
+                         re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+            alt = (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
+            raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or ""
+            if not raw or raw.startswith("data:"):
+                continue
+            image_url = urllib.parse.urljoin(base_url, raw.split()[0])
+            if not image_url.startswith("https://"):
+                continue
+            score = 3 if title.lower() in alt else 0
+            if any(word in image_url.lower() for word in ("poster", "cover", "uploads")):
+                score += 1
+            ranked.append((score, image_url))
+        if ranked:
+            ranked.sort(key=lambda item: item[0], reverse=True)
+            return ranked[0][1]
+    except Exception as exc:
+        print(f"Pôster indisponível para {title}: {exc}")
+    return ""
+
 def country_near(text):
     low = text.lower()
     for key, value in COUNTRIES.items():
@@ -122,6 +165,7 @@ def main():
                     "platform": "A confirmar",
                     "source": url,
                     "sourceName": source_name,
+                    "poster": "",
                 })
             print(f"{source_name}: {len(parsed)} registros lidos.")
         except Exception as exc:
@@ -135,6 +179,12 @@ def main():
     if not titles:
         print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")
         return
+
+    # Cada pôster é extraído do cartão do próprio título na fonte do calendário.
+    # Nunca reutiliza uma imagem genérica para vários BLs.
+    for item in titles:
+        item["poster"] = poster_for(item["title"], item["source"])
+    print(f"Pôsteres localizados: {sum(1 for item in titles if item.get('poster'))}/{len(titles)}")
 
     previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
     OUT.write_text(json.dumps({
