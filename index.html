@@ -980,7 +980,7 @@ loadAgenda();
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
   const navMap={interviews:'Entrevistas',filming:'Gravações',companies:'Empresas',tpop:'T-Pop',awards:'Prêmios',creators:'Criadores',agenda:'Agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const a=document.querySelector('.nav a[href="#'+id+'"]');if(a)a.hidden=v.sections[key]===false;});
-  document.querySelectorAll('img[data-owner-image-key]').forEach(img=>{const replacement=v.images[img.dataset.ownerImageKey];if(replacement)img.src=replacement;});
+  document.querySelectorAll('main img,header img,footer img').forEach((img,index)=>{const key=siteImageKey(img,index);const replacement=v.images[key];if(replacement)img.src=replacement;});
   siteSettings=v;
  }
  async function loadSiteSettings(fillForm=false){
