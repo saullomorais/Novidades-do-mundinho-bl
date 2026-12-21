@@ -222,7 +222,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   <div class="tagline">Sua revista do mundo BL e T-Pop.</div>
 </header>
 <nav class="nav" aria-label="Navegação principal">
-  <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#agenda">Agenda</a><a href="#premios">Premiações</a>
+  <a href="#inicio">Início</a><a href="#agenda">Agenda</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
   <section class="hero">
@@ -235,6 +235,15 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
       <article class="side-card"><span class="pill">Radar BL</span><div><h3>Do anúncio ao último episódio.</h3><p>Acompanhe novidades de séries, elencos, teasers e produções.</p></div></article>
       <article class="side-card"><span class="pill">Som na caixa</span><div><h3>T-Pop em destaque.</h3><p>Combacks, singles, videoclipes, grupos e novidades dos artistas.</p></div></article>
     </div>
+  </section>
+  <section class="section" id="agenda">
+    <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Próximas estreias por data e país.</p></div>
+    <div class="agenda-tools">
+      <select id="agendaCountry" aria-label="Filtrar por país"><option value="">Todos os países</option><option>Tailândia</option><option>Coreia do Sul</option><option>Japão</option><option>China</option><option>Taiwan</option><option>Filipinas</option></select>
+      <select id="agendaMonth" aria-label="Filtrar por mês"><option value="">Todos os meses</option><option value="2026-12">Dezembro 2026</option><option value="2027-01">Janeiro 2027</option><option value="2027-02">Fevereiro 2027</option></select>
+    </div>
+    <div class="agenda-grid" id="agendaList"><div class="agenda-empty">Carregando próximas estreias… ♡</div></div>
+    <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
   </section>
   <section class="section" id="ultimas">
     <div class="section-head"><h2>Últimas notícias</h2><p>Novidades verificadas do universo BL e T-Pop.</p></div>
@@ -364,15 +373,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="latest-grid" id="creatorsNews"><div class="news-empty"><strong>Preparando o radar brasileiro…</strong><p>As notícias sobre criadores de conteúdo BL do Brasil aparecerão aqui quando forem encontradas nas fontes monitoradas.</p></div></div>
     <div class="creators-note">Esta editoria reúne notícias e publicações públicas. A presença de um criador no radar não representa parceria ou vínculo com o portal.</div>
   </section>
-  <section class="section" id="agenda">
-    <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Próximas estreias por data e país.</p></div>
-    <div class="agenda-tools">
-      <select id="agendaCountry" aria-label="Filtrar por país"><option value="">Todos os países</option><option>Tailândia</option><option>Coreia do Sul</option><option>Japão</option><option>China</option><option>Taiwan</option><option>Filipinas</option></select>
-      <select id="agendaMonth" aria-label="Filtrar por mês"><option value="">Todos os meses</option><option value="2026-12">Dezembro 2026</option><option value="2027-01">Janeiro 2027</option><option value="2027-02">Fevereiro 2027</option></select>
-    </div>
-    <div class="agenda-grid" id="agendaList"><div class="agenda-empty">Carregando próximas estreias… ♡</div></div>
-    <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
-  </section>
+
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div><h2>Novidades do Mundinho BL</h2><p>Um portal feito por fãs, para quem acompanha cada novidade.</p></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="admin-open" id="adminOpen" type="button">⚙ Área do proprietário</button><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
 
