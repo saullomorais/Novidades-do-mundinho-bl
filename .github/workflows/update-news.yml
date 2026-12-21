@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/update_news.py"
       - "scripts/update_agenda.py"
+      - "scripts/update_filming.py"
       - "index.html"
       - ".github/workflows/update-news.yml"
   schedule:
@@ -30,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validar sintaxe dos atualizadores
-        run: python -m py_compile scripts/update_news.py scripts/update_agenda.py
+        run: python -m py_compile scripts/update_news.py scripts/update_agenda.py scripts/update_filming.py
       - name: Validar JavaScript do portal
         run: |
           python - <<'PY'
@@ -45,12 +46,14 @@ jobs:
         run: python scripts/update_news.py
       - name: Atualizar agenda de lançamentos BL
         run: python scripts/update_agenda.py
-      - name: Publicar novidades e agenda
+      - name: Atualizar Qs das gravações BL
+        run: python scripts/update_filming.py
+      - name: Publicar novidades, agenda e gravações
         run: |
-          if [[ -n "$(git status --porcelain news.json agenda.json)" ]]; then
+          if [[ -n "$(git status --porcelain news.json agenda.json filming.json)" ]]; then
             git config user.name "Mundinho BL Bot"
             git config user.email "actions@users.noreply.github.com"
-            git add news.json agenda.json
+            git add news.json agenda.json filming.json
             git commit -m "Atualiza notícias automaticamente"
             for attempt in 1 2 3; do
               if git pull --rebase origin main && git push; then
