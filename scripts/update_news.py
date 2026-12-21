@@ -238,6 +238,12 @@ def official_image_for(article):
     )).lower()
 
     title_art = (
+        ("gunshot",
+         "https://i.ytimg.com/vi/GF-FqoLWYwA/maxresdefault.jpg"),
+        ("lovers & gangsters",
+         "https://i.ytimg.com/vi/Hyt9K8PMzWc/maxresdefault.jpg"),
+        ("lovers and gangsters",
+         "https://i.ytimg.com/vi/Hyt9K8PMzWc/maxresdefault.jpg"),
         ("i will always save you",
          "https://boyslovefrance.wordpress.com/wp-content/uploads/2025/11/iwillalwayssaveyou_poster01.jpg"),
         ("the grim lover",
