@@ -1004,7 +1004,7 @@ loadAgenda();
  function siteImageKey(img,index){
   if(img.dataset.ownerImageKey)return img.dataset.ownerImageKey;
   const base=(img.getAttribute('alt')||img.getAttribute('src')||'imagem').toLowerCase().replace('https://','').replace('http://','').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'imagem';
-  img.dataset.ownerImageKey='site-'+base+'-'+index;return img.dataset.ownerImageKey;
+  img.dataset.ownerImageKey='site-'+base;return img.dataset.ownerImageKey;
  }
  function renderSiteImageManager(){
   const imgs=[...document.querySelectorAll('main img,header img,footer img')];
