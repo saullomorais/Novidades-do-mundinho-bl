@@ -66,9 +66,9 @@ def poster_for(title, source_url):
             if len(word) >= 3 and word not in {"the", "and", "with", "from"}
         }
         ranked = []
-        for tag in re.findall(r"<img\\b[^>]*>", window, re.I):
+        for tag in re.findall(r"<img\b[^>]*>", window, re.I):
             attrs = dict((key.lower(), html.unescape(value)) for key, value in
-                         re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+                         re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
             raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or attrs.get("srcset", "")
             if not raw or raw.startswith("data:"):
                 continue
