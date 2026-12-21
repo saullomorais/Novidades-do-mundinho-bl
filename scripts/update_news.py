@@ -151,6 +151,75 @@ def page_image_for(url):
         print(f"Imagem da página indisponível ({url}): {exc}")
     return ""
 
+# Imagens devem vir das páginas oficiais das produtoras, nunca de thumbnails aleatórias de portais.
+OFFICIAL_IMAGE_SOURCES = {
+    "GMMTV": {
+        "terms": ("gmmtv", "gmm-tv", "gmm tv"),
+        "query": '(site:gmm-tv.com OR site:youtube.com/@gmmtv OR site:youtube.com/channel/UC8BzJM6_VbZTdiNLD4R1jxQ)',
+        "hosts": ("gmm-tv.com", "youtube.com"),
+    },
+    "Domundi": {
+        "terms": ("domundi", "mandee work", "mandee"),
+        "query": '(site:youtube.com/@DomundiTV OR site:youtube.com/@DMDMUSIC)',
+        "hosts": ("youtube.com",),
+    },
+}
+
+def official_page_image_for(url, company):
+    """Só aceita a imagem de uma página pertencente à fonte oficial pesquisada."""
+    try:
+        request = urllib.request.Request(url, headers={**HEADERS, "Accept": "text/html"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            page = response.read(450000).decode("utf-8", errors="ignore")
+            final_url = response.geturl()
+        host = (urllib.parse.urlparse(final_url).hostname or "").lower()
+        allowed = OFFICIAL_IMAGE_SOURCES[company]["hosts"]
+        if not any(host == item or host.endswith("." + item) for item in allowed):
+            return ""
+        # No YouTube, confirma também que a página aponta para o canal oficial pesquisado.
+        if host.endswith("youtube.com"):
+            marker = page.lower()
+            if company == "GMMTV" and not any(x in marker for x in ("gmmtv official", "uc8bzjm6_vbztdinld4r1jxq", "@gmmtv")):
+                return ""
+            if company == "Domundi" and not any(x in marker for x in ("domundi tv", "@domunditv", "dmd music")):
+                return ""
+        for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
+            attrs = dict((key.lower(), html.unescape(value)) for key, value in re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+            prop = (attrs.get("property") or attrs.get("name") or "").lower()
+            candidate = attrs.get("content", "").strip()
+            if prop in ("og:image", "og:image:url", "twitter:image", "twitter:image:src") and candidate:
+                candidate = urllib.parse.urljoin(final_url, candidate)
+                if candidate.startswith("https://"):
+                    return candidate
+    except Exception as exc:
+        print(f"Imagem oficial indisponível ({company}, {url}): {exc}")
+    return ""
+
+def official_image_for(article):
+    """Localiza uma publicação oficial relacionada ao título e usa a imagem dela."""
+    text = (article.get("originalTitle", "") + " " + article.get("originalSummary", "")).lower()
+    for company, config in OFFICIAL_IMAGE_SOURCES.items():
+        if not any(term in text for term in config["terms"]):
+            continue
+        title = clean(article.get("originalTitle", ""))[:180]
+        query = f'"{title}" {config["query"]}'
+        rss_url = BASE.format(urllib.parse.quote(query))
+        try:
+            request = urllib.request.Request(rss_url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=15) as response:
+                root = ET.fromstring(response.read())
+            for item in root.findall(".//item")[:5]:
+                link = get_text(item, ["link"])
+                if not link:
+                    continue
+                image_url = official_page_image_for(link, company)
+                if image_url:
+                    article["imageSource"] = "official_" + company.lower()
+                    return image_url
+        except Exception as exc:
+            print(f"Busca de imagem oficial indisponível ({company}): {exc}")
+    return ""
+
 def translate_to_portuguese(text):
     if not text:
         return text
@@ -246,14 +315,15 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
-    # Usa exclusivamente a imagem OG/Twitter da página original da matéria.
-    # Ignora miniaturas genéricas do RSS/Google Notícias para evitar fotos trocadas.
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        image_urls = list(pool.map(lambda item: page_image_for(item["url"]), articles))
+    # Busca imagens em publicações oficiais das produtoras reconhecidas.
+    # Se não houver correspondência oficial, deixa sem foto para não exibir imagem errada.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        image_urls = list(pool.map(official_image_for, articles))
     for article, image_url in zip(articles, image_urls):
         article["image"] = image_url or ""
-        article["imageSource"] = "original_article_metadata" if image_url else ""
-    print(f"Imagens oficiais da página original encontradas: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
+        if not image_url:
+            article["imageSource"] = ""
+    print(f"Imagens encontradas em fontes oficiais: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
     # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
     previous = {}
     try:
