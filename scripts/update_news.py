@@ -243,9 +243,9 @@ def official_image_for(article):
         ("the grim lover",
          "https://pbs.twimg.com/media/G_wpS7BXkAELx8s.jpg"),
         ("kiss me, remember",
-         "https://pbs.twimg.com/media/G6qA4L1XIAAlTdZ.jpg"),
+         "https://image.idntimes.com/post/20251229/iisre7ffq2ahd_5554f48d-536f-4c35-ab3e-b95148e57c86.jpg"),
         ("kiss-me-remember",
-         "https://pbs.twimg.com/media/G6qA4L1XIAAlTdZ.jpg"),
+         "https://image.idntimes.com/post/20251229/iisre7ffq2ahd_5554f48d-536f-4c35-ab3e-b95148e57c86.jpg"),
     )
     for term, image_url in title_art:
         if term in identity:
