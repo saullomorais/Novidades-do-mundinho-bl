@@ -63,11 +63,11 @@ def poster_for(title, source_url):
             return ""
         # Janela curta em torno do título para não capturar a foto de outro BL.
         window = page[max(0, position - 1400):position + len(title) + 1400]
-        tags = re.findall(r"<img\\b[^>]*>", window, re.I)
+        tags = re.findall(r"<img\b[^>]*>", window, re.I)
         ranked = []
         for tag in tags:
             attrs = dict((key.lower(), html.unescape(value)) for key, value in
-                         re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+                         re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
             alt = (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
             raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or ""
             if not raw or raw.startswith("data:"):
