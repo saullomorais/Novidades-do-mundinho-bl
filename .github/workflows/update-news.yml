@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/update_news.py"
       - "scripts/update_agenda.py"
+      - "index.html"
       - ".github/workflows/update-news.yml"
   schedule:
     - cron: "0 */3 * * *"
@@ -37,7 +38,7 @@ jobs:
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           scripts = re.findall(r"<script[^>]*>([\s\S]*?)</script>", html, re.I)
-          Path("/tmp/portal.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/portal.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/portal.js
       - name: Buscar notícias nos feeds
