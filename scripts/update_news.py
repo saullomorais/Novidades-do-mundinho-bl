@@ -5,6 +5,7 @@ import time
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -126,6 +127,30 @@ def image_for(item):
     match = re.search(r"""<img[^>]+src=["']([^"']+)""", desc, re.I)
     return match.group(1) if match and match.group(1).startswith("https://") else ""
 
+def page_image_for(url):
+    """Busca a imagem editorial OG/Twitter da própria página da notícia."""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme != "https" or not parsed.netloc:
+            return ""
+        if any(host in parsed.netloc.lower() for host in ("instagram.com", "tiktok.com", "x.com", "twitter.com")):
+            return ""
+        request = urllib.request.Request(url, headers={**HEADERS, "Accept": "text/html"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            page = response.read(350000).decode("utf-8", errors="ignore")
+            final_url = response.geturl()
+        for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
+            attrs = dict((key.lower(), html.unescape(value)) for key, value in re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+            prop = (attrs.get("property") or attrs.get("name") or "").lower()
+            candidate = attrs.get("content", "").strip()
+            if prop in ("og:image", "og:image:url", "twitter:image", "twitter:image:src") and candidate:
+                candidate = urllib.parse.urljoin(final_url, candidate)
+                if candidate.startswith("https://"):
+                    return candidate
+    except Exception as exc:
+        print(f"Imagem da página indisponível ({url}): {exc}")
+    return ""
+
 def translate_to_portuguese(text):
     if not text:
         return text
@@ -221,6 +246,13 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
+    # Completa feeds sem imagem usando a foto OG/Twitter da própria notícia.
+    missing_images = [article for article in articles[:60] if not article.get("image")]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for article, image_url in zip(missing_images, pool.map(lambda item: page_image_for(item["url"]), missing_images)):
+            if image_url:
+                article["image"] = image_url
+    print(f"Imagens editoriais encontradas: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
     # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
     previous = {}
     try:
