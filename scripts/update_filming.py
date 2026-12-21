@@ -58,9 +58,9 @@ def is_bl_line(line):
     return True
 
 def add_item(store, title, q, day, link):
-    title = re.sub(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2},?\\s+\\d{4}\\s*\\|\\s*", "", title, flags=re.I)
-    title = re.sub(r"\\s+", " ", title).strip(" -–—|:[]")
-    title = re.sub(r"\\s*\\[[^]]*\\]\\s*$", "", title).strip()
+    title = re.sub(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},?\s+\d{4}\s*\|\s*", "", title, flags=re.I)
+    title = re.sub(r"\s+", " ", title).strip(" -–—|:[]")
+    title = re.sub(r"\s*\[[^]]*\]\s*$", "", title).strip()
     if title.lower() in {"special", "q", "filming queues", "thai bl"}:
         return
     if not title or len(title) > 90 or not q or not is_bl_line(title):
