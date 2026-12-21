@@ -103,6 +103,11 @@ def main():
         text = plain(body)
         link = entry.findtext("link") or FEED
         published = parse_date(entry.findtext("pubDate") or "")
+        categories = [((node.text or "").strip().lower()) for node in entry.findall("category")]
+        has_gl_tag = any("gl" in tag or "girl love" in tag for tag in categories)
+        has_bl_tag = any("thai bl" in tag or "upcoming bl" in tag or "boys love" in tag for tag in categories)
+        if has_gl_tag and not has_bl_tag:
+            continue
         if published < cutoff:
             continue
 
