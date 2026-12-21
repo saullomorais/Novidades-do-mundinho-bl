@@ -183,8 +183,8 @@ def official_page_image_for(url, company):
                 return ""
             if company == "Domundi" and not any(x in marker for x in ("domundi tv", "@domunditv", "dmd music")):
                 return ""
-        for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
-            attrs = dict((key.lower(), html.unescape(value)) for key, value in re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+        for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+            attrs = dict((key.lower(), html.unescape(value)) for key, value in re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
             prop = (attrs.get("property") or attrs.get("name") or "").lower()
             candidate = attrs.get("content", "").strip()
             if prop in ("og:image", "og:image:url", "twitter:image", "twitter:image:src") and candidate:
