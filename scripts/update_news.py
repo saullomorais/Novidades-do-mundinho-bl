@@ -196,29 +196,16 @@ def official_page_image_for(url, company):
     return ""
 
 def official_image_for(article):
-    """Localiza uma publicação oficial relacionada ao título e usa a imagem dela."""
-    text = (article.get("originalTitle", "") + " " + article.get("originalSummary", "")).lower()
-    for company, config in OFFICIAL_IMAGE_SOURCES.items():
-        if not any(term in text for term in config["terms"]):
-            continue
-        title = clean(article.get("originalTitle", ""))[:180]
-        query = f'"{title}" {config["query"]}'
-        rss_url = BASE.format(urllib.parse.quote(query))
-        try:
-            request = urllib.request.Request(rss_url, headers=HEADERS)
-            with urllib.request.urlopen(request, timeout=15) as response:
-                root = ET.fromstring(response.read())
-            for item in root.findall(".//item")[:5]:
-                link = get_text(item, ["link"])
-                if not link:
-                    continue
-                image_url = official_page_image_for(link, company)
-                if image_url:
-                    article["imageSource"] = "official_" + company.lower()
-                    return image_url
-        except Exception as exc:
-            print(f"Busca de imagem oficial indisponível ({company}): {exc}")
-    return ""
+    """
+    Usa somente a imagem editorial declarada pela própria página da notícia.
+    Não procura uma foto alternativa por palavras-chave: isso causava associação
+    de imagens de outra publicação ao cartão.
+    """
+    url = article.get("url", "")
+    image_url = page_image_for(url) if url else ""
+    if image_url:
+        article["imageSource"] = "article_page"
+    return image_url
 
 def translate_to_portuguese(text):
     if not text:
@@ -315,8 +302,8 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
-    # Busca imagens em publicações oficiais das produtoras reconhecidas.
-    # Se não houver correspondência oficial, deixa sem foto para não exibir imagem errada.
+    # Usa apenas a imagem OG/Twitter da própria URL da notícia.
+    # Se a página não fornecer imagem editorial, o cartão fica sem foto.
     with ThreadPoolExecutor(max_workers=6) as pool:
         image_urls = list(pool.map(official_image_for, articles))
     for article, image_url in zip(articles, image_urls):
