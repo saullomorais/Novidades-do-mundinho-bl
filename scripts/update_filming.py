@@ -21,14 +21,14 @@ class PlainText(HTMLParser):
         super().__init__()
         self.parts = []
     def handle_data(self, data):
-        value = re.sub(r"\\s+", " ", html.unescape(data)).strip()
+        value = re.sub(r"\s+", " ", html.unescape(data)).strip()
         if value:
             self.parts.append(value)
 
 def plain(value):
     parser = PlainText()
     parser.feed(value or "")
-    return "\\n".join(parser.parts)
+    return "\n".join(parser.parts)
 
 def parse_date(value):
     try:
@@ -37,7 +37,7 @@ def parse_date(value):
         return datetime.now(timezone.utc).date()
 
 def line_date(line, fallback):
-    match = re.search(r"\\[(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+(\\d{1,2})\\]", line, re.I)
+    match = re.search(r"\[(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\]", line, re.I)
     if not match:
         return fallback
     month = MONTHS[match.group(1).lower()]
@@ -51,15 +51,15 @@ def line_date(line, fallback):
 
 def is_bl_line(line):
     low = line.lower()
-    if re.search(r"\\b(gl|girl love)\\b", low):
+    if re.search(r"\b(gl|girl love)\b", low):
         return False
     if any(word in low for word in ("filming completed", "completed filming", "final q", "wrap", "airing", "finished filming")):
         return False
     return True
 
 def add_item(store, title, q, day, link):
-    title = re.sub(r"\\s+", " ", title).strip(" -–—|:[]")
-    title = re.sub(r"\\s*\\[[^]]*\\]\\s*$", "", title).strip()
+    title = re.sub(r"\s+", " ", title).strip(" -–—|:[]")
+    title = re.sub(r"\s*\[[^]]*\]\s*$", "", title).strip()
     if not title or len(title) > 90 or not q or not is_bl_line(title):
         return
     key = re.sub(r"[^a-z0-9]", "", title.lower())
@@ -106,19 +106,19 @@ def main():
         if published < cutoff:
             continue
 
-        combined = title_node + "\\n" + text
+        combined = title_node + "\n" + text
         # Publicações individuais costumam trazer "10 Dec, 2026 | Nome Q20".
-        direct = re.search(r"(?:\\d{1,2}\\s+[A-Za-z]{3,9},?\\s+\\d{4}\\s*\\|\\s*)?(.{2,90}?)\\s+Q(\\d{1,3})\\b", title_node, re.I)
+        direct = re.search(r"(?:\d{1,2}\s+[A-Za-z]{3,9},?\s+\d{4}\s*\|\s*)?(.{2,90}?)\s+Q(\d{1,3})\b", title_node, re.I)
         if direct:
             add_item(found, direct.group(1), direct.group(2), published, link)
 
         # Round-ups publicam uma produção por linha; linhas marcadas GL são descartadas.
         for line in combined.splitlines():
-            clean = re.sub(r"^\\s*(?:[-•*]+\\s*)?", "", line).strip()
-            match = re.match(r"^(.{2,90}?)\\s*(?:[-–—:]\\s*)?Q(\\d{1,3})\\b", clean, re.I)
+            clean = re.sub(r"^\s*(?:[-•*]+\s*)?", "", line).strip()
+            match = re.match(r"^(.{2,90}?)\s*(?:[-–—:]\s*)?Q(\d{1,3})\b", clean, re.I)
             if not match:
                 continue
-            if re.search(r"\\b(gl|girl love)\\b", clean, re.I):
+            if re.search(r"\b(gl|girl love)\b", clean, re.I):
                 continue
             day = line_date(clean, published)
             add_item(found, match.group(1), match.group(2), day, link)
