@@ -228,10 +228,30 @@ def official_page_image_for(url, company):
 
 def official_image_for(article):
     """
-    Usa somente a imagem editorial declarada pela própria página da notícia.
-    Não procura uma foto alternativa por palavras-chave: isso causava associação
-    de imagens de outra publicação ao cartão.
+    Prioriza artes promocionais identificadas por título para séries conhecidas.
+    Isso evita que thumbnails genéricas dos portais substituam os pôsteres corretos.
     """
+    identity = " ".join((
+        article.get("originalTitle", ""),
+        article.get("title", ""),
+        article.get("url", ""),
+    )).lower()
+
+    title_art = (
+        ("i will always save you",
+         "https://boyslovefrance.wordpress.com/wp-content/uploads/2025/11/iwillalwayssaveyou_poster01.jpg"),
+        ("the grim lover",
+         "https://pbs.twimg.com/media/G_wpS7BXkAELx8s.jpg"),
+        ("kiss me, remember",
+         "https://pbs.twimg.com/media/G6qA4L1XIAAlTdZ.jpg"),
+        ("kiss-me-remember",
+         "https://pbs.twimg.com/media/G6qA4L1XIAAlTdZ.jpg"),
+    )
+    for term, image_url in title_art:
+        if term in identity:
+            article["imageSource"] = "title_specific_promo_art"
+            return image_url
+
     url = article.get("url", "")
     image_url = page_image_for(url) if url else ""
     if image_url:
