@@ -744,7 +744,7 @@ loadAgenda();
   const id=$('adminContentId').value,type=$('adminContentType').value;
   let image=$('adminImageUrl').value.trim();
   const file=$('adminImageFile').files[0];if(file)image=await uploadImage(file);
-  const row={type,title:$('adminTitleInput').value.trim(),summary:$('adminSummary').value.trim(),image_url:image,source_url:$('adminSource').value.trim()||null,country:$('adminCountry').value.trim()||null,category:$('adminCategory').value.trim()||null,release_date:$('adminDate').value||null,platform:$('adminPlatform').value.trim()||null,status:publish?'published':'draft',updated_at:new Date().toISOString()};
+  const row={type,title:$('adminTitleInput').value.trim(),published_at:publish?new Date().toISOString():null,summary:$('adminSummary').value.trim(),image_url:image,source_url:$('adminSource').value.trim()||null,country:$('adminCountry').value.trim()||null,category:$('adminCategory').value.trim()||null,release_date:$('adminDate').value||null,platform:$('adminPlatform').value.trim()||null,status:publish?'published':'draft',updated_at:new Date().toISOString()};
   if(!row.title)throw new Error('Informe um título.');
   if(id){await api('site_content?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
   else{row.created_by=session.user.id;await api('site_content',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
@@ -768,20 +768,37 @@ loadAgenda();
  async function publishManualContent(){
   const published=manualItems.filter(x=>x.status==='published');
   const mapped=published.filter(x=>x.type==='post'||x.type==='news').map(x=>({title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',source:'Novidades do Mundinho BL',manual:true}));
-  if(window.allNews){const base=window.allNews.filter(x=>!x.manual);window.allNews=[...mapped,...base];if(typeof window.renderNews==='function')window.renderNews(window.allNews)}
+  if(allNews){const base=allNews.filter(x=>!x.manual);allNews=[...mapped,...base];if(typeof renderNews==='function')renderNews(allNews)}
+ }
+ async function publicApi(path){
+  const res=await fetch(url+'/rest/v1/'+path,{headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'}});
+  const body=await res.text();let data=null;try{data=body?JSON.parse(body):null}catch{data=body}
+  if(!res.ok)throw new Error(data?.message||'Falha ao carregar conteúdo público.');
+  return data;
  }
  window.loadManualContent=async()=>{
-  try{const rows=await api('site_content?select=*&status=eq.published&order=created_at.desc');const overrides=await api('site_overrides?select=source_url,image_url,title,summary,hidden');const map=new Map(overrides.map(x=>[x.source_url,x]));
-   if(window.allNews){window.allNews=window.allNews.map(x=>{const o=map.get(x.url);return o?{...x,...(o.image_url?{image:o.image_url}:{}),...(o.title?{title:o.title}:{}),...(o.summary?{summary:o.summary}:{}),...(o.hidden?{hidden:true}:{})}:x}).filter(x=>!x.hidden)}
+  try{
+   const [rows,overrides]=await Promise.all([
+    publicApi('site_content?select=*&status=eq.published&order=created_at.desc'),
+    publicApi('site_overrides?select=source_url,image_url,title,summary,hidden')
+   ]);
+   const map=new Map(overrides.map(x=>[x.source_url,x]));
+   allNews=allNews.map(x=>{const o=map.get(x.url);return o?{...x,...(o.image_url?{image:o.image_url}:{}),...(o.title?{title:o.title}:{}),...(o.summary?{summary:o.summary}:{}),...(o.hidden?{hidden:true}:{})}:x}).filter(x=>!x.hidden);
    const mapped=rows.filter(x=>x.type==='post'||x.type==='news').map(x=>({title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',source:'Novidades do Mundinho BL',manual:true}));
-   if(window.allNews){window.allNews=[...mapped,...window.allNews];if(typeof window.renderNews==='function')window.renderNews(window.allNews)}
+   allNews=[...mapped,...allNews];
+   if(typeof renderNews==='function')renderNews(allNews);
+   if(typeof renderCreatorsNews==='function')renderCreatorsNews(allNews);
+   if(typeof renderInterviewNews==='function')renderInterviewNews(allNews);
+   const agendaResponse=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
+   if(agendaResponse.ok){const agendaData=await agendaResponse.json();allAgenda=Array.isArray(agendaData.titles)?agendaData.titles:[];}
    const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||''}));
-   if(agendaRows.length&&window.allAgenda){window.allAgenda=[...agendaRows,...window.allAgenda];if(typeof window.renderAgenda==='function')window.renderAgenda()}
+   allAgenda=[...agendaRows,...allAgenda];
+   if(typeof renderAgenda==='function')renderAgenda();
   }catch(e){console.warn('Conteúdo editorial manual indisponível:',e.message)}
  };
  function renderPhotoSearch(){
   const q=($('adminPhotoSearch').value||'').toLowerCase();
-  const items=(window.allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
+  const items=(allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
   $('adminPhotoResults').innerHTML=items.map((x,i)=>'<button class="admin-item" type="button" data-photo="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.image?'<img src="'+escape(x.image)+'" alt="">':'<span style="width:54px;height:54px;display:grid;place-items:center;background:#f1efff">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.source||'Fonte')+'</small></span></button>').join('')||'<p class="admin-help">Nenhuma notícia encontrada.</p>';
   $('adminPhotoResults').querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>selectPhoto(items[Number(b.dataset.photo)])));
  }
@@ -794,7 +811,7 @@ loadAgenda();
    selectedArticle.image=image;status('adminPhotoStatus','Foto corrigida e salva! A alteração será mantida nas próximas atualizações.');await window.loadManualContent();
   }catch(e){status('adminPhotoStatus',e.message)}
  });
- if(window.loadManualContent)window.loadManualContent();
+ Promise.all([loadNews(),loadAgenda()]).then(()=>window.loadManualContent());
 })();
 </script>
 </body>
