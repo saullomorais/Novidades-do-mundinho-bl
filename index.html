@@ -415,7 +415,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      </div>
     </section>
     <section id="adminTabPhotos" hidden>
-     <div class="admin-grid"><div class="admin-panel"><h3>Encontrar notícia</h3><div class="admin-field"><label for="adminPhotoSearch">Pesquisar por título</label><input id="adminPhotoSearch" placeholder="Ex.: Gunshot, The Grim Lover..."></div><div class="admin-list" id="adminPhotoResults"></div></div><div class="admin-panel"><h3>Trocar imagem</h3><div id="adminPhotoSelected" class="admin-help">Escolha uma notícia na lista ao lado.</div><div class="admin-field"><label for="adminOverrideUrl">Nova URL da imagem</label><input id="adminOverrideUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminOverrideFile">Ou envie uma foto do celular</label><input id="adminOverrideFile" type="file" accept="image/*"></div><button class="admin-btn" id="adminSavePhoto" type="button" disabled>Salvar nova imagem</button><div class="admin-status" id="adminPhotoStatus"></div></div></div>
+     <div class="admin-grid"><div class="admin-panel"><h3>Encontrar notícia</h3><div class="admin-field"><label for="adminPhotoSearch">Pesquisar por título</label><input id="adminPhotoSearch" placeholder="Ex.: Gunshot, The Grim Lover..."></div><div class="admin-list" id="adminPhotoResults"></div></div><div class="admin-panel"><h3>Trocar imagem</h3><div id="adminPhotoSelected" class="admin-help">Escolha uma notícia na lista ao lado.</div><div class="admin-field"><label for="adminOverrideTitle">Título corrigido</label><input id="adminOverrideTitle" placeholder="Deixe em branco para manter o título atual"></div><div class="admin-field"><label for="adminOverrideSummary">Texto / resumo corrigido</label><textarea id="adminOverrideSummary" placeholder="Deixe em branco para manter o texto atual"></textarea></div><div class="admin-field"><label for="adminOverrideUrl">Nova URL da imagem</label><input id="adminOverrideUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminOverrideFile">Ou envie uma foto do celular</label><input id="adminOverrideFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" id="adminSavePhoto" type="button" disabled>Salvar alterações</button><button class="admin-btn danger" id="adminHideArticle" type="button" disabled>Ocultar notícia</button></div><div class="admin-status" id="adminPhotoStatus"></div></div></div>
     </section>
     <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
    </div>
@@ -803,15 +803,19 @@ loadAgenda();
   $('adminPhotoResults').querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>selectPhoto(items[Number(b.dataset.photo)])));
  }
  $('adminPhotoSearch').addEventListener('input',renderPhotoSearch);
- function selectPhoto(article){selectedArticle=article;$('adminPhotoSelected').innerHTML='<strong>'+escape(article.title)+'</strong>'+(article.image?'<img src="'+escape(article.image)+'" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:12px 0;border-radius:10px">':'');$('adminOverrideUrl').value=article.image||'';$('adminSavePhoto').disabled=false}
+ function selectPhoto(article){selectedArticle=article;$('adminOverrideTitle').value=article.title||'';$('adminOverrideSummary').value=article.summary||'';$('adminHideArticle').disabled=false;$('adminPhotoSelected').innerHTML='<strong>'+escape(article.title)+'</strong>'+(article.image?'<img src="'+escape(article.image)+'" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:12px 0;border-radius:10px">':'');$('adminOverrideUrl').value=article.image||'';$('adminSavePhoto').disabled=false}
  $('adminSavePhoto').addEventListener('click',async()=>{
   if(!selectedArticle)return;
   try{let image=$('adminOverrideUrl').value.trim();const file=$('adminOverrideFile').files[0];if(file)image=await uploadImage(file);if(!image)throw new Error('Informe uma URL ou envie uma imagem.');
-   await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,image_url:image,updated_at:new Date().toISOString()})});
-   selectedArticle.image=image;status('adminPhotoStatus','Foto corrigida e salva! A alteração será mantida nas próximas atualizações.');await window.loadManualContent();
+   await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,image_url:image||null,title:$('adminOverrideTitle').value.trim()||null,summary:$('adminOverrideSummary').value.trim()||null,hidden:false,updated_at:new Date().toISOString()})});
+   selectedArticle.image=image;status('adminPhotoStatus','Alterações salvas! Elas serão mantidas nas próximas atualizações.');await window.loadManualContent();
   }catch(e){status('adminPhotoStatus',e.message)}
  });
- Promise.all([loadNews(),loadAgenda()]).then(()=>window.loadManualContent());
+ $('adminHideArticle').addEventListener('click',async()=>{
+  if(!selectedArticle||!confirm('Ocultar esta notícia do site?'))return;
+  try{await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,hidden:true,updated_at:new Date().toISOString()})});status('adminPhotoStatus','Notícia ocultada do site.');await window.loadManualContent()}catch(e){status('adminPhotoStatus',e.message)}
+ });
+  Promise.all([loadNews(),loadAgenda()]).then(()=>window.loadManualContent());
 })();
 </script>
 </body>
