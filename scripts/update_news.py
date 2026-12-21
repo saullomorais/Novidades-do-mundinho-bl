@@ -11,6 +11,18 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 QUERIES = [
+    ('Thai BL actor interview magazine OR editorial OR cover story', "TAILÂNDIA", "ENTREVISTAS REVISTAS"),
+    ('Thai BL actors podcast interview conversation', "TAILÂNDIA", "ENTREVISTAS PODCASTS"),
+    ('Thai BL actors talk show television interview variety show', "TAILÂNDIA", "ENTREVISTAS TV"),
+    ('Korean BL actors interview magazine OR editorial OR cover story', "COREIA DO SUL", "ENTREVISTAS REVISTAS"),
+    ('Korean BL actors podcast interview conversation', "COREIA DO SUL", "ENTREVISTAS PODCASTS"),
+    ('Korean BL actors television talk show interview', "COREIA DO SUL", "ENTREVISTAS TV"),
+    ('Japanese BL actors magazine interview OR editorial', "JAPÃO", "ENTREVISTAS REVISTAS"),
+    ('Japanese BL actors podcast interview', "JAPÃO", "ENTREVISTAS PODCASTS"),
+    ('Japanese BL actors television interview talk show', "JAPÃO", "ENTREVISTAS TV"),
+    ('Chinese BL actors magazine interview OR editorial OR danmei actors', "CHINA", "ENTREVISTAS REVISTAS"),
+    ('Chinese BL actors podcast interview OR conversation', "CHINA", "ENTREVISTAS PODCASTS"),
+    ('Chinese BL actors television interview talk show', "CHINA", "ENTREVISTAS TV"),
     ('"Thai BL" OR "Boys Love Thailand" OR ซีรีส์วาย', "TAILÂNDIA", "BL"),
     ('"Korean BL" OR "K-BL" drama OR 한국 BL', "COREIA DO SUL", "BL"),
     ('"Japanese BL" OR "J-BL" drama OR BLドラマ', "JAPÃO", "BL"),
