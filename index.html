@@ -436,7 +436,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    </div>
    <div id="adminDashboard" hidden>
     <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
-    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button></nav>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
       <div class="admin-panel">
@@ -466,7 +466,10 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
     <section id="adminTabCreators" hidden><div class="admin-grid"><div class="admin-panel"><h3>Nova publicação para Creators Brasil</h3><p class="admin-help">Publicações publicadas aparecem na editoria do site.</p><form id="adminCreatorForm"><input type="hidden" id="adminCreatorId"><div class="admin-field"><label for="adminCreatorHandle">Creator / @ do perfil</label><input id="adminCreatorHandle" required maxlength="100" placeholder="@nome"></div><div class="admin-field"><label for="adminCreatorTitle">Título</label><input id="adminCreatorTitle" required maxlength="220"></div><div class="admin-field"><label for="adminCreatorText">Texto / legenda</label><textarea id="adminCreatorText" required></textarea></div><div class="admin-field"><label for="adminCreatorImage">Imagem (URL) ou envie foto</label><input id="adminCreatorImage" type="url" placeholder="https://..."><input id="adminCreatorFile" type="file" accept="image/*"></div><div class="admin-field"><label for="adminCreatorLink">Link original (opcional)</label><input id="adminCreatorLink" type="url"></div><div class="admin-actions"><button class="admin-btn" type="submit">Publicar</button><button class="admin-btn secondary" id="adminCreatorDraft" type="button">Salvar rascunho</button><button class="admin-btn secondary" id="adminCreatorClear" type="button">Limpar</button></div></form><div class="admin-status" id="adminCreatorStatus"></div></div><div class="admin-panel"><h3>Publicações de creators</h3><div class="admin-list" id="adminCreatorList"></div></div></div></section>
      <section id="adminTabAwards" hidden><div class="admin-grid"><div class="admin-panel"><h3>Criar edição da premiação</h3><form id="adminAwardForm"><div class="admin-field"><label for="adminAwardName">Nome da premiação</label><input id="adminAwardName" required placeholder="Prêmios do Mundinho BL"></div><div class="admin-field"><label for="adminAwardEdition">Edição</label><input id="adminAwardEdition" required placeholder="2026"></div><div class="admin-field"><label for="adminAwardDescription">Descrição</label><textarea id="adminAwardDescription"></textarea></div><button class="admin-btn" type="submit">Criar edição</button></form><div class="admin-status" id="adminAwardStatus"></div></div><div class="admin-panel"><h3>Edição e categorias</h3><div class="admin-field"><label for="adminAwardSelect">Edição</label><select id="adminAwardSelect"><option value="">Carregando…</option></select></div><div class="admin-actions"><button class="admin-btn secondary" id="adminAwardToggle" type="button">Abrir / encerrar votação</button><button class="admin-btn secondary" id="adminAwardRefresh" type="button">Atualizar</button></div><form id="adminAwardCategoryForm"><div class="admin-field"><label for="adminAwardCategory">Nova categoria</label><input id="adminAwardCategory" required placeholder="Melhor casal"></div><div class="admin-field"><label for="adminAwardCategoryDescription">Descrição</label><input id="adminAwardCategoryDescription"></div><button class="admin-btn" type="submit">Adicionar categoria</button></form><div class="admin-status" id="adminAwardCategoryStatus"></div></div><div class="admin-panel"><h3>Adicionar indicado</h3><form id="adminNomineeForm"><div class="admin-field"><label for="adminNomineeCategory">Categoria</label><select id="adminNomineeCategory" required><option value="">Escolha uma categoria</option></select></div><div class="admin-field"><label for="adminNomineeName">Nome do indicado</label><input id="adminNomineeName" required></div><div class="admin-field"><label for="adminNomineeDetail">Descrição / obra / ship</label><input id="adminNomineeDetail"></div><div class="admin-field"><label for="adminNomineeImage">Foto (URL) ou envie foto</label><input id="adminNomineeImage" type="url"><input id="adminNomineeFile" type="file" accept="image/*"></div><button class="admin-btn" type="submit">Adicionar indicado</button></form><div class="admin-status" id="adminNomineeStatus"></div></div><div class="admin-panel"><h3>Categorias e indicados</h3><div id="adminAwardOverview" class="admin-list"></div></div></div></section>
-     <section id="adminTabSettings" hidden>
+     <section id="adminTabImages" hidden>
+     <div class="admin-panel"><h3>Gerenciar imagens do site</h3><p class="admin-help">Aqui você pode substituir imagens fixas da identidade e das áreas visuais do site. Para imagens de notícias automáticas, use a aba Notícias e fotos. As imagens de posts, creators e indicados também podem ser alteradas ao editar cada conteúdo.</p><div class="admin-actions"><button class="admin-btn secondary" id="adminImagesRefresh" type="button">Atualizar lista de imagens</button></div><div class="admin-grid" style="margin-top:14px"><div class="admin-list" id="adminSiteImagesList"></div><div class="admin-panel" style="background:#f8f8ff"><h4 style="margin-top:0">Editar imagem selecionada</h4><div id="adminSiteImagePreview" class="admin-help">Escolha uma imagem da lista.</div><div class="admin-field"><label for="adminSiteImageUrl">URL da nova imagem</label><input id="adminSiteImageUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminSiteImageFile">Ou envie uma imagem do celular</label><input id="adminSiteImageFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" id="adminSiteImageSave" type="button" disabled>Salvar imagem</button><button class="admin-btn secondary" id="adminSiteImageReset" type="button" disabled>Restaurar original</button></div><div class="admin-status" id="adminSiteImageStatus"></div></div></div></div>
+    </section>
+    <section id="adminTabSettings" hidden>
      <div class="admin-panel">
       <h3>Personalizar o site inteiro</h3>
       <p class="admin-help">Edite a identidade da revista, textos da capa, cores, rodapé e escolha quais editorias aparecem. As mudanças são salvas no banco e continuam após as atualizações automáticas.</p>
@@ -833,7 +836,8 @@ loadAgenda();
  client.auth.onAuthStateChange((_event,s)=>{session=s});
  document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
-  ['editor','photos','manage','creators','awards','settings'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true);
+  ['editor','photos','manage','creators','awards','settings','images'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true);
+  if(tab.dataset.adminTab==='images')renderSiteImageManager();
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
   if(tab.dataset.adminTab==='manage')loadManualItems();
   if(tab.dataset.adminTab==='creators')loadCreatorItems();
@@ -966,7 +970,7 @@ loadAgenda();
  let siteSettings={...defaultSiteSettings};
  const settingFields={siteTitle:'setSiteTitle',tagline:'setTagline',topline:'setTopline',heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText'};
  function applySiteSettings(cfg){
-  const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};
+  const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};v.images={...(cfg?.images||{})};
   document.documentElement.style.setProperty('--blue',v.colorPrimary);document.documentElement.style.setProperty('--purple',v.colorSecondary);document.documentElement.style.setProperty('--paper',v.colorBackground);document.documentElement.style.setProperty('--ink',v.colorText);document.documentElement.style.setProperty('--rose',v.colorSecondary);document.documentElement.style.setProperty('--wine',v.colorPrimary);
   const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
   text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.hero-main .kicker',v.heroKicker);text('.hero-main h2',v.heroTitle);text('.hero-main p',v.heroText);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
@@ -976,6 +980,7 @@ loadAgenda();
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
   const navMap={interviews:'Entrevistas',filming:'Gravações',companies:'Empresas',tpop:'T-Pop',awards:'Prêmios',creators:'Criadores',agenda:'Agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const a=document.querySelector('.nav a[href="#'+id+'"]');if(a)a.hidden=v.sections[key]===false;});
+  document.querySelectorAll('img[data-owner-image-key]').forEach(img=>{const replacement=v.images[img.dataset.ownerImageKey];if(replacement)img.src=replacement;});
   siteSettings=v;
  }
  async function loadSiteSettings(fillForm=false){
@@ -989,11 +994,31 @@ loadAgenda();
   e.preventDefault();try{
    const cfg={};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
    cfg.sections={};Object.keys(defaultSiteSettings.sections).forEach(key=>cfg.sections[key]=$('show'+key[0].toUpperCase()+key.slice(1)).checked);
+   cfg.images={...(siteSettings.images||{})};
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
    applySiteSettings(cfg);status('adminSettingsStatus','Personalização salva e publicada!'); 
   }catch(e){status('adminSettingsStatus',e.message)}
  });
  $('adminSettingsReset').addEventListener('click',()=>{if(!confirm('Restaurar os textos, cores e editorias ao padrão?'))return;applySiteSettings(defaultSiteSettings);loadSiteSettings(true).then(()=>{Object.entries(settingFields).forEach(([key,id])=>$(id).value=defaultSiteSettings[key]);Object.keys(defaultSiteSettings.sections).forEach(key=>$('show'+key[0].toUpperCase()+key.slice(1)).checked=true)})});
+ let selectedSiteImage=null;
+ function siteImageKey(img,index){
+  if(img.dataset.ownerImageKey)return img.dataset.ownerImageKey;
+  const base=(img.getAttribute('alt')||img.getAttribute('src')||'imagem').toLowerCase().replace(/^https?:\\/\\//,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'imagem';
+  img.dataset.ownerImageKey='site-'+base+'-'+index;return img.dataset.ownerImageKey;
+ }
+ function renderSiteImageManager(){
+  const imgs=[...document.querySelectorAll('main img,header img,footer img')];
+  const rows=imgs.map((img,index)=>({img,index,key:siteImageKey(img,index),src:img.currentSrc||img.src,alt:img.alt||'Imagem sem descrição'}));
+  $('adminSiteImagesList').innerHTML=rows.length?rows.map((x,i)=>'<button class="admin-item" type="button" data-site-image="'+i+'" style="text-align:left;background:#fff;width:100%"><img src="'+escape(x.src)+'" alt=""><span class="admin-item-copy"><strong>'+escape(x.alt)+'</strong><small>'+escape(x.key)+'</small></span></button>').join(''):'<p class="admin-help">Não foram encontradas imagens fixas nesta página. Imagens dinâmicas são editadas nas suas respectivas áreas.</p>';
+  $('adminSiteImagesList').querySelectorAll('[data-site-image]').forEach(b=>b.addEventListener('click',()=>selectSiteImage(rows[Number(b.dataset.siteImage)])));
+ }
+ function selectSiteImage(item){selectedSiteImage=item;$('adminSiteImageUrl').value=siteSettings.images?.[item.key]||item.img.getAttribute('src')||'';$('adminSiteImagePreview').innerHTML='<strong>'+escape(item.alt)+'</strong><img src="'+escape(item.src)+'" alt="" style="display:block;max-width:100%;max-height:190px;object-fit:contain;margin:12px 0;border-radius:10px">';$('adminSiteImageSave').disabled=false;$('adminSiteImageReset').disabled=!siteSettings.images?.[item.key];status('adminSiteImageStatus','Imagem selecionada.');}
+ async function persistSiteImages(images){
+  const cfg={...siteSettings,images};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg);
+ }
+ $('adminImagesRefresh').addEventListener('click',renderSiteImageManager);
+ $('adminSiteImageSave').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{let url=$('adminSiteImageUrl').value.trim();const file=$('adminSiteImageFile').files[0];if(file)url=await uploadImage(file);if(!/^https:\\/\\//i.test(url))throw new Error('Informe uma URL https ou envie uma imagem.');const images={...(siteSettings.images||{}),[selectedSiteImage.key]:url};await persistSiteImages(images);status('adminSiteImageStatus','Imagem atualizada e salva!');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
+ $('adminSiteImageReset').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{const images={...(siteSettings.images||{})};delete images[selectedSiteImage.key];await persistSiteImages(images);status('adminSiteImageStatus','Imagem original restaurada.');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
  function renderPhotoSearch(){
   const q=($('adminPhotoSearch').value||'').toLowerCase();
   const items=(allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
