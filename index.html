@@ -387,7 +387,7 @@ function renderNews(items){
     const date=article.date?new Date(article.date):null;
     const dateText=date&&!isNaN(date)?date.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'Atualização recente';
     const image=article.image&&/^https:\/\//i.test(article.image)?article.image:'';
-    const visual=image?'<div class="news-image has-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Imagem da notícia')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="news-image">Mundinho BL ✦</div>';
+    const visual=image?'<div class="news-image has-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Imagem da notícia')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.news-image')?.remove()"></div>':'<div class="news-image">Mundinho BL ✦</div>';
     return '<article class="news-card">'+visual+'<div class="news-content"><div class="news-meta"><span>'+escapeHTML(article.country)+' · '+escapeHTML(article.category)+'</span><time>'+escapeHTML(dateText)+'</time></div><h3>'+escapeHTML(article.title)+'</h3><p>'+escapeHTML(article.summary||'Confira a publicação original para saber mais.')+'</p><a class="news-source" href="'+escapeHTML(article.url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(article.source||'Publicação original')+' ↗</a></div></article>';
   }).join('');
 }
@@ -402,7 +402,7 @@ function renderCreatorsNews(articles){
     const date=a.date?new Date(a.date).toLocaleDateString("pt-BR",{timeZone:"UTC"}):"Atualização recente";
     const url=typeof a.url==="string"&&a.url.startsWith("https://")?a.url:"#";
     const image=a.image&&/^https:\/\//i.test(a.image)?a.image:'';
-    const visual=image?'<div class="news-image has-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(a.title||'Publicação de criador BL')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="news-image">Creators BL ♡</div>';
+    const visual=image?'<div class="news-image has-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(a.title||'Publicação de criador BL')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.news-image')?.remove()"></div>':'<div class="news-image">Creators BL ♡</div>';
     return '<article class="news-card">'+visual+'<div class="news-content"><div class="news-meta"><span>BRASIL · CRIADORES BL</span><time>'+escapeHTML(date)+'</time></div><h3>'+escapeHTML(a.title||"Novidade da comunidade BL")+'</h3><p>'+escapeHTML(a.summary||"Confira a publicação original para saber mais.")+'</p><a class="news-source" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(a.source||"Publicação original")+' ↗</a></div></article>';
   }).join("");
 }
@@ -417,7 +417,7 @@ function renderTpopNews(articles){
     const date=a.date?new Date(a.date).toLocaleDateString('pt-BR',{timeZone:'UTC'}):'Atualização recente';
     const url=typeof a.url==='string'&&a.url.startsWith('https://')?a.url:'#';
     const image=a.image&&/^https:\/\//i.test(a.image)?a.image:'';
-    const visual=image?'<div class="tpop-news-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(a.title||'Imagem da notícia T-Pop')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'';
+    const visual=image?'<div class="tpop-news-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(a.title||'Imagem da notícia T-Pop')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.tpop-news-image')?.remove()"></div>':'';
     return '<article class="tpop-news-card">'+visual+'<div class="tpop-news-meta"><span class="tpop-news-tag">T-Pop</span><time>'+escapeHTML(date)+'</time></div><h4>'+escapeHTML(a.title||'Novidade musical')+'</h4><p>'+escapeHTML(a.summary||'Confira os detalhes na publicação original.')+'</p><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Ler na fonte original ↗</a></article>';
   }).join('');
 }
