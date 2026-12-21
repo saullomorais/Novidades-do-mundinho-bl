@@ -232,6 +232,19 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .admin-help{font-size:12px;color:#777994;line-height:1.5}
 @media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-body{padding:14px}.admin-head{padding:16px}.admin-head h2{font-size:18px}}
 
+
+.agenda-details-btn{margin-top:10px;align-self:flex-start;border:0;border-radius:3px;background:#393b82;color:#fff;padding:9px 12px;font:700 11px inherit;cursor:pointer}
+.agenda-details-btn:hover{background:#5865c8}
+.agenda-modal{position:fixed;inset:0;z-index:9999;background:#171832b8;display:none;align-items:center;justify-content:center;padding:18px}
+.agenda-modal.open{display:flex}
+.agenda-modal-panel{position:relative;width:min(620px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:12px;padding:26px;box-shadow:0 22px 70px #10112c55}
+.agenda-modal-close{position:absolute;right:14px;top:12px;border:0;background:#f0f0fa;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer;color:#393b82}
+.agenda-modal-country{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5865c8}
+.agenda-modal h3{font:700 30px/1.1 Georgia,serif;margin:10px 38px 16px 0;color:#20213f}
+.agenda-modal p{font-size:14px;line-height:1.75;color:#555875;white-space:pre-line}
+.agenda-modal-meta{font-size:12px;color:#707392;margin:16px 0}
+.agenda-modal-source{display:inline-block;margin-top:8px;color:#5865c8;font-size:12px;font-weight:800}
+@media(max-width:560px){.agenda-modal-panel{padding:22px 18px}.agenda-modal h3{font-size:25px}}
 </style>
 </head>
 <body>
@@ -265,6 +278,17 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="agenda-grid" id="agendaList"><div class="agenda-empty">Carregando próximas estreias… ♡</div></div>
     <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
   </section>
+
+  <div class="agenda-modal" id="agendaDetailModal" role="dialog" aria-modal="true" aria-labelledby="agendaDetailTitle" aria-hidden="true">
+    <div class="agenda-modal-panel">
+      <button class="agenda-modal-close" id="agendaDetailClose" type="button" aria-label="Fechar">×</button>
+      <span class="agenda-modal-country" id="agendaDetailCountry"></span>
+      <h3 id="agendaDetailTitle"></h3>
+      <div class="agenda-modal-meta" id="agendaDetailMeta"></div>
+      <p id="agendaDetailSynopsis"></p>
+      <a class="agenda-modal-source" id="agendaDetailSource" href="#" target="_blank" rel="noopener noreferrer">Consultar fonte da sinopse ↗</a>
+    </div>
+  </div>
   <section class="section" id="ultimas">
     <div class="section-head"><h2>Últimas notícias</h2><p>Novidades verificadas do universo BL e T-Pop.</p></div>
     <div class="latest-grid" id="latestNews">
@@ -506,15 +530,32 @@ function renderAgenda(){
   const country=agendaCountry.value, month=agendaMonth.value;
   const items=allAgenda.filter(item=>(!country||item.country===country)&&(!month||item.date.startsWith(month)));
   if(!items.length){agendaList.innerHTML='<div class="agenda-empty">Nenhum lançamento encontrado para esse filtro. ♡</div>';return;}
-  agendaList.innerHTML=items.sort((a,b)=>a.date.localeCompare(b.date)).map(item=>{
+  const sortedItems=items.sort((a,b)=>a.date.localeCompare(b.date));
+  agendaList.innerHTML=sortedItems.map((item,index)=>{
     const date=new Date(item.date+'T12:00:00');
     const day=date.toLocaleDateString('pt-BR',{day:'2-digit'});
     const monthText=date.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
     const year=date.getFullYear();
     const poster=item.poster&&/^https:\/\//i.test(item.poster)?'<img src="'+escapeHTML(item.poster)+'" alt="Pôster de '+escapeHTML(item.title)+'" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\'has-image\')">':'';
-    return '<article class="agenda-card"><div class="agenda-poster '+(poster?'has-image':'')+'">'+poster+'<span class="agenda-poster-title">'+escapeHTML(item.title)+'</span></div><div class="agenda-info"><span class="agenda-country">'+escapeHTML(item.country)+' · BL</span><h3>'+escapeHTML(item.title)+'</h3><div class="agenda-platform">Onde assistir: '+escapeHTML(item.platform||'A confirmar')+'</div><div class="agenda-date"><strong>'+day+'</strong><span>'+escapeHTML(monthText)+' · '+year+'</span></div><a class="agenda-source" href="'+escapeHTML(item.source)+'" target="_blank" rel="noopener noreferrer">Consultar fonte: '+escapeHTML(item.sourceName||'Calendário')+' ↗</a></div></article>';
+    return '<article class="agenda-card"><div class="agenda-poster '+(poster?'has-image':'')+'">'+poster+'<span class="agenda-poster-title">'+escapeHTML(item.title)+'</span></div><div class="agenda-info"><span class="agenda-country">'+escapeHTML(item.country)+' · BL</span><h3>'+escapeHTML(item.title)+'</h3><div class="agenda-platform">Onde assistir: '+escapeHTML(item.platform||'A confirmar')+'</div><div class="agenda-date"><strong>'+day+'</strong><span>'+escapeHTML(monthText)+' · '+year+'</span></div><button class="agenda-details-btn" type="button" data-agenda-detail="'+index+'">Ver sinopse</button><a class="agenda-source" href="'+escapeHTML(item.source)+'" target="_blank" rel="noopener noreferrer">Consultar fonte: '+escapeHTML(item.sourceName||'Calendário')+' ↗</a></div></article>';
   }).join('');
+  agendaList.querySelectorAll('[data-agenda-detail]').forEach(button=>button.addEventListener('click',()=>openAgendaDetails(sortedItems[Number(button.dataset.agendaDetail)])));
 }
+function openAgendaDetails(item){
+  if(!item)return;
+  const modal=document.getElementById('agendaDetailModal');
+  document.getElementById('agendaDetailCountry').textContent=(item.country||'')+' · BL';
+  document.getElementById('agendaDetailTitle').textContent=item.title||'';
+  document.getElementById('agendaDetailMeta').textContent='Estreia: '+(item.date||'A confirmar')+' · Onde assistir: '+(item.platform||'A confirmar');
+  document.getElementById('agendaDetailSynopsis').textContent=item.synopsis||'Sinopse ainda não disponível.';
+  const source=document.getElementById('agendaDetailSource');
+  if(item.synopsisSource){source.href=item.synopsisSource;source.hidden=false;}else{source.hidden=true;}
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeAgendaDetails(){const modal=document.getElementById('agendaDetailModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('agendaDetailClose').addEventListener('click',closeAgendaDetails);
+document.getElementById('agendaDetailModal').addEventListener('click',event=>{if(event.target.id==='agendaDetailModal')closeAgendaDetails();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAgendaDetails();});
 async function loadAgenda(){
   try{
     const response=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
