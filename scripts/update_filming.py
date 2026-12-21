@@ -137,7 +137,7 @@ def main():
 
         combined = title_node + "\n" + text
         # Publicações individuais costumam trazer "10 Dec, 2026 | Nome Q20".
-        direct = re.search(r"(?:\d{1,2}\s+[A-Za-z]{3,9},?\s+\d{4}\s*\|\s*)?(.{2,90}?)\s+Q(\d{1,3})\b", title_node, re.I)
+        direct = re.search(r"^(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},?\s+\d{4}\s*\|\s*)?(.{2,90}?)\s+Q(\d{1,3})\b", title_node.strip(), re.I)
         if direct:
             add_item(found, direct.group(1), direct.group(2), published, link)
 
@@ -147,7 +147,7 @@ def main():
             match = re.match(r"^(.{2,90}?)\s*(?:[-–—:]\s*)?Q(\d{1,3})\b", clean, re.I)
             if not match:
                 continue
-            if re.search(r"\b(gl|girl love)\b", clean, re.I):
+            if re.search(r"\b(gl|girl love|workshop|fitting|airing|final|wrapped|wrap)\b", clean, re.I):
                 continue
             day = line_date(clean, published)
             add_item(found, match.group(1), match.group(2), day, link)
