@@ -53,6 +53,14 @@ QUERIES = [
     ('"Tencent Video" OR YOUKU OR iQIYI OR "Mango TV" danmei BL', "CHINA", "PLATAFORMAS"),
     ('site:x.com (GMMTV OR Domundi OR CHANGE2561 OR "Be On Cloud" OR "Me Mind Y") ("BL" OR "Boys Love" OR "ซีรีส์วาย")', "TAILÂNDIA", "REDES SOCIAIS"),
     ('site:twitter.com (Thai BL OR Korean BL OR Japanese BL OR danmei)', "ÁSIA", "REDES SOCIAIS"),
+    ('site:blyme.com.br (BL OR yaoi OR T-Pop OR Tailândia)', "BRASIL", "BL"),
+    ('site:boyslovehub.com (BL OR "Boys Love" OR Tailândia OR T-Pop)', "BRASIL", "BL"),
+    ('site:boyslovebrasil.com (BL OR "Boys Love" OR Tailandia OR T-Pop)', "BRASIL", "BL"),
+    ('site:teamdorameira.com.br (BL OR "Boys Love" OR T-Pop)', "BRASIL", "BL"),
+    ('site:capricho.abril.com.br/noticias-sobre/boys-love', "BRASIL", "BL"),
+    ('site:youtube.com/@MundoBLBrasil (BL OR "Boys Love" OR trailer OR notícia)', "BRASIL", "BL"),
+    ('("T-Pop" OR "Thai Pop") (Brasil OR brasileiro OR brasileira)', "BRASIL", "T-POP"),
+    ('("Thai BL" OR "Boys Love") (Brasil OR brasileiro OR brasileira) (notícia OR entrevista OR estreia)', "BRASIL", "BL"),
 ]
 CREATOR_HANDLES = [
     "Giulli_angel_bls", "Saullo.morais", "Taty.blzinha", "Lulliagron",
@@ -74,6 +82,11 @@ DIRECT_FEEDS = [
     ("https://www.thaistarcentral.com/feed/", "TAILÂNDIA", "BL", "Thai Star Central"),
     ("https://citywriterl.com/category/tpop/feed/", "TAILÂNDIA", "T-POP", "City Writer"),
     ("https://cha-pop.com/category/news/feed/", "TAILÂNDIA", "T-POP", "ChaPop"),
+    ("https://blyme.com.br/feed/", "BRASIL", "BL", "Blyme"),
+    ("https://boyslovehub.com/feed/", "BRASIL", "BL", "BoysLove Hub"),
+    ("https://boyslovebrasil.com/feed/", "BRASIL", "BL", "Boys Love Brasil"),
+    ("https://teamdorameira.com.br/category/bl-gl/feed/", "BRASIL", "BL", "Team Dorameira"),
+    ("https://www.youtube.com/feeds/videos.xml?channel_id=UC03B0Yu5LSkYbMpJEaBoGiw", "BRASIL", "BL", "Mundo BL Brasil"),
 ]
 BASE = "https://news.google.com/rss/search?q={}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MundinhoBLNewsBot/1.0)"}
