@@ -59,6 +59,9 @@ QUERIES = [
     ('site:teamdorameira.com.br (BL OR "Boys Love" OR T-Pop)', "BRASIL", "BL"),
     ('site:capricho.abril.com.br/noticias-sobre/boys-love', "BRASIL", "BL"),
     ('site:youtube.com/@MundoBLBrasil (BL OR "Boys Love" OR trailer OR notícia)', "BRASIL", "BL"),
+    ('site:asianbreak.com.br/category/tailandia (T-Pop OR Tailândia OR música)', "BRASIL", "T-POP"),
+    ('site:billboard.com.br/tag/t-pop (T-Pop OR Tailândia OR Thai pop)', "BRASIL", "T-POP"),
+    ('site:asiaon.com.br/category/paises/tailandia (BL OR T-Pop OR música)', "BRASIL", "BL"),
     ('("T-Pop" OR "Thai Pop") (Brasil OR brasileiro OR brasileira)', "BRASIL", "T-POP"),
     ('("Thai BL" OR "Boys Love") (Brasil OR brasileiro OR brasileira) (notícia OR entrevista OR estreia)', "BRASIL", "BL"),
 ]
@@ -87,6 +90,9 @@ DIRECT_FEEDS = [
     ("https://boyslovebrasil.com/feed/", "BRASIL", "BL", "Boys Love Brasil"),
     ("https://teamdorameira.com.br/category/bl-gl/feed/", "BRASIL", "BL", "Team Dorameira"),
     ("https://www.youtube.com/feeds/videos.xml?channel_id=UC03B0Yu5LSkYbMpJEaBoGiw", "BRASIL", "BL", "Mundo BL Brasil"),
+    ("https://asianbreak.com.br/category/tailandia/feed/", "BRASIL", "T-POP", "AsianBreak"),
+    ("https://asiaon.com.br/category/paises/tailandia/feed/", "BRASIL", "BL", "Asia ON"),
+    ("https://www.billboard.com.br/tag/t-pop/feed/", "BRASIL", "T-POP", "Billboard Brasil"),
 ]
 BASE = "https://news.google.com/rss/search?q={}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MundinhoBLNewsBot/1.0)"}
