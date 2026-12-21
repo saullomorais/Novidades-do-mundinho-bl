@@ -182,6 +182,35 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .creators-cover small{font-size:10px;letter-spacing:.2em;color:#dfe1ff;font-weight:900}.creators-cover strong{font:950 clamp(29px,4vw,48px)/.9 Inter,system-ui,sans-serif;letter-spacing:-.08em;margin:15px 0}.creators-cover span{font-size:9px;letter-spacing:.16em;color:#e4e5ff}
 .creators-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:26px 0 16px;padding-bottom:12px;border-bottom:1px solid #dfe2fa}.creators-heading h3{font:900 25px Inter,system-ui,sans-serif;color:#20265b;margin:7px 0 0;letter-spacing:-.04em}.creators-live{font-size:10px;font-weight:900;letter-spacing:.12em;color:#5c53c6}.creators-note{margin-top:16px;padding:13px 16px;border-radius:12px;background:#eef0ff;color:#626a96;font-size:11px;line-height:1.6}
 @media(max-width:760px){.creators-banner{grid-template-columns:1fr;padding:23px}.creators-cover{min-height:180px}.creators-heading{align-items:start;flex-direction:column}} .creator-roster{margin:18px 0 24px;padding:20px;border:1px solid #dfe2fa;border-radius:16px;background:linear-gradient(120deg,#eef2ff,#f2edff)}.creator-roster-title{font:850 18px Inter,system-ui,sans-serif;color:#252b68;margin-bottom:13px}.creator-roster-title span{color:#7652d8}.creator-handles{display:flex;flex-wrap:wrap;gap:9px}.creator-handles span{display:inline-flex;padding:9px 12px;border-radius:999px;background:#fff;border:1px solid #dfe2fa;color:#4e49ad;font-size:12px;font-weight:800;transition:.18s}.creator-roster-note{font-size:11px;color:#73789b;margin:13px 0 0;line-height:1.5}
+
+/* Painel do proprietário */
+.admin-open{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #c9cafa;border-radius:999px;background:#f2f1ff;color:#4b3b9b;font-weight:800;text-decoration:none;cursor:pointer}
+.admin-overlay{position:fixed;inset:0;z-index:9999;background:rgba(13,15,43,.72);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+.admin-overlay.open{display:flex}
+.admin-shell{width:min(100%,1050px);margin:auto;background:#fff;border-radius:22px;box-shadow:0 25px 90px #090b2a66;overflow:hidden;color:#24264d}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:linear-gradient(115deg,#252b68,#6544b8);color:#fff}
+.admin-head h2{margin:0;font-size:21px}.admin-head p{margin:5px 0 0;color:#e5e2ff;font-size:12px}
+.admin-close{border:0;border-radius:50%;width:38px;height:38px;background:#ffffff25;color:#fff;font-size:22px;cursor:pointer}
+.admin-body{padding:22px;max-height:calc(100vh - 120px);overflow:auto}
+.admin-login{max-width:420px;margin:12px auto 20px}
+.admin-field{display:grid;gap:6px;margin:12px 0}.admin-field label{font-size:12px;font-weight:800;color:#55577b}
+.admin-field input,.admin-field textarea,.admin-field select{width:100%;box-sizing:border-box;border:1px solid #d9daf0;border-radius:10px;padding:11px 12px;font:inherit;color:#27294c;background:#fff}
+.admin-field textarea{min-height:90px;resize:vertical}
+.admin-btn{border:0;border-radius:10px;padding:11px 16px;background:#5c4bc2;color:#fff;font-weight:800;cursor:pointer}.admin-btn.secondary{background:#efeffb;color:#5146a3}.admin-btn.danger{background:#a83c65}.admin-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.admin-tab{border:1px solid #dcdcf2;background:#f6f5ff;color:#50459e;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
+.admin-tab.active{background:#5144aa;color:#fff;border-color:#5144aa}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.admin-panel{border:1px solid #e1e1f2;border-radius:15px;padding:16px;background:#fff}
+.admin-panel h3{margin:0 0 12px;color:#302d72}
+.admin-list{display:grid;gap:8px;max-height:460px;overflow:auto}
+.admin-item{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #ececf6;border-radius:11px}
+.admin-item img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#eee}
+.admin-item-copy{min-width:0;flex:1}.admin-item-copy strong{display:block;font-size:12px;line-height:1.4}.admin-item-copy small{color:#77799a;font-size:10px}
+.admin-status{font-size:11px;color:#4b4695;margin-top:10px;min-height:18px}
+.admin-help{font-size:12px;color:#777994;line-height:1.5}
+@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-body{padding:14px}.admin-head{padding:16px}.admin-head h2{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -344,7 +373,55 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
   </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><div><h2>Novidades do Mundinho BL</h2><p>Um portal feito por fãs, para quem acompanha cada novidade.</p></div><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div><h2>Novidades do Mundinho BL</h2><p>Um portal feito por fãs, para quem acompanha cada novidade.</p></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="admin-open" id="adminOpen" type="button">⚙ Área do proprietário</button><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+
+<div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+ <section class="admin-shell" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <header class="admin-head"><div><h2 id="adminTitle">Central do proprietário</h2><p>Seu espaço de edição do Novidades do Mundinho BL</p></div><button class="admin-close" id="adminClose" aria-label="Fechar">×</button></header>
+  <div class="admin-body">
+   <div id="adminLogin" class="admin-login">
+    <h3>Acesso administrativo</h3>
+    <p class="admin-help">Entre com o e-mail e a senha cadastrados no acesso administrativo do site.</p>
+    <form id="adminLoginForm">
+     <div class="admin-field"><label for="adminEmail">E-mail</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+     <div class="admin-field"><label for="adminPassword">Senha</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+     <button class="admin-btn" type="submit">Entrar no painel</button>
+    </form><div class="admin-status" id="adminLoginStatus"></div>
+   </div>
+   <div id="adminDashboard" hidden>
+    <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Criar publicação</button><button class="admin-tab" data-admin-tab="photos" type="button">Corrigir fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Minhas publicações</button></nav>
+    <section id="adminTabEditor">
+     <div class="admin-grid">
+      <div class="admin-panel">
+       <h3 id="adminEditorTitle">Nova publicação</h3>
+       <form id="adminContentForm">
+        <input type="hidden" id="adminContentId">
+        <div class="admin-field"><label for="adminContentType">Tipo</label><select id="adminContentType"><option value="post">Post / matéria</option><option value="news">Notícia</option><option value="agenda">Item da agenda</option></select></div>
+        <div class="admin-field"><label for="adminTitleInput">Título</label><input id="adminTitleInput" maxlength="220" required></div>
+        <div class="admin-field"><label for="adminSummary">Resumo / texto</label><textarea id="adminSummary"></textarea></div>
+        <div class="admin-field"><label for="adminImageUrl">Imagem (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div>
+        <div class="admin-field"><label for="adminSource">Link da fonte (opcional)</label><input id="adminSource" type="url" placeholder="https://..."></div>
+        <div class="admin-grid">
+         <div class="admin-field"><label for="adminCountry">País</label><input id="adminCountry" placeholder="TAILÂNDIA"></div>
+         <div class="admin-field"><label for="adminCategory">Categoria</label><input id="adminCategory" placeholder="BL, T-Pop..."></div>
+        </div>
+        <div class="admin-field" id="adminDateField"><label for="adminDate">Data (agenda)</label><input id="adminDate" type="date"></div>
+        <div class="admin-field" id="adminPlatformField"><label for="adminPlatform">Onde assistir</label><input id="adminPlatform" placeholder="iQIYI, GMM25..."></div>
+        <div class="admin-actions"><button class="admin-btn" type="submit">Publicar no site</button><button class="admin-btn secondary" id="adminDraft" type="button">Salvar rascunho</button><button class="admin-btn secondary" id="adminClear" type="button">Limpar</button></div>
+       </form><div class="admin-status" id="adminEditorStatus"></div>
+      </div>
+      <div class="admin-panel"><h3>Como funciona</h3><p class="admin-help">Você pode criar matérias próprias, publicar notícias, adicionar títulos à agenda e enviar imagens diretamente do celular. Os conteúdos automáticos continuam separados dos seus conteúdos manuais.</p><p class="admin-help">Para corrigir a foto de uma notícia automática, use a aba <strong>Corrigir fotos</strong>. A substituição fica guardada no banco e não será perdida quando o robô atualizar as notícias.</p></div>
+     </div>
+    </section>
+    <section id="adminTabPhotos" hidden>
+     <div class="admin-grid"><div class="admin-panel"><h3>Encontrar notícia</h3><div class="admin-field"><label for="adminPhotoSearch">Pesquisar por título</label><input id="adminPhotoSearch" placeholder="Ex.: Gunshot, The Grim Lover..."></div><div class="admin-list" id="adminPhotoResults"></div></div><div class="admin-panel"><h3>Trocar imagem</h3><div id="adminPhotoSelected" class="admin-help">Escolha uma notícia na lista ao lado.</div><div class="admin-field"><label for="adminOverrideUrl">Nova URL da imagem</label><input id="adminOverrideUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminOverrideFile">Ou envie uma foto do celular</label><input id="adminOverrideFile" type="file" accept="image/*"></div><button class="admin-btn" id="adminSavePhoto" type="button" disabled>Salvar nova imagem</button><div class="admin-status" id="adminPhotoStatus"></div></div></div>
+    </section>
+    <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
+   </div>
+  </div>
+ </section>
+</div>
 <script>
 const input=document.getElementById('searchInput'), result=document.getElementById('searchResult');
 const latest=document.getElementById('latestNews');
@@ -597,6 +674,128 @@ loadNews();
 loadFilming();
 loadTpop();
 loadAgenda();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const url='https://lhqgcpahgonxpaabhpjy.supabase.co';
+ const key='sb_publishable_nSmQDNlWGSUwwl4401sbug_y_b00VgU';
+ const client=window.supabase.createClient(url,key);
+ let session=null, selectedArticle=null, manualItems=[];
+ const overlay=$('adminOverlay');
+ const status=(id,msg)=>$(id).textContent=msg||'';
+ const escape=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const adminHeaders=()=>({apikey:key,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'});
+ async function api(path,options={}){
+  const res=await fetch(url+'/rest/v1/'+path,{...options,headers:{...adminHeaders(),...(options.headers||{})}});
+  const body=await res.text();let data=null;try{data=body?JSON.parse(body):null}catch{data=body}
+  if(!res.ok)throw new Error(data?.message||data?.hint||'Falha ao salvar no banco.');
+  return data;
+ }
+ async function isAdmin(){
+  const {data,error}=await client.from('site_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(error)throw error;
+  return !!data;
+ }
+ function showDashboard(user){
+  $('adminLogin').hidden=true;$('adminDashboard').hidden=false;
+  $('adminWelcome').textContent='Conectado como '+user.email;
+  loadManualItems();renderPhotoSearch();
+ }
+ function showLogin(){ $('adminLogin').hidden=false;$('adminDashboard').hidden=true; }
+ $('adminOpen').addEventListener('click',async()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(session){try{if(await isAdmin())showDashboard(session.user);else showLogin()}catch(e){showLogin();status('adminLoginStatus','Configure a tabela administrativa no Supabase antes do primeiro acesso.')}}});
+ $('adminClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
+ overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
+ $('adminLoginForm').addEventListener('submit',async e=>{
+  e.preventDefault();status('adminLoginStatus','Verificando acesso…');
+  try{
+   const {data,error}=await client.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
+   if(error)throw error;session=data.session;
+   if(!await isAdmin()){await client.auth.signOut();session=null;throw new Error('Este usuário ainda não recebeu permissão de administrador.')}
+   status('adminLoginStatus','');showDashboard(data.user);
+  }catch(err){status('adminLoginStatus',err.message||'Não foi possível entrar.')}
+ });
+ $('adminLogout').addEventListener('click',async()=>{await client.auth.signOut();session=null;showLogin();status('adminLoginStatus','Você saiu do painel.')});
+ client.auth.onAuthStateChange((_event,s)=>{session=s});
+ document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
+  ['editor','photos','manage'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab);
+  if(tab.dataset.adminTab==='photos')renderPhotoSearch();
+  if(tab.dataset.adminTab==='manage')loadManualItems();
+ }));
+ function clearEditor(){
+  $('adminContentForm').reset();$('adminContentId').value='';$('adminEditorTitle').textContent='Nova publicação';status('adminEditorStatus','');
+ }
+ $('adminClear').addEventListener('click',clearEditor);
+ $('adminContentType').addEventListener('change',()=>{const agenda=$('adminContentType').value==='agenda';$('adminDateField').hidden=!agenda;$('adminPlatformField').hidden=!agenda});
+ async function uploadImage(file){
+  if(!file)return '';
+  if(!file.type.startsWith('image/'))throw new Error('Escolha um arquivo de imagem.');
+  if(file.size>8*1024*1024)throw new Error('A imagem precisa ter menos de 8 MB.');
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error}=await client.storage.from('site-media').upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+ }
+ async function saveContent(publish){
+  const id=$('adminContentId').value,type=$('adminContentType').value;
+  let image=$('adminImageUrl').value.trim();
+  const file=$('adminImageFile').files[0];if(file)image=await uploadImage(file);
+  const row={type,title:$('adminTitleInput').value.trim(),summary:$('adminSummary').value.trim(),image_url:image,source_url:$('adminSource').value.trim()||null,country:$('adminCountry').value.trim()||null,category:$('adminCategory').value.trim()||null,release_date:$('adminDate').value||null,platform:$('adminPlatform').value.trim()||null,status:publish?'published':'draft',updated_at:new Date().toISOString()};
+  if(!row.title)throw new Error('Informe um título.');
+  if(id){await api('site_content?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
+  else{row.created_by=session.user.id;await api('site_content',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
+  status('adminEditorStatus',publish?'Publicado!':'Rascunho salvo.');clearEditor();await loadManualItems();await publishManualContent();
+ }
+ $('adminContentForm').addEventListener('submit',async e=>{e.preventDefault();try{status('adminEditorStatus','Publicando…');await saveContent(true)}catch(err){status('adminEditorStatus',err.message)}});
+ $('adminDraft').addEventListener('click',async()=>{try{status('adminEditorStatus','Salvando…');await saveContent(false)}catch(err){status('adminEditorStatus',err.message)}});
+ async function loadManualItems(){
+  try{manualItems=await api('site_content?select=*&order=created_at.desc');renderManualItems()}catch(err){status('adminManageStatus',err.message)}
+ }
+ function renderManualItems(){
+  $('adminManageList').innerHTML=manualItems.length?manualItems.map(x=>'<div class="admin-item">'+(x.image_url?'<img src="'+escape(x.image_url)+'" alt="">':'')+'<div class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.type)+' · '+escape(x.status)+'</small></div><button class="admin-btn secondary" data-edit="'+escape(x.id)+'" type="button">Editar</button><button class="admin-btn danger" data-delete="'+escape(x.id)+'" type="button">Excluir</button></div>').join(''):'<p class="admin-help">Você ainda não criou publicações manuais.</p>';
+  $('adminManageList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editItem(b.dataset.edit)));
+  $('adminManageList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteItem(b.dataset.delete)));
+ }
+ function editItem(id){
+  const x=manualItems.find(v=>v.id===id);if(!x)return;
+  $('adminContentId').value=x.id;$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
+ }
+ async function deleteItem(id){if(!confirm('Excluir esta publicação?'))return;try{await api('site_content?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await loadManualItems();await publishManualContent()}catch(e){status('adminManageStatus',e.message)}}
+ async function publishManualContent(){
+  const published=manualItems.filter(x=>x.status==='published');
+  const mapped=published.filter(x=>x.type==='post'||x.type==='news').map(x=>({title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',source:'Novidades do Mundinho BL',manual:true}));
+  if(window.allNews){const base=window.allNews.filter(x=>!x.manual);window.allNews=[...mapped,...base];if(typeof window.renderNews==='function')window.renderNews(window.allNews)}
+ }
+ window.loadManualContent=async()=>{
+  try{const rows=await api('site_content?select=*&status=eq.published&order=created_at.desc');const overrides=await api('site_overrides?select=source_url,image_url,title,summary,hidden');const map=new Map(overrides.map(x=>[x.source_url,x]));
+   if(window.allNews){window.allNews=window.allNews.map(x=>{const o=map.get(x.url);return o?{...x,...(o.image_url?{image:o.image_url}:{}),...(o.title?{title:o.title}:{}),...(o.summary?{summary:o.summary}:{}),...(o.hidden?{hidden:true}:{})}:x}).filter(x=>!x.hidden)}
+   const mapped=rows.filter(x=>x.type==='post'||x.type==='news').map(x=>({title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',source:'Novidades do Mundinho BL',manual:true}));
+   if(window.allNews){window.allNews=[...mapped,...window.allNews];if(typeof window.renderNews==='function')window.renderNews(window.allNews)}
+   const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||''}));
+   if(agendaRows.length&&window.allAgenda){window.allAgenda=[...agendaRows,...window.allAgenda];if(typeof window.renderAgenda==='function')window.renderAgenda()}
+  }catch(e){console.warn('Conteúdo editorial manual indisponível:',e.message)}
+ };
+ function renderPhotoSearch(){
+  const q=($('adminPhotoSearch').value||'').toLowerCase();
+  const items=(window.allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
+  $('adminPhotoResults').innerHTML=items.map((x,i)=>'<button class="admin-item" type="button" data-photo="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.image?'<img src="'+escape(x.image)+'" alt="">':'<span style="width:54px;height:54px;display:grid;place-items:center;background:#f1efff">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.source||'Fonte')+'</small></span></button>').join('')||'<p class="admin-help">Nenhuma notícia encontrada.</p>';
+  $('adminPhotoResults').querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>selectPhoto(items[Number(b.dataset.photo)])));
+ }
+ $('adminPhotoSearch').addEventListener('input',renderPhotoSearch);
+ function selectPhoto(article){selectedArticle=article;$('adminPhotoSelected').innerHTML='<strong>'+escape(article.title)+'</strong>'+(article.image?'<img src="'+escape(article.image)+'" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:12px 0;border-radius:10px">':'');$('adminOverrideUrl').value=article.image||'';$('adminSavePhoto').disabled=false}
+ $('adminSavePhoto').addEventListener('click',async()=>{
+  if(!selectedArticle)return;
+  try{let image=$('adminOverrideUrl').value.trim();const file=$('adminOverrideFile').files[0];if(file)image=await uploadImage(file);if(!image)throw new Error('Informe uma URL ou envie uma imagem.');
+   await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,image_url:image,updated_at:new Date().toISOString()})});
+   selectedArticle.image=image;status('adminPhotoStatus','Foto corrigida e salva! A alteração será mantida nas próximas atualizações.');await window.loadManualContent();
+  }catch(e){status('adminPhotoStatus',e.message)}
+ });
+ if(window.loadManualContent)window.loadManualContent();
+})();
 </script>
 </body>
 </html>
