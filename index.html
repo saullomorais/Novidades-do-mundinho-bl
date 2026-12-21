@@ -866,7 +866,7 @@ loadAgenda();
   text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.hero-main .kicker',v.heroKicker);text('.hero-main h2',v.heroTitle);text('.hero-main p',v.heroText);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
   const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
   Object.values(titles).forEach(([selector,value])=>text(selector,value));
-  const sectionIds={interviews:'entrevistas',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
+  const sectionIds={interviews:'paises',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
   const navMap={interviews:'Entrevistas',filming:'Gravações',companies:'Empresas',tpop:'T-Pop',awards:'Prêmios',creators:'Criadores',agenda:'Agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const a=document.querySelector('.nav a[href="#'+id+'"]');if(a)a.hidden=v.sections[key]===false;});
