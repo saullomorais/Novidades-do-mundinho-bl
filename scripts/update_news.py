@@ -217,7 +217,7 @@ def parse_feed(xml_bytes, country, category, default_source):
             "country": country,
             "category": category,
             "source": source,
-            "image": image_for(item),
+            "image": "",
             "translationStatus": "pending",
         })
     return results
@@ -246,13 +246,14 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
-    # Completa feeds sem imagem usando a foto OG/Twitter da própria notícia.
-    missing_images = [article for article in articles[:60] if not article.get("image")]
+    # Usa exclusivamente a imagem OG/Twitter da página original da matéria.
+    # Ignora miniaturas genéricas do RSS/Google Notícias para evitar fotos trocadas.
     with ThreadPoolExecutor(max_workers=8) as pool:
-        for article, image_url in zip(missing_images, pool.map(lambda item: page_image_for(item["url"]), missing_images)):
-            if image_url:
-                article["image"] = image_url
-    print(f"Imagens editoriais encontradas: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
+        image_urls = list(pool.map(lambda item: page_image_for(item["url"]), articles))
+    for article, image_url in zip(articles, image_urls):
+        article["image"] = image_url or ""
+        article["imageSource"] = "original_article_metadata" if image_url else ""
+    print(f"Imagens oficiais da página original encontradas: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
     # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
     previous = {}
     try:
@@ -275,15 +276,13 @@ def main():
             translated_count += 1
             continue
 
-        separator = " [MUNDINHO_BL_SEPARATOR] "
-        combined = article["title"] + separator + article["summary"]
-        translated = translate_to_portuguese(combined)
-        if separator in translated:
-            article["title"], article["summary"] = translated.split(separator, 1)
-        else:
-            article["title"] = translate_to_portuguese(article["title"])
-            article["summary"] = translate_to_portuguese(article["summary"]) if article["summary"] else ""
-        article["translationStatus"] = "translated" if not re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["title"] + article["summary"]) else "fallback"
+        # Traduz título e resumo separadamente para proteger a manchete.
+        article["originalTitle"] = article.get("originalTitle") or article["title"]
+        article["title"] = translate_to_portuguese(article["originalTitle"])
+        article["summary"] = translate_to_portuguese(article["originalSummary"]) if article.get("originalSummary") else ""
+        foreign_script = re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["title"] + article["summary"])
+        unchanged_foreign_title = article["title"].strip() == article["originalTitle"].strip() and bool(foreign_script and re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["originalTitle"]))
+        article["translationStatus"] = "fallback" if foreign_script or unchanged_foreign_title else "translated"
         if article["translationStatus"] == "translated":
             translated_count += 1
         time.sleep(0.7)
