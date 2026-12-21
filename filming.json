@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21T18:46:19.638951+00:00",
+  "updatedAt": "2026-12-21T18:50:05.716261+00:00",
   "source": "https://qlfilmnews.tumblr.com/rss",
   "note": "Qs divulgadas publicamente. A numeração pode mudar conforme novas atualizações; confira a fonte original.",
   "items": [
     {
-      "title": "Dec 10, 2026 | Hug E Lhee",
+      "title": "Hug E Lhee",
       "q": "20",
       "date": "2026-12-10",
       "updatedAt": "2026-12-10",
@@ -13,16 +13,7 @@
       "sourceName": "QL Film Updates"
     },
     {
-      "title": "Special",
-      "q": "1",
-      "date": "2026-12-08",
-      "updatedAt": "2026-12-08",
-      "country": "Tailândia",
-      "source": "https://qlfilmnews.tumblr.com/post/835397097287237632",
-      "sourceName": "QL Film Updates"
-    },
-    {
-      "title": "Dec 8, 2026 | Payback Special",
+      "title": "Payback Special",
       "q": "1",
       "date": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -40,12 +31,111 @@
       "sourceName": "QL Film Updates"
     },
     {
-      "title": "Dec 7, 2026 | Love Scandal",
-      "q": "7",
-      "date": "2026-12-07",
-      "updatedAt": "2026-12-07",
+      "title": "The Invisible Dragon",
+      "q": "17",
+      "date": "2026-11-30",
+      "updatedAt": "2026-11-30",
       "country": "Tailândia",
-      "source": "https://qlfilmnews.tumblr.com/post/835340343057825792",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Write You Again",
+      "q": "14",
+      "date": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Plan B to U",
+      "q": "12",
+      "date": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "I Will Always Save You",
+      "q": "17",
+      "date": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Ghost Family",
+      "q": "1",
+      "date": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Cupids Ghost",
+      "q": "18",
+      "date": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Twenty One",
+      "q": "2",
+      "date": "2026-11-24",
+      "updatedAt": "2026-11-24",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Round One",
+      "q": "17",
+      "date": "2026-11-24",
+      "updatedAt": "2026-11-24",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Roommate Chaos",
+      "q": "24",
+      "date": "2026-11-23",
+      "updatedAt": "2026-11-23",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "17th Spring",
+      "q": "6",
+      "date": "2026-11-22",
+      "updatedAt": "2026-11-22",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "Magic Lover",
+      "q": "11",
+      "date": "2026-11-15",
+      "updatedAt": "2026-11-15",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
+      "sourceName": "QL Film Updates"
+    },
+    {
+      "title": "You(r)tuber",
+      "q": "11",
+      "date": "2026-11-03",
+      "updatedAt": "2026-11-03",
+      "country": "Tailândia",
+      "source": "https://www.tumlook.com/qlfilmnews/post/834802209375109120",
       "sourceName": "QL Film Updates"
     }
   ]
