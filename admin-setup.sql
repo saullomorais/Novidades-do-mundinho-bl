@@ -38,6 +38,25 @@ create policy "Admins can manage site content" on public.site_content
  using (exists(select 1 from public.site_admins a where a.user_id=auth.uid()))
  with check (exists(select 1 from public.site_admins a where a.user_id=auth.uid()));
 
+-- Configurações gerais do site: identidade, cores, textos e editorias visíveis.
+create table if not exists public.site_settings (
+  id text primary key check (id = 'main'),
+  settings jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_settings enable row level security;
+drop policy if exists "Public can read site settings" on public.site_settings;
+create policy "Public can read site settings" on public.site_settings
+ for select to anon, authenticated using (true);
+drop policy if exists "Admins can manage site settings" on public.site_settings;
+create policy "Admins can manage site settings" on public.site_settings
+ for all to authenticated
+ using (exists(select 1 from public.site_admins a where a.user_id=auth.uid()))
+ with check (exists(select 1 from public.site_admins a where a.user_id=auth.uid()));
+
+grant select on public.site_settings to anon, authenticated;
+grant insert, update, delete on public.site_settings to authenticated;
+
 create table if not exists public.site_overrides (
  source_url text primary key,
  image_url text,
