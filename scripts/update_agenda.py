@@ -49,47 +49,61 @@ def fetch_html(url):
         return response.read().decode("utf-8", "replace"), response.geturl()
 
 def poster_for(title, source_url):
-    """Aceita pôster somente quando alt, title ou nome do arquivo identifica o BL."""
+    """
+    Encontra a página individual do BL pelo título no catálogo e extrai
+    a imagem OG dessa página. Nunca usa a imagem de um cartão vizinho.
+    """
     try:
         page, base_url = fetch_html(source_url)
-        escaped = html.escape(title, quote=False)
-        position = page.lower().find(title.lower())
+        title_lower = html.unescape(title).lower()
+        position = page.lower().find(title_lower)
         if position < 0:
-            position = page.lower().find(escaped.lower())
+            position = page.lower().find(html.escape(title, quote=False).lower())
         if position < 0:
             return ""
 
-        # O título precisa estar próximo da imagem e também identificá-la.
-        window = page[max(0, position - 1800):position + len(title) + 1800]
-        title_words = {
-            word for word in re.findall(r"[a-z0-9]+", title.lower())
-            if len(word) >= 3 and word not in {"the", "and", "with", "from"}
-        }
-        ranked = []
-        for tag in re.findall(r"<img\b[^>]*>", window, re.I):
-            attrs = dict((key.lower(), html.unescape(value)) for key, value in
-                         re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
-            raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or attrs.get("srcset", "")
-            if not raw or raw.startswith("data:"):
-                continue
-            image_url = urllib.parse.urljoin(base_url, raw.split(",")[0].split()[0])
-            if not image_url.startswith("https://"):
-                continue
+        # Primeiro tenta localizar o link individual que contém o título.
+        left = page.rfind("<a", 0, position)
+        right = page.find("</a>", position)
+        detail_url = ""
+        if left >= 0 and right >= 0 and right - left < 5000:
+            anchor = page[left:right + 4]
+            href = re.search(r"""href\s*=\s*["']([^"']+)["']""", anchor, re.I)
+            anchor_text = re.sub(r"<[^>]+>", " ", anchor)
+            anchor_text = re.sub(r"\s+", " ", html.unescape(anchor_text)).strip().lower()
+            if href and title_lower in anchor_text:
+                detail_url = urllib.parse.urljoin(base_url, href.group(1))
 
-            identity = " ".join((
-                attrs.get("alt", ""), attrs.get("title", ""),
-                urllib.parse.unquote(urllib.parse.urlparse(image_url).path)
-            )).lower()
-            identity_words = set(re.findall(r"[a-z0-9]+", identity))
-            overlap = title_words & identity_words
-            exact_alt = title.lower() in (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
-            # Só aprova correspondência explícita, nunca a imagem mais próxima por padrão.
-            if exact_alt or (len(title_words) >= 2 and len(overlap) >= 2 and len(overlap) / len(title_words) >= 0.5):
-                score = 10 if exact_alt else len(overlap)
-                ranked.append((score, image_url))
-        if ranked:
-            ranked.sort(key=lambda item: item[0], reverse=True)
-            return ranked[0][1]
+        # A página individual do título é a fonte preferida do pôster.
+        if detail_url and urllib.parse.urlparse(detail_url).scheme == "https":
+            detail, final_url = fetch_html(detail_url)
+            page_title = re.search(r"<title[^>]*>(.*?)</title>", detail, re.I | re.S)
+            title_check = html.unescape(page_title.group(1)).lower() if page_title else detail.lower()
+            title_words = [w for w in re.findall(r"[a-z0-9]+", title_lower) if len(w) >= 3]
+            if title_words and sum(1 for w in title_words if w in title_check) / len(title_words) >= 0.6:
+                for tag in re.findall(r"<meta\b[^>]*>", detail, re.I):
+                    attrs = dict((key.lower(), html.unescape(value)) for key, value in
+                                 re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
+                    prop = (attrs.get("property") or attrs.get("name") or "").lower()
+                    image = attrs.get("content", "").strip()
+                    if prop in ("og:image", "og:image:url", "twitter:image", "twitter:image:src") and image:
+                        image = urllib.parse.urljoin(final_url, image)
+                        if image.startswith("https://"):
+                            return image
+
+        # Alternativa: imagem dentro do próprio link, mas apenas se o alt/title
+        # identificar explicitamente o nome da série.
+        if left >= 0 and right >= 0 and right - left < 5000:
+            anchor = page[left:right + 4]
+            for tag in re.findall(r"<img\b[^>]*>", anchor, re.I):
+                attrs = dict((key.lower(), html.unescape(value)) for key, value in
+                             re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
+                identity = (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
+                if title_lower in identity:
+                    raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or ""
+                    image = urllib.parse.urljoin(base_url, raw)
+                    if image.startswith("https://"):
+                        return image
     except Exception as exc:
         print(f"Pôster indisponível para {title}: {exc}")
     return ""
