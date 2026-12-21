@@ -1003,7 +1003,7 @@ loadAgenda();
  let selectedSiteImage=null;
  function siteImageKey(img,index){
   if(img.dataset.ownerImageKey)return img.dataset.ownerImageKey;
-  const base=(img.getAttribute('alt')||img.getAttribute('src')||'imagem').toLowerCase().replace(/^https?:\\/\\//,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'imagem';
+  const base=(img.getAttribute('alt')||img.getAttribute('src')||'imagem').toLowerCase().replace('https://','').replace('http://','').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'imagem';
   img.dataset.ownerImageKey='site-'+base+'-'+index;return img.dataset.ownerImageKey;
  }
  function renderSiteImageManager(){
@@ -1017,7 +1017,7 @@ loadAgenda();
   const cfg={...siteSettings,images};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg);
  }
  $('adminImagesRefresh').addEventListener('click',renderSiteImageManager);
- $('adminSiteImageSave').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{let url=$('adminSiteImageUrl').value.trim();const file=$('adminSiteImageFile').files[0];if(file)url=await uploadImage(file);if(!/^https:\\/\\//i.test(url))throw new Error('Informe uma URL https ou envie uma imagem.');const images={...(siteSettings.images||{}),[selectedSiteImage.key]:url};await persistSiteImages(images);status('adminSiteImageStatus','Imagem atualizada e salva!');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
+ $('adminSiteImageSave').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{let url=$('adminSiteImageUrl').value.trim();const file=$('adminSiteImageFile').files[0];if(file)url=await uploadImage(file);if(!url.startsWith('https://'))throw new Error('Informe uma URL https ou envie uma imagem.');const images={...(siteSettings.images||{}),[selectedSiteImage.key]:url};await persistSiteImages(images);status('adminSiteImageStatus','Imagem atualizada e salva!');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
  $('adminSiteImageReset').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{const images={...(siteSettings.images||{})};delete images[selectedSiteImage.key];await persistSiteImages(images);status('adminSiteImageStatus','Imagem original restaurada.');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
  function renderPhotoSearch(){
   const q=($('adminPhotoSearch').value||'').toLowerCase();
