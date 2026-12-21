@@ -58,8 +58,11 @@ def is_bl_line(line):
     return True
 
 def add_item(store, title, q, day, link):
-    title = re.sub(r"\s+", " ", title).strip(" -–—|:[]")
-    title = re.sub(r"\s*\[[^]]*\]\s*$", "", title).strip()
+    title = re.sub(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2},?\\s+\\d{4}\\s*\\|\\s*", "", title, flags=re.I)
+    title = re.sub(r"\\s+", " ", title).strip(" -–—|:[]")
+    title = re.sub(r"\\s*\\[[^]]*\\]\\s*$", "", title).strip()
+    if title.lower() in {"special", "q", "filming queues", "thai bl"}:
+        return
     if not title or len(title) > 90 or not q or not is_bl_line(title):
         return
     key = re.sub(r"[^a-z0-9]", "", title.lower())
@@ -95,6 +98,27 @@ def main():
         raise RuntimeError("Feed de Q não contém canal RSS.")
     cutoff = datetime.now(timezone.utc).date() - timedelta(days=45)
     found = {}
+    # Base de um roundup público de 28/11. Posts individuais mais recentes
+    # encontrados no feed substituem automaticamente a Q anterior.
+    roundup_url = "https://www.tumlook.com/qlfilmnews/post/834802209375109120"
+    seed = [
+        ("Write You Again", 14, "2026-11-27"),
+        ("Love Scandal", 7, "2026-12-07"),
+        ("Hug E Lhee", 20, "2026-12-10"),
+        ("Plan B to U", 12, "2026-11-26"),
+        ("Ghost Family", 1, "2026-11-25"),
+        ("The Invisible Dragon", 17, "2026-11-30"),
+        ("I Will Always Save You", 17, "2026-11-25"),
+        ("Cupids Ghost", 18, "2026-11-25"),
+        ("Twenty One", 2, "2026-11-24"),
+        ("Round One", 17, "2026-11-24"),
+        ("Roommate Chaos", 24, "2026-11-23"),
+        ("17th Spring", 6, "2026-11-22"),
+        ("Magic Lover", 11, "2026-11-15"),
+        ("You(r)tuber", 11, "2026-11-03"),
+    ]
+    for title, q, day_text in seed:
+        add_item(found, title, q, datetime.fromisoformat(day_text).date(), roundup_url)
     for entry in channel.findall("item"):
         title_node = entry.findtext("title") or ""
         description = entry.findtext("description") or ""
