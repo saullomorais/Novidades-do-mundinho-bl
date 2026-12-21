@@ -197,6 +197,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .admin-field input,.admin-field textarea,.admin-field select{width:100%;box-sizing:border-box;border:1px solid #d9daf0;border-radius:10px;padding:11px 12px;font:inherit;color:#27294c;background:#fff}
 .admin-field textarea{min-height:90px;resize:vertical}
 .admin-btn{border:0;border-radius:10px;padding:11px 16px;background:#5c4bc2;color:#fff;font-weight:800;cursor:pointer}.admin-btn.secondary{background:#efeffb;color:#5146a3}.admin-btn.danger{background:#a83c65}.admin-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.admin-toggle{display:flex;align-items:center;gap:9px;padding:12px;background:#f5f5ff;border:1px solid #e0e3f8;border-radius:10px;font-size:13px;font-weight:700}.admin-toggle input{width:18px;height:18px;accent-color:#6558d9}.admin-panel h4{margin:24px 0 12px;color:#343b83;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.admin-field input[type=color]{height:44px;padding:4px;min-width:100%}
 .admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .admin-tab{border:1px solid #dcdcf2;background:#f6f5ff;color:#50459e;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
 .admin-tab.active{background:#5144aa;color:#fff;border-color:#5144aa}
@@ -390,7 +391,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    </div>
    <div id="adminDashboard" hidden>
     <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
-    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Criar publicação</button><button class="admin-tab" data-admin-tab="photos" type="button">Corrigir fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Minhas publicações</button></nav>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
       <div class="admin-panel">
@@ -418,6 +419,53 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      <div class="admin-grid"><div class="admin-panel"><h3>Encontrar notícia</h3><div class="admin-field"><label for="adminPhotoSearch">Pesquisar por título</label><input id="adminPhotoSearch" placeholder="Ex.: Gunshot, The Grim Lover..."></div><div class="admin-list" id="adminPhotoResults"></div></div><div class="admin-panel"><h3>Trocar imagem</h3><div id="adminPhotoSelected" class="admin-help">Escolha uma notícia na lista ao lado.</div><div class="admin-field"><label for="adminOverrideTitle">Título corrigido</label><input id="adminOverrideTitle" placeholder="Deixe em branco para manter o título atual"></div><div class="admin-field"><label for="adminOverrideSummary">Texto / resumo corrigido</label><textarea id="adminOverrideSummary" placeholder="Deixe em branco para manter o texto atual"></textarea></div><div class="admin-field"><label for="adminOverrideUrl">Nova URL da imagem</label><input id="adminOverrideUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminOverrideFile">Ou envie uma foto do celular</label><input id="adminOverrideFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" id="adminSavePhoto" type="button" disabled>Salvar alterações</button><button class="admin-btn danger" id="adminHideArticle" type="button" disabled>Ocultar notícia</button></div><div class="admin-status" id="adminPhotoStatus"></div></div></div>
     </section>
     <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
+    <section id="adminTabSettings" hidden>
+     <div class="admin-panel">
+      <h3>Personalizar o site inteiro</h3>
+      <p class="admin-help">Edite a identidade da revista, textos da capa, cores, rodapé e escolha quais editorias aparecem. As mudanças são salvas no banco e continuam após as atualizações automáticas.</p>
+      <form id="adminSiteSettingsForm">
+       <h4>Identidade da revista</h4>
+       <div class="admin-grid">
+        <div class="admin-field"><label for="setSiteTitle">Nome do site</label><input id="setSiteTitle" maxlength="100"></div>
+        <div class="admin-field"><label for="setTagline">Subtítulo</label><input id="setTagline" maxlength="180"></div>
+       </div>
+       <div class="admin-field"><label for="setTopline">Faixa superior</label><input id="setTopline" maxlength="180"></div>
+       <h4>Capa / destaque principal</h4>
+       <div class="admin-field"><label for="setHeroKicker">Texto pequeno</label><input id="setHeroKicker" maxlength="100"></div>
+       <div class="admin-field"><label for="setHeroTitle">Título principal</label><input id="setHeroTitle" maxlength="180"></div>
+       <div class="admin-field"><label for="setHeroText">Descrição da capa</label><textarea id="setHeroText"></textarea></div>
+       <h4>Aparência</h4>
+       <div class="admin-grid">
+        <div class="admin-field"><label for="setColorPrimary">Cor principal</label><input id="setColorPrimary" type="color"></div>
+        <div class="admin-field"><label for="setColorSecondary">Cor secundária</label><input id="setColorSecondary" type="color"></div>
+        <div class="admin-field"><label for="setColorBackground">Cor de fundo</label><input id="setColorBackground" type="color"></div>
+        <div class="admin-field"><label for="setColorText">Cor dos textos</label><input id="setColorText" type="color"></div>
+       </div>
+       <h4>Textos das editorias</h4>
+       <div class="admin-grid">
+        <div class="admin-field"><label for="setFilmingTitle">Título: gravações</label><input id="setFilmingTitle"></div>
+        <div class="admin-field"><label for="setCompaniesTitle">Título: empresas</label><input id="setCompaniesTitle"></div>
+        <div class="admin-field"><label for="setTpopTitle">Título: T-Pop</label><input id="setTpopTitle"></div>
+        <div class="admin-field"><label for="setAwardsTitle">Título: premiações</label><input id="setAwardsTitle"></div>
+        <div class="admin-field"><label for="setCreatorsTitle">Título: criadores</label><input id="setCreatorsTitle"></div>
+        <div class="admin-field"><label for="setAgendaTitle">Título: agenda</label><input id="setAgendaTitle"></div>
+       </div>
+       <div class="admin-field"><label for="setFooterText">Texto do rodapé</label><textarea id="setFooterText"></textarea></div>
+       <h4>Exibir ou ocultar editorias</h4>
+       <div class="admin-grid">
+        <label class="admin-toggle"><input id="showInterviews" type="checkbox"> Entrevistas</label>
+        <label class="admin-toggle"><input id="showFilming" type="checkbox"> BLs em gravação</label>
+        <label class="admin-toggle"><input id="showCompanies" type="checkbox"> Empresas</label>
+        <label class="admin-toggle"><input id="showTpop" type="checkbox"> T-Pop</label>
+        <label class="admin-toggle"><input id="showAwards" type="checkbox"> Premiações</label>
+        <label class="admin-toggle"><input id="showCreators" type="checkbox"> Criadores</label>
+        <label class="admin-toggle"><input id="showAgenda" type="checkbox"> Agenda BL</label>
+       </div>
+       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar personalização do site</button><button class="admin-btn secondary" id="adminSettingsReset" type="button">Restaurar padrão</button></div>
+      </form>
+      <div class="admin-status" id="adminSettingsStatus"></div>
+     </div>
+    </section>
    </div>
   </div>
  </section>
@@ -721,7 +769,7 @@ loadAgenda();
  client.auth.onAuthStateChange((_event,s)=>{session=s});
  document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
-  ['editor','photos','manage'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab);
+  ['editor','photos','manage','settings'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true);
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
   if(tab.dataset.adminTab==='manage')loadManualItems();
  }));
@@ -796,6 +844,50 @@ loadAgenda();
    if(typeof renderAgenda==='function')renderAgenda();
   }catch(e){console.warn('Conteúdo editorial manual indisponível:',e.message)}
  };
+
+ const defaultSiteSettings={
+  siteTitle:'Novidades do Mundinho BL',tagline:'Sua revista do mundo BL e T-Pop.',
+  topline:'NOTÍCIAS · ENTREVISTAS · ESTREIAS · MÚSICA ASIÁTICA',
+  heroKicker:'SUA REVISTA DO MUNDO BL E T-POP',
+  heroTitle:'O mundinho BL nunca para. E a gente conta tudo.',
+  heroText:'Notícias, bastidores, estreias, entrevistas e tudo o que movimenta o universo Boys Love e a música asiática.',
+  colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
+  filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
+  awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
+  footerText:'Um portal feito por fãs, para quem acompanha cada novidade.',
+  sections:{interviews:true,filming:true,companies:true,tpop:true,awards:true,creators:true,agenda:true}
+ };
+ let siteSettings={...defaultSiteSettings};
+ const settingFields={siteTitle:'setSiteTitle',tagline:'setTagline',topline:'setTopline',heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText'};
+ function applySiteSettings(cfg){
+  const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};
+  document.documentElement.style.setProperty('--blue',v.colorPrimary);document.documentElement.style.setProperty('--purple',v.colorSecondary);document.documentElement.style.setProperty('--paper',v.colorBackground);document.documentElement.style.setProperty('--ink',v.colorText);document.documentElement.style.setProperty('--rose',v.colorSecondary);document.documentElement.style.setProperty('--wine',v.colorPrimary);
+  const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
+  text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.hero-main .kicker',v.heroKicker);text('.hero-main h2',v.heroTitle);text('.hero-main p',v.heroText);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
+  const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
+  Object.values(titles).forEach(([selector,value])=>text(selector,value));
+  const sectionIds={interviews:'entrevistas',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
+  Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
+  const navMap={interviews:'Entrevistas',filming:'Gravações',companies:'Empresas',tpop:'T-Pop',awards:'Prêmios',creators:'Criadores',agenda:'Agenda'};
+  Object.entries(sectionIds).forEach(([key,id])=>{const a=document.querySelector('.nav a[href="#'+id+'"]');if(a)a.hidden=v.sections[key]===false;});
+  siteSettings=v;
+ }
+ async function loadSiteSettings(fillForm=false){
+  try{const rows=await publicApi('site_settings?select=settings&id=eq.main');if(rows?.[0]?.settings)applySiteSettings(rows[0].settings)}catch(e){console.warn('Personalização ainda não configurada:',e.message)}
+  if(fillForm){
+   Object.entries(settingFields).forEach(([key,id])=>$(id).value=siteSettings[key]??defaultSiteSettings[key]);
+   Object.entries(defaultSiteSettings.sections).forEach(([key])=>$('show'+key[0].toUpperCase()+key.slice(1)).checked=siteSettings.sections[key]!==false);
+  }
+ }
+ $('adminSiteSettingsForm').addEventListener('submit',async e=>{
+  e.preventDefault();try{
+   const cfg={};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
+   cfg.sections={};Object.keys(defaultSiteSettings.sections).forEach(key=>cfg.sections[key]=$('show'+key[0].toUpperCase()+key.slice(1)).checked);
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);status('adminSettingsStatus','Personalização salva e publicada!'); 
+  }catch(e){status('adminSettingsStatus',e.message)}
+ });
+ $('adminSettingsReset').addEventListener('click',()=>{if(!confirm('Restaurar os textos, cores e editorias ao padrão?'))return;applySiteSettings(defaultSiteSettings);loadSiteSettings(true).then(()=>{Object.entries(settingFields).forEach(([key,id])=>$(id).value=defaultSiteSettings[key]);Object.keys(defaultSiteSettings.sections).forEach(key=>$('show'+key[0].toUpperCase()+key.slice(1)).checked=true)})});
  function renderPhotoSearch(){
   const q=($('adminPhotoSearch').value||'').toLowerCase();
   const items=(allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
@@ -815,7 +907,7 @@ loadAgenda();
   if(!selectedArticle||!confirm('Ocultar esta notícia do site?'))return;
   try{await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,hidden:true,updated_at:new Date().toISOString()})});status('adminPhotoStatus','Notícia ocultada do site.');await window.loadManualContent()}catch(e){status('adminPhotoStatus',e.message)}
  });
-  Promise.all([loadNews(),loadAgenda()]).then(()=>window.loadManualContent());
+  Promise.all([loadNews(),loadAgenda(),loadSiteSettings(false)]).then(()=>window.loadManualContent());
 })();
 </script>
 </body>
