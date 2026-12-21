@@ -49,36 +49,44 @@ def fetch_html(url):
         return response.read().decode("utf-8", "replace"), response.geturl()
 
 def poster_for(title, source_url):
-    """Extrai o pôster do próprio cartão do título no calendário consultado."""
+    """Aceita pôster somente quando alt, title ou nome do arquivo identifica o BL."""
     try:
         page, base_url = fetch_html(source_url)
         escaped = html.escape(title, quote=False)
-        candidates = [title, escaped]
-        position = -1
-        for candidate in candidates:
-            position = page.lower().find(candidate.lower())
-            if position >= 0:
-                break
+        position = page.lower().find(title.lower())
+        if position < 0:
+            position = page.lower().find(escaped.lower())
         if position < 0:
             return ""
-        # Janela curta em torno do título para não capturar a foto de outro BL.
-        window = page[max(0, position - 1400):position + len(title) + 1400]
-        tags = re.findall(r"<img\b[^>]*>", window, re.I)
+
+        # O título precisa estar próximo da imagem e também identificá-la.
+        window = page[max(0, position - 1800):position + len(title) + 1800]
+        title_words = {
+            word for word in re.findall(r"[a-z0-9]+", title.lower())
+            if len(word) >= 3 and word not in {"the", "and", "with", "from"}
+        }
         ranked = []
-        for tag in tags:
+        for tag in re.findall(r"<img\\b[^>]*>", window, re.I):
             attrs = dict((key.lower(), html.unescape(value)) for key, value in
-                         re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag))
-            alt = (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
-            raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or ""
+                         re.findall(r"""([\\w:-]+)\\s*=\\s*["']([^"']*)["']""", tag))
+            raw = attrs.get("data-src") or attrs.get("data-lazy-src") or attrs.get("src") or attrs.get("srcset", "")
             if not raw or raw.startswith("data:"):
                 continue
-            image_url = urllib.parse.urljoin(base_url, raw.split()[0])
+            image_url = urllib.parse.urljoin(base_url, raw.split(",")[0].split()[0])
             if not image_url.startswith("https://"):
                 continue
-            score = 3 if title.lower() in alt else 0
-            if any(word in image_url.lower() for word in ("poster", "cover", "uploads")):
-                score += 1
-            ranked.append((score, image_url))
+
+            identity = " ".join((
+                attrs.get("alt", ""), attrs.get("title", ""),
+                urllib.parse.unquote(urllib.parse.urlparse(image_url).path)
+            )).lower()
+            identity_words = set(re.findall(r"[a-z0-9]+", identity))
+            overlap = title_words & identity_words
+            exact_alt = title.lower() in (attrs.get("alt", "") + " " + attrs.get("title", "")).lower()
+            # Só aprova correspondência explícita, nunca a imagem mais próxima por padrão.
+            if exact_alt or (len(title_words) >= 2 and len(overlap) >= 2 and len(overlap) / len(title_words) >= 0.5):
+                score = 10 if exact_alt else len(overlap)
+                ranked.append((score, image_url))
         if ranked:
             ranked.sort(key=lambda item: item[0], reverse=True)
             return ranked[0][1]
