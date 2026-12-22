@@ -179,7 +179,7 @@ def main():
                 # Keep only series-level premieres, not episode calendar entries.
                 if re.search(r"episode\s*\d|episódio\s*\d|season\s*\d", title, re.I):
                     continue
-                key = (re.sub(r"[^a-z0-9]", "", title.lower()), release.isoformat())
+                key = re.sub(r"[^a-z0-9]", "", title.lower())
                 found.setdefault(key, {
                     "title": title,
                     "country": country,
@@ -208,10 +208,7 @@ def main():
     try:
         previous_data = json.loads(OUT.read_text(encoding="utf-8"))
         for old_item in previous_data.get("titles", []):
-            key = (
-                re.sub(r"[^a-z0-9]", "", old_item.get("title", "").lower()),
-                old_item.get("date", ""),
-            )
+            key = re.sub(r"[^a-z0-9]", "", old_item.get("title", "").lower())
             if old_item.get("poster", "").startswith("https://"):
                 previous_posters[key] = old_item["poster"]
     except (OSError, ValueError, TypeError):
@@ -221,10 +218,7 @@ def main():
     # Se a fonte não devolver imagem, mantém o pôster anterior daquele BL.
     for item in titles:
         image = poster_for(item["title"], item["source"])
-        key = (
-            re.sub(r"[^a-z0-9]", "", item["title"].lower()),
-            item["date"],
-        )
+        key = re.sub(r"[^a-z0-9]", "", item["title"].lower())
         item["poster"] = image or previous_posters.get(key, "")
     print(f"Pôsteres localizados ou preservados: {sum(1 for item in titles if item.get('poster'))}/{len(titles)}")
 
