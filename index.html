@@ -746,7 +746,7 @@ function renderNews(items){
     const date=article.date?new Date(article.date):null;
     const dateText=date&&!isNaN(date)?date.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'Atualização recente';
     const image=article.image&&/^https:\/\//i.test(article.image)?article.image:'';
-    const gallery=(Array.isArray(article.gallery)?article.gallery:[]).filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)),photos=gallery.length?gallery:(image?[image]:[]);
+    const gallery=(Array.isArray(article.gallery)?article.gallery:[]).filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)),photos=[...new Set([...(image?[image]:[]),...gallery])];
     const visual=photos.length>1?'<div class="news-carousel" data-carousel><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(article.title||'Foto da publicação')+'" loading="lazy" referrerpolicy="no-referrer"><div class="news-carousel-controls"><button type="button" data-carousel-prev aria-label="Foto anterior">‹</button><button type="button" data-carousel-next aria-label="Próxima foto">›</button></div><span class="news-carousel-count">1 / '+photos.length+'</span></div>':photos.length?'<div class="news-image has-image"><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(article.title||'Imagem da notícia')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="news-image">Mundinho BL ✦</div>';
     return '<article class="news-card">'+visual+'<div class="news-content"><div class="news-meta"><span>'+escapeHTML(article.country)+' · '+escapeHTML(article.category)+'</span><time>'+escapeHTML(dateText)+'</time></div><h3>'+escapeHTML(article.title)+'</h3><p>'+escapeHTML(article.summary||'Confira a publicação original para saber mais.')+'</p><a class="news-source" href="'+escapeHTML(article.url)+'" target="_blank" rel="noopener noreferrer">Fonte: '+escapeHTML(article.source||'Publicação original')+' ↗</a></div></article>';
   }).join('');
@@ -1174,7 +1174,7 @@ loadTpop();
   let savedId=id;
   if(id){await api('site_content?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
   else{row.created_by=session.user.id;const created=await api('site_content',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});savedId=created?.[0]?.id;if(!savedId)throw new Error('Publicação salva, mas não consegui recuperar o identificador para vincular as fotos.')}
-  if(editorGallery.length){const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
+  {const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
   status('adminEditorStatus',publish?'Publicado!':'Rascunho salvo.');clearEditor();await loadManualItems();await publishManualContent();
  }
  $('adminContentForm').addEventListener('submit',async e=>{e.preventDefault();try{status('adminEditorStatus','Publicando…');await saveContent(true)}catch(err){status('adminEditorStatus',err.message)}});
