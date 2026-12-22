@@ -423,6 +423,14 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="creators-note">Esta editoria reúne notícias e publicações públicas. A presença de um criador no radar não representa parceria ou vínculo com o portal.</div>
   </section>
 
+
+  <section class="section" id="interativos">
+   <div class="wrap">
+    <div class="section-heading"><div><span class="section-kicker">PARTICIPE ✦</span><h2>Enquetes & quizzes</h2><p>Vote, teste seus conhecimentos e divirta-se com o mundinho BL.</p></div></div>
+    <div id="publicPolls" class="latest-grid"><div class="news-empty">Carregando enquetes…</div></div>
+    <div id="publicQuizzes" class="latest-grid" style="margin-top:24px"><div class="news-empty">Carregando quizzes…</div></div>
+   </div>
+  </section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div><h2>Novidades do Mundinho BL</h2><p>Um portal feito por fãs, para quem acompanha cada novidade.</p></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="admin-open" id="adminOpen" type="button">⚙ Área do proprietário</button><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
 
@@ -441,7 +449,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    </div>
    <div id="adminDashboard" hidden>
     <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
-    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button></nav>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
       <div class="admin-panel">
@@ -473,6 +481,38 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      <section id="adminTabAwards" hidden><div class="admin-grid"><div class="admin-panel"><h3>Criar edição da premiação</h3><form id="adminAwardForm"><div class="admin-field"><label for="adminAwardName">Nome da premiação</label><input id="adminAwardName" required placeholder="Prêmios do Mundinho BL"></div><div class="admin-field"><label for="adminAwardEdition">Edição</label><input id="adminAwardEdition" required placeholder="2026"></div><div class="admin-field"><label for="adminAwardDescription">Descrição</label><textarea id="adminAwardDescription"></textarea></div><button class="admin-btn" type="submit">Criar edição</button></form><div class="admin-status" id="adminAwardStatus"></div></div><div class="admin-panel"><h3>Edição e categorias</h3><div class="admin-field"><label for="adminAwardSelect">Edição</label><select id="adminAwardSelect"><option value="">Carregando…</option></select></div><div class="admin-actions"><button class="admin-btn secondary" id="adminAwardToggle" type="button">Abrir / encerrar votação</button><button class="admin-btn secondary" id="adminAwardRefresh" type="button">Atualizar</button></div><form id="adminAwardCategoryForm"><div class="admin-field"><label for="adminAwardCategory">Nova categoria</label><input id="adminAwardCategory" required placeholder="Melhor casal"></div><div class="admin-field"><label for="adminAwardCategoryDescription">Descrição</label><input id="adminAwardCategoryDescription"></div><button class="admin-btn" type="submit">Adicionar categoria</button></form><div class="admin-status" id="adminAwardCategoryStatus"></div></div><div class="admin-panel"><h3>Adicionar indicado</h3><form id="adminNomineeForm"><div class="admin-field"><label for="adminNomineeCategory">Categoria</label><select id="adminNomineeCategory" required><option value="">Escolha uma categoria</option></select></div><div class="admin-field"><label for="adminNomineeName">Nome do indicado</label><input id="adminNomineeName" required></div><div class="admin-field"><label for="adminNomineeDetail">Descrição / obra / ship</label><input id="adminNomineeDetail"></div><div class="admin-field"><label for="adminNomineeImage">Foto (URL) ou envie foto</label><input id="adminNomineeImage" type="url"><input id="adminNomineeFile" type="file" accept="image/*"></div><button class="admin-btn" type="submit">Adicionar indicado</button></form><div class="admin-status" id="adminNomineeStatus"></div></div><div class="admin-panel"><h3>Categorias e indicados</h3><div id="adminAwardOverview" class="admin-list"></div></div></div></section>
      <section id="adminTabImages" hidden>
      <div class="admin-panel"><h3>Gerenciar imagens do site</h3><p class="admin-help">Aqui você pode substituir imagens fixas da identidade e das áreas visuais do site. Para imagens de notícias automáticas, use a aba Notícias e fotos. As imagens de posts, creators e indicados também podem ser alteradas ao editar cada conteúdo.</p><div class="admin-actions"><button class="admin-btn secondary" id="adminImagesRefresh" type="button">Atualizar lista de imagens</button></div><div class="admin-grid" style="margin-top:14px"><div class="admin-list" id="adminSiteImagesList"></div><div class="admin-panel" style="background:#f8f8ff"><h4 style="margin-top:0">Editar imagem selecionada</h4><div id="adminSiteImagePreview" class="admin-help">Escolha uma imagem da lista.</div><div class="admin-field"><label for="adminSiteImageUrl">URL da nova imagem</label><input id="adminSiteImageUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminSiteImageFile">Ou envie uma imagem do celular</label><input id="adminSiteImageFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" id="adminSiteImageSave" type="button" disabled>Salvar imagem</button><button class="admin-btn secondary" id="adminSiteImageReset" type="button" disabled>Restaurar original</button></div><div class="admin-status" id="adminSiteImageStatus"></div></div></div></div>
+    </section>
+
+    <section id="adminTabInteractions" hidden>
+     <div class="admin-grid">
+      <div class="admin-panel">
+       <h3>Enquetes</h3>
+       <form id="adminPollForm">
+        <input type="hidden" id="adminPollId">
+        <div class="admin-field"><label for="adminPollTitle">Título da enquete</label><input id="adminPollTitle" required maxlength="180"></div>
+        <div class="admin-field"><label for="adminPollQuestion">Pergunta</label><textarea id="adminPollQuestion" required></textarea></div>
+        <div class="admin-field"><label for="adminPollDescription">Descrição (opcional)</label><textarea id="adminPollDescription"></textarea></div>
+        <div class="admin-field"><label for="adminPollOptions">Opções de voto, uma por linha (mínimo 2)</label><textarea id="adminPollOptions" required placeholder="EarthMix&#10;OffGun&#10;FirstKhaotung"></textarea></div>
+        <div class="admin-field"><label for="adminPollImage">Imagem (URL opcional)</label><input id="adminPollImage" type="url" placeholder="https://..."></div>
+        <div class="admin-field"><label for="adminPollStatus">Status</label><select id="adminPollStatus"><option value="draft">Rascunho</option><option value="published">Publicar agora</option><option value="closed">Encerrar votação</option></select></div>
+        <div class="admin-actions"><button class="admin-btn" type="submit">Salvar enquete</button><button class="admin-btn secondary" id="adminPollClear" type="button">Limpar</button></div>
+       </form><div class="admin-status" id="adminPollStatusText"></div>
+      </div>
+      <div class="admin-panel">
+       <h3>Quizzes</h3>
+       <form id="adminQuizForm">
+        <input type="hidden" id="adminQuizId">
+        <div class="admin-field"><label for="adminQuizTitle">Título do quiz</label><input id="adminQuizTitle" required maxlength="180"></div>
+        <div class="admin-field"><label for="adminQuizDescription">Descrição</label><textarea id="adminQuizDescription"></textarea></div>
+        <div class="admin-field"><label for="adminQuizImage">Imagem (URL opcional)</label><input id="adminQuizImage" type="url" placeholder="https://..."></div>
+        <div class="admin-field"><label for="adminQuizQuestions">Perguntas, uma por linha</label><textarea id="adminQuizQuestions" required rows="9" placeholder="Pergunta|Opção 1|Opção 2|Opção 3|Opção 4|Número da correta (1-4)|Explicação"></textarea><p class="admin-help">Use exatamente este formato em cada linha: pergunta | opção 1 | opção 2 | opção 3 | opção 4 | número da resposta correta (1 a 4) | explicação.</p></div>
+        <div class="admin-field"><label for="adminQuizStatus">Status</label><select id="adminQuizStatus"><option value="draft">Rascunho</option><option value="published">Publicar agora</option><option value="closed">Ocultar / encerrar</option></select></div>
+        <div class="admin-actions"><button class="admin-btn" type="submit">Salvar quiz</button><button class="admin-btn secondary" id="adminQuizClear" type="button">Limpar</button></div>
+       </form><div class="admin-status" id="adminQuizStatusText"></div>
+      </div>
+     </div>
+     <div class="admin-panel" style="margin-top:18px"><h3>Enquetes cadastradas</h3><div class="admin-list" id="adminPollList"></div></div>
+     <div class="admin-panel" style="margin-top:18px"><h3>Quizzes cadastrados</h3><div class="admin-list" id="adminQuizList"></div></div>
     </section>
     <section id="adminTabSettings" hidden>
      <div class="admin-panel">
@@ -841,7 +881,7 @@ loadAgenda();
  client.auth.onAuthStateChange((_event,s)=>{session=s});
  document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
-  ['editor','photos','manage','creators','awards','settings','images'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true);
+  ['editor','photos','manage','creators','awards','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
   if(tab.dataset.adminTab==='images')renderSiteImageManager();
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
   if(tab.dataset.adminTab==='manage')loadManualItems();
@@ -1043,7 +1083,84 @@ loadAgenda();
   if(!selectedArticle||!confirm('Ocultar esta notícia do site?'))return;
   try{await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,hidden:true,updated_at:new Date().toISOString()})});status('adminPhotoStatus','Notícia ocultada do site.');await window.loadManualContent()}catch(e){status('adminPhotoStatus',e.message)}
  });
-  Promise.all([loadNews(),loadAgenda(),loadSiteSettings(false)]).then(()=>window.loadManualContent());
+
+ // Enquetes e quizzes: criação e gestão pelo painel do proprietário.
+ function clearPollForm(){ $('adminPollForm').reset();$('adminPollId').value=''; }
+ function clearQuizForm(){ $('adminQuizForm').reset();$('adminQuizId').value=''; }
+ $('adminPollClear').addEventListener('click',clearPollForm);
+ $('adminQuizClear').addEventListener('click',clearQuizForm);
+ async function loadInteractionAdmin(){
+  try{
+   const [polls,quizzes]=await Promise.all([
+    api('site_polls?select=*&order=created_at.desc'),
+    api('site_quizzes?select=*&order=created_at.desc')
+   ]);
+   $('adminPollList').innerHTML=polls.length?polls.map(p=>'<div class="admin-item"><div class="admin-item-copy"><strong>'+escape(p.title)+'</strong><small>'+escape(p.status)+' · '+(p.options||[]).length+' opções</small></div><button class="admin-btn secondary" type="button" data-poll-edit="'+escape(p.id)+'">Editar</button><button class="admin-btn danger" type="button" data-poll-delete="'+escape(p.id)+'">Excluir</button></div>').join(''):'<p class="admin-help">Nenhuma enquete criada.</p>';
+   $('adminQuizList').innerHTML=quizzes.length?quizzes.map(q=>'<div class="admin-item"><div class="admin-item-copy"><strong>'+escape(q.title)+'</strong><small>'+escape(q.status)+' · '+(q.questions||[]).length+' perguntas</small></div><button class="admin-btn secondary" type="button" data-quiz-edit="'+escape(q.id)+'">Editar</button><button class="admin-btn danger" type="button" data-quiz-delete="'+escape(q.id)+'">Excluir</button></div>').join(''):'<p class="admin-help">Nenhum quiz criado.</p>';
+   $('adminPollList').querySelectorAll('[data-poll-edit]').forEach(b=>b.addEventListener('click',()=>{const p=polls.find(x=>x.id===b.dataset.pollEdit);$('adminPollId').value=p.id;$('adminPollTitle').value=p.title;$('adminPollQuestion').value=p.question;$('adminPollDescription').value=p.description||'';$('adminPollOptions').value=(p.options||[]).map(x=>x.label).join('\n');$('adminPollImage').value=p.image_url||'';$('adminPollStatus').value=p.status;}));
+   $('adminQuizList').querySelectorAll('[data-quiz-edit]').forEach(b=>b.addEventListener('click',()=>{const q=quizzes.find(x=>x.id===b.dataset.quizEdit);$('adminQuizId').value=q.id;$('adminQuizTitle').value=q.title;$('adminQuizDescription').value=q.description||'';$('adminQuizImage').value=q.image_url||'';$('adminQuizQuestions').value=(q.questions||[]).map(x=>[x.question,...x.options,x.correctIndex+1,x.explanation||''].join('|')).join('\n');$('adminQuizStatus').value=q.status;}));
+   $('adminPollList').querySelectorAll('[data-poll-delete]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Excluir esta enquete e seus votos?')){try{await api('site_polls?id=eq.'+encodeURIComponent(b.dataset.pollDelete),{method:'DELETE'});await loadInteractionAdmin()}catch(e){status('adminPollStatusText',e.message)}}}));
+   $('adminQuizList').querySelectorAll('[data-quiz-delete]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Excluir este quiz e suas tentativas?')){try{await api('site_quizzes?id=eq.'+encodeURIComponent(b.dataset.quizDelete),{method:'DELETE'});await loadInteractionAdmin()}catch(e){status('adminQuizStatusText',e.message)}}}));
+  }catch(e){status('adminPollStatusText','Erro ao carregar. Execute primeiro o arquivo polls-quizzes-setup.sql no Supabase. '+e.message)}
+ }
+ $('adminPollForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+   const labels=$('adminPollOptions').value.split('\n').map(x=>x.trim()).filter(Boolean);
+   if(labels.length<2)throw new Error('Adicione pelo menos duas opções.');
+   const options=labels.map((label,i)=>({id:'op'+(i+1),label}));
+   const row={title:$('adminPollTitle').value.trim(),question:$('adminPollQuestion').value.trim(),description:$('adminPollDescription').value.trim(),image_url:$('adminPollImage').value.trim()||null,options,status:$('adminPollStatus').value,updated_at:new Date().toISOString()};
+   const id=$('adminPollId').value;
+   if(id)await api('site_polls?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
+   else{row.created_by=session.user.id;await api('site_polls',{method:'POST',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});}
+   status('adminPollStatusText','Enquete salva!');clearPollForm();await loadInteractionAdmin();
+  }catch(err){status('adminPollStatusText',err.message)}
+ });
+ $('adminQuizForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+   const lines=$('adminQuizQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean);
+   if(!lines.length)throw new Error('Adicione pelo menos uma pergunta.');
+   const questions=lines.map((line,i)=>{const p=line.split('|').map(x=>x.trim());if(p.length<7||p.slice(1,5).some(x=>!x)||!p[0])throw new Error('A pergunta '+(i+1)+' precisa ter enunciado, quatro opções, número da correta e explicação.');const n=Number(p[5]);if(!Number.isInteger(n)||n<1||n>4)throw new Error('Na pergunta '+(i+1)+', a resposta correta deve ser um número de 1 a 4.');return {question:p[0],options:p.slice(1,5),correctIndex:n-1,explanation:p.slice(6).join(' | ')};});
+   const row={title:$('adminQuizTitle').value.trim(),description:$('adminQuizDescription').value.trim(),image_url:$('adminQuizImage').value.trim()||null,questions,status:$('adminQuizStatus').value,updated_at:new Date().toISOString()};
+   const id=$('adminQuizId').value;
+   if(id)await api('site_quizzes?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
+   else{row.created_by=session.user.id;await api('site_quizzes',{method:'POST',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});}
+   status('adminQuizStatusText','Quiz salvo!');clearQuizForm();await loadInteractionAdmin();
+  }catch(err){status('adminQuizStatusText',err.message)}
+ });
+\n  Promise.all([loadNews(),loadAgenda(),loadSiteSettings(false)]).then(()=>window.loadManualContent());
+})();
+</script>
+
+<script>
+(()=>{
+ const apiBase='https://lhqgcpahgonxpaabhpjy.supabase.co/rest/v1/';
+ const publicKey='sb_publishable_nSmQDNlWGSUwwl4401sbug_y_b00VgU';
+ const headers={apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const token=()=>{let t=localStorage.getItem('mundinho-voter-token');if(!t){t='web-'+Array.from(crypto.getRandomValues(new Uint8Array(24))).map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('mundinho-voter-token',t)}return t};
+ async function request(path,options={}){const r=await fetch(apiBase+path,{...options,headers:{...headers,...(options.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw new Error(d?.message||'Não foi possível concluir.');return d}
+ async function rpc(name,body){const r=await fetch(apiBase+'rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});const t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw new Error(d?.message||'Não foi possível concluir.');return d}
+ async function loadPolls(){
+  const root=document.getElementById('publicPolls');if(!root)return;
+  try{
+   const polls=await request('site_polls?select=id,title,question,description,image_url,options,status,starts_at,ends_at&status=eq.published&order=created_at.desc');
+   if(!polls.length){root.innerHTML='<div class="news-empty">Nenhuma enquete aberta no momento. Volte em breve! 💜</div>';return}
+   root.innerHTML=polls.map(p=>'<article class="news-card" style="padding:18px"><div class="news-card-body"><span class="section-kicker">ENQUETE</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.question)+'</p>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px">':'')+'<div style="display:grid;gap:8px;margin-top:12px">'+(p.options||[]).map(o=>'<button class="admin-btn secondary" type="button" data-vote-poll="'+esc(p.id)+'" data-vote-option="'+esc(o.id)+'">'+esc(o.label)+'</button>').join('')+'</div><div class="admin-status" id="poll-result-'+esc(p.id)+'"></div></div></article>').join('');
+   root.querySelectorAll('[data-vote-poll]').forEach(b=>b.addEventListener('click',async()=>{const id=b.dataset.votePoll;const box=document.getElementById('poll-result-'+id);root.querySelectorAll('[data-vote-poll="'+id+'"]').forEach(x=>x.disabled=true);try{await rpc('cast_site_poll_vote',{p_poll_id:id,p_option_id:b.dataset.voteOption,p_voter_token:token()});const results=await rpc('get_site_poll_results',{p_poll_id:id});const p=polls.find(x=>x.id===id);const total=results.reduce((s,x)=>s+Number(x.total_votes),0);box.innerHTML='<strong>Resultado atual</strong>'+p.options.map(o=>{const n=Number(results.find(x=>x.option_id===o.id)?.total_votes||0);return '<div style="margin-top:8px">'+esc(o.label)+' · '+(total?Math.round(n/total*100):0)+'% ('+n+')</div>'}).join('');}catch(e){box.textContent=e.message;root.querySelectorAll('[data-vote-poll="'+id+'"]').forEach(x=>x.disabled=false)}}));
+  }catch(e){root.innerHTML='<div class="news-empty">As enquetes serão liberadas assim que a configuração do banco for concluída.</div>'}
+ }
+ async function loadQuizzes(){
+  const root=document.getElementById('publicQuizzes');if(!root)return;
+  try{
+   const quizzes=await rpc('get_site_quizzes',{});
+   if(!quizzes.length){root.innerHTML='<div class="news-empty">Nenhum quiz publicado no momento.</div>';return}
+   root.innerHTML=quizzes.map(q=>'<article class="news-card" style="padding:18px"><div class="news-card-body"><span class="section-kicker">QUIZ</span><h3>'+esc(q.title)+'</h3>'+(q.description?'<p>'+esc(q.description)+'</p>':'')+(q.image_url?'<img src="'+esc(q.image_url)+'" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px">':'')+'<form data-quiz-form="'+esc(q.id)+'">'+q.questions.map((x,i)=>'<fieldset style="border:1px solid #e5e5f3;border-radius:10px;padding:12px;margin:12px 0"><legend>'+esc((i+1)+'. '+x.question)+'</legend>'+x.options.map((o,j)=>'<label style="display:block;padding:6px"><input type="radio" name="q'+i+'" value="'+j+'" required> '+esc(o)+'</label>').join('')+'</fieldset>').join('')+'<button class="admin-btn" type="submit">Enviar respostas</button></form><div class="admin-status" id="quiz-result-'+esc(q.id)+'"></div></div></article>').join('');
+   root.querySelectorAll('[data-quiz-form]').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const q=quizzes.find(x=>x.id===form.dataset.quizForm);const answers=q.questions.map((x,i)=>({choiceIndex:Number(new FormData(form).get('q'+i))}));const btn=form.querySelector('button[type=submit]');btn.disabled=true;try{const result=await rpc('submit_site_quiz',{p_quiz_id:q.id,p_answers:answers,p_voter_token:token()});const data=Array.isArray(result)?result[0]:result;const box=document.getElementById('quiz-result-'+q.id);box.innerHTML='<strong>Você acertou '+data.score+' de '+data.total+' perguntas!</strong>'+q.questions.map((x,i)=>'<p style="margin:8px 0">'+(answers[i].choiceIndex===Number(data.feedback[i].correct)?'✅':'❌')+' '+esc(x.question)+'<br><small>'+esc(data.feedback[i].explanation||'')+'</small></p>').join('');}catch(err){document.getElementById('quiz-result-'+q.id).textContent=err.message;btn.disabled=false}}));
+  }catch(e){root.innerHTML='<div class="news-empty">Os quizzes serão liberados assim que a configuração do banco for concluída.</div>'}
+ }
+ loadPolls();loadQuizzes();
 })();
 </script>
 </body>
