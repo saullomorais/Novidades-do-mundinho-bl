@@ -642,7 +642,7 @@ function renderAiringSchedule(){
   const d=new Date(date+'T12:00:00');const dayName=weekdayNames[d.getDay()];
   return '<section class="airing-day"><div class="airing-day-title"><span>'+dayName+'</span><small>'+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','')+'</small></div>'+shows.map(item=>{
    const poster=item.poster&&/^https:\/\//i.test(item.poster)?'<img class="airing-thumb" src="'+escapeHTML(item.poster)+'" alt="Pôster de '+escapeHTML(item.title)+'" loading="lazy">':'<span class="airing-thumb-empty">♡</span>';
-   const status=item.status==='finale'?'<span class="airing-tag final">FINALIZADO</span>':item.status==='premiere'?'<span class="airing-tag premiere">ESTREIA</span>':'<span class="airing-tag">EM EXIBIÇÃO</span>';
+   const status=item.status==='finale'?'<span class="airing-tag final">FINALIZADO</span>':item.status==='premiere'?'<span class="airing-tag premiere">ESTREIA</span>':item.status==='special'?'<span class="airing-tag premiere">ESPECIAL FINAL</span>':'<span class="airing-tag">EM EXIBIÇÃO</span>';
    return '<article class="airing-show">'+poster+'<div><strong>'+escapeHTML(item.title)+'</strong><p>EP. '+escapeHTML(item.episode||'A confirmar')+' · '+escapeHTML(item.country||'')+' · '+escapeHTML(item.platform||'Plataforma a confirmar')+'</p><div class="airing-tags">'+status+'</div></div></article>';
   }).join('')+'</section>';
  }).join('');
