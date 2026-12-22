@@ -214,19 +214,10 @@
     {
       "date": "2026-12-26",
       "title": "School Trip: Joined a Group I'm Not Close To (Season 2)",
-      "episode": "After Story Part 2",
+      "episode": "Especial final",
       "country": "Japão",
       "platform": "GagaOOLala / Viki",
-      "status": "finale",
-      "poster": ""
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Sawasdee Love",
-      "episode": "6",
-      "country": "Filipinas",
-      "platform": "Oxin Films YouTube",
-      "status": "finale",
+      "status": "special",
       "poster": ""
     },
     {
@@ -309,6 +300,32 @@
       "platform": "GagaOOLala / Viki",
       "status": "airing",
       "poster": ""
+    }
+  ],
+  "completed": [
+    {
+      "date": "2026-12-16",
+      "title": "Teach Me, Touch Me",
+      "episode": "10",
+      "country": "Tailândia"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Sawasdee Love",
+      "episode": "5",
+      "country": "Filipinas"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "The Scent of Karma",
+      "episode": "12",
+      "country": "China"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "School Trip: Joined a Group I'm Not Close To (Season 2)",
+      "episode": "10",
+      "country": "Japão"
     }
   ]
 }
