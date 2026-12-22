@@ -493,7 +493,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminPollQuestion">Pergunta</label><textarea id="adminPollQuestion" required></textarea></div>
         <div class="admin-field"><label for="adminPollDescription">Descrição (opcional)</label><textarea id="adminPollDescription"></textarea></div>
         <div class="admin-field"><label for="adminPollOptions">Opções de voto, uma por linha (mínimo 2)</label><textarea id="adminPollOptions" required placeholder="EarthMix&#10;OffGun&#10;FirstKhaotung"></textarea></div>
-        <div class="admin-field"><label for="adminPollImage">Imagem (URL opcional)</label><input id="adminPollImage" type="url" placeholder="https://..."></div>
+        <div class="admin-field"><label for="adminPollImage">Imagem por URL (opcional)</label><input id="adminPollImage" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminPollImageFile">Ou escolha uma imagem do seu celular/computador</label><input id="adminPollImageFile" type="file" accept="image/*"><small class="admin-help">Imagem de até 8 MB. Se enviar um arquivo, ele será usado no lugar da URL.</small></div>
         <div class="admin-field"><label for="adminPollStatus">Status</label><select id="adminPollStatus"><option value="draft">Rascunho</option><option value="published">Publicar agora</option><option value="closed">Encerrar votação</option></select></div>
         <div class="admin-actions"><button class="admin-btn" type="submit">Salvar enquete</button><button class="admin-btn secondary" id="adminPollClear" type="button">Limpar</button></div>
        </form><div class="admin-status" id="adminPollStatusText"></div>
@@ -504,7 +504,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <input type="hidden" id="adminQuizId">
         <div class="admin-field"><label for="adminQuizTitle">Título do quiz</label><input id="adminQuizTitle" required maxlength="180"></div>
         <div class="admin-field"><label for="adminQuizDescription">Descrição</label><textarea id="adminQuizDescription"></textarea></div>
-        <div class="admin-field"><label for="adminQuizImage">Imagem (URL opcional)</label><input id="adminQuizImage" type="url" placeholder="https://..."></div>
+        <div class="admin-field"><label for="adminQuizImage">Imagem por URL (opcional)</label><input id="adminQuizImage" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminQuizImageFile">Ou escolha uma imagem do seu celular/computador</label><input id="adminQuizImageFile" type="file" accept="image/*"><small class="admin-help">Imagem de até 8 MB. Se enviar um arquivo, ele será usado no lugar da URL.</small></div>
         <div class="admin-field"><label>Perguntas do quiz</label><p class="admin-help">Adicione quantas perguntas quiser. Cada pergunta pode ter a quantidade de alternativas que você decidir.</p><div id="adminQuizQuestionBuilder"></div><button class="admin-btn secondary" id="adminQuizAddQuestion" type="button">＋ Adicionar pergunta</button></div>
         <div class="admin-field"><label for="adminQuizStatus">Status</label><select id="adminQuizStatus"><option value="draft">Rascunho</option><option value="published">Publicar agora</option><option value="closed">Ocultar / encerrar</option></select></div>
         <div class="admin-actions"><button class="admin-btn" type="submit">Salvar quiz</button><button class="admin-btn secondary" id="adminQuizClear" type="button">Limpar</button></div>
@@ -1135,7 +1135,8 @@ loadAgenda();
    const labels=$('adminPollOptions').value.split('\n').map(x=>x.trim()).filter(Boolean);
    if(labels.length<2)throw new Error('Adicione pelo menos duas opções.');
    const options=labels.map((label,i)=>({id:'op'+(i+1),label}));
-   const row={title:$('adminPollTitle').value.trim(),question:$('adminPollQuestion').value.trim(),description:$('adminPollDescription').value.trim(),image_url:$('adminPollImage').value.trim()||null,options,status:$('adminPollStatus').value,updated_at:new Date().toISOString()};
+   let image=$('adminPollImage').value.trim();const imageFile=$('adminPollImageFile').files[0];if(imageFile)image=await uploadImage(imageFile);
+   const row={title:$('adminPollTitle').value.trim(),question:$('adminPollQuestion').value.trim(),description:$('adminPollDescription').value.trim(),image_url:image||null,options,status:$('adminPollStatus').value,updated_at:new Date().toISOString()};
    const id=$('adminPollId').value;
    if(id)await api('site_polls?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
    else{row.created_by=session.user.id;await api('site_polls',{method:'POST',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});}
@@ -1146,7 +1147,8 @@ loadAgenda();
   e.preventDefault();
   try{
    const questions=readQuizQuestions();
-   const row={title:$('adminQuizTitle').value.trim(),description:$('adminQuizDescription').value.trim(),image_url:$('adminQuizImage').value.trim()||null,questions,status:$('adminQuizStatus').value,updated_at:new Date().toISOString()};
+   let image=$('adminQuizImage').value.trim();const imageFile=$('adminQuizImageFile').files[0];if(imageFile)image=await uploadImage(imageFile);
+   const row={title:$('adminQuizTitle').value.trim(),description:$('adminQuizDescription').value.trim(),image_url:image||null,questions,status:$('adminQuizStatus').value,updated_at:new Date().toISOString()};
    const id=$('adminQuizId').value;
    if(id)await api('site_quizzes?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
    else{row.created_by=session.user.id;await api('site_quizzes',{method:'POST',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});}
