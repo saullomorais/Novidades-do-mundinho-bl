@@ -536,7 +536,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminAiringTitle">Título</label><input id="adminAiringTitle" required maxlength="220"></div>
         <div class="admin-grid"><div class="admin-field"><label for="adminAiringDate">Data / dia de exibição</label><input id="adminAiringDate" type="date" required></div><div class="admin-field"><label for="adminAiringEpisode">Episódio</label><input id="adminAiringEpisode" required placeholder="Ex.: 6 ou 1-2"></div></div>
         <div class="admin-grid"><div class="admin-field"><label for="adminAiringCountry">País</label><input id="adminAiringCountry" placeholder="Tailândia"></div><div class="admin-field"><label for="adminAiringPlatform">Plataforma</label><input id="adminAiringPlatform" placeholder="iQIYI, YouTube..."></div></div>
-        <div class="admin-grid"><div class="admin-field"><label for="adminAiringStatus">Status</label><select id="adminAiringStatus"><option value="airing">Em exibição</option><option value="premiere">Estreia</option><option value="finale">Finalizado</option><option value="special">Especial final</option><option value="completed">Finalizado recentemente</option></select></div><div class="admin-field"><label for="adminAiringGroup">Área</label><select id="adminAiringGroup"><option value="shows">Programação semanal</option><option value="completed">Finalizados recentemente</option></select></div></div>
+        <div class="admin-grid"><div class="admin-field"><label for="adminAiringStatusField">Status</label><select id="adminAiringStatusField"><option value="airing">Em exibição</option><option value="premiere">Estreia</option><option value="finale">Finalizado</option><option value="special">Especial final</option><option value="completed">Finalizado recentemente</option></select></div><div class="admin-field"><label for="adminAiringGroup">Área</label><select id="adminAiringGroup"><option value="shows">Programação semanal</option><option value="completed">Finalizados recentemente</option></select></div></div>
         <div class="admin-field"><label for="adminAiringImage">URL do cartaz</label><input id="adminAiringImage" type="url" placeholder="https://..."></div>
         <div class="admin-field"><label for="adminAiringFile">Ou envie um cartaz do celular</label><input id="adminAiringFile" type="file" accept="image/*"></div>
         <div class="admin-actions"><button class="admin-btn" type="submit">Salvar alterações</button><button class="admin-btn secondary" id="adminAiringNew" type="button">Novo BL</button><button class="admin-btn danger" id="adminAiringDelete" type="button">Excluir</button></div>
@@ -1069,7 +1069,7 @@ loadTpop();
  function selectAiringAdmin(x){
   if(!x)return;selectedAiringKey=airingKey(x);$('adminAiringKey').value=selectedAiringKey;
   $('adminAiringTitle').value=x.title||'';$('adminAiringDate').value=x.date||'';$('adminAiringEpisode').value=x.episode||'';
-  $('adminAiringCountry').value=x.country||'';$('adminAiringPlatform').value=x.platform||'';$('adminAiringStatus').value=x.status|| (x._group==='completed'?'completed':'airing');
+  $('adminAiringCountry').value=x.country||'';$('adminAiringPlatform').value=x.platform||'';$('adminAiringStatusField').value=x.status|| (x._group==='completed'?'completed':'airing');$('adminAiringDelete').disabled=false;
   $('adminAiringGroup').value=x._group||'shows';$('adminAiringImage').value=x.poster||'';
   status('adminAiringStatus','Editando: '+x.title);
  }
@@ -1081,7 +1081,7 @@ loadTpop();
   e.preventDefault();
   try{
    let poster=$('adminAiringImage').value.trim();const file=$('adminAiringFile').files[0];if(file)poster=await uploadImage(file);
-   const item={title:$('adminAiringTitle').value.trim(),date:$('adminAiringDate').value,episode:$('adminAiringEpisode').value.trim(),country:$('adminAiringCountry').value.trim(),platform:$('adminAiringPlatform').value.trim(),status:$('adminAiringStatus').value,poster,_group:$('adminAiringGroup').value};
+   const item={title:$('adminAiringTitle').value.trim(),date:$('adminAiringDate').value,episode:$('adminAiringEpisode').value.trim(),country:$('adminAiringCountry').value.trim(),platform:$('adminAiringPlatform').value.trim(),status:$('adminAiringStatusField').value,poster,_group:$('adminAiringGroup').value};
    if(!item.title||!item.date||!item.episode)throw new Error('Preencha título, data e episódio.');
    const cfg={...siteSettings,airingOverrides:{...(siteSettings.airingOverrides||{})},airingAdded:[...(siteSettings.airingAdded||[])],airingHidden:[...(siteSettings.airingHidden||[])]};
    if(selectedAiringKey){cfg.airingOverrides[selectedAiringKey]=item;}
