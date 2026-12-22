@@ -619,6 +619,9 @@ const latest=document.getElementById('latestNews');
 const escapeHTML=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let allNews=[];
 let allAgenda=[];
+const normalizeAgendaTitle=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function dedupeAgenda(items){const seen=new Set();return (items||[]).filter(item=>{const title=normalizeAgendaTitle(item.title);const key=title+'|'+String(item.date||'').slice(0,10);if(!title||seen.has(key))return false;seen.add(key);return true;});}
+function dedupeNews(items){const seen=new Set();return (items||[]).filter(item=>{const url=String(item.url||'').trim().replace(/\/$/,'').toLowerCase();const title=normalizeAgendaTitle(item.title);const key=url&&url!=='#'?'url:'+url:'title:'+title+'|'+String(item.date||'').slice(0,10);if(!title||seen.has(key))return false;seen.add(key);return true;});}
 const agendaCountry=document.getElementById('agendaCountry');
 const agendaMonth=document.getElementById('agendaMonth');
 const agendaList=document.getElementById('agendaList');
@@ -657,12 +660,12 @@ async function loadAgenda(){
     const response=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw new Error('Agenda indisponível');
     const data=await response.json();
-    allAgenda=Array.isArray(data.titles)?data.titles:[];
+    allAgenda=dedupeAgenda(Array.isArray(data.titles)?data.titles:[]);
     try{
       const settingsResponse=await fetch(SUPABASE_URL+'/rest/v1/site_settings?select=settings&id=eq.main',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
       if(settingsResponse.ok){
         const settingsRows=await settingsResponse.json();const overrides=settingsRows?.[0]?.settings?.agendaOverrides||{};
-        allAgenda=allAgenda.map(item=>{const key=String(item.title||'').trim().toLowerCase();return {...item,_agendaKey:key,...(overrides[key]||{})}});
+        allAgenda=dedupeAgenda(allAgenda).map(item=>{const key=String(item.title||'').trim().toLowerCase();return {...item,_agendaKey:key,...(overrides[key]||{})}});
       }
     }catch(settingsError){console.warn('Correções salvas da agenda indisponíveis:',settingsError.message)}
     const monthNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -969,7 +972,7 @@ loadAgenda();
    const response=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw new Error('Não foi possível carregar agenda.json.');
    const data=await response.json();const overrides=getAgendaOverrides();
-   adminAgendaItems=(Array.isArray(data.titles)?data.titles:[]).map(x=>{const key=String(x.title||'').trim().toLowerCase();return {...x,_agendaKey:key,...(overrides[key]||{})}});
+   adminAgendaItems=dedupeAgenda(Array.isArray(data.titles)?data.titles:[]).map(x=>{const key=String(x.title||'').trim().toLowerCase();return {...x,_agendaKey:key,...(overrides[key]||{})}});
    renderAgendaAdmin();status('adminAgendaListStatus',adminAgendaItems.length+' títulos carregados.');
   }catch(e){status('adminAgendaListStatus',e.message)}
  }
@@ -1085,21 +1088,24 @@ loadAgenda();
  }
  window.loadManualContent=async()=>{
   try{
-   const [rows,overrides]=await Promise.all([
+   const [rows,overrides,settingsRows]=await Promise.all([
     publicApi('site_content?select=*&status=eq.published&order=created_at.desc'),
-    publicApi('site_overrides?select=source_url,image_url,title,summary,hidden')
+    publicApi('site_overrides?select=source_url,image_url,title,summary,hidden'),
+    publicApi('site_settings?select=settings&id=eq.main')
    ]);
+   const agendaOverrides=settingsRows?.[0]?.settings?.agendaOverrides||{};
    const map=new Map(overrides.map(x=>[x.source_url,x]));
-   allNews=allNews.map(x=>{const o=map.get(x.url);return o?{...x,...(o.image_url?{image:o.image_url}:{}),...(o.title?{title:o.title}:{}),...(o.summary?{summary:o.summary}:{}),...(o.hidden?{hidden:true}:{})}:x}).filter(x=>!x.hidden);
+   const automaticNews=allNews.filter(x=>!x.manual).map(x=>{const o=map.get(x.url);return o?{...x,...(o.image_url?{image:o.image_url}:{}),...(o.title?{title:o.title}:{}),...(o.summary?{summary:o.summary}:{}),...(o.hidden?{hidden:true}:{})}:x}).filter(x=>!x.hidden);
    const mapped=rows.filter(x=>x.type==='post'||x.type==='news').map(x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',source:x.creator_handle||'Novidades do Mundinho BL',manual:true}));
-   allNews=[...mapped,...allNews];
+   allNews=dedupeNews([...mapped,...automaticNews]);
    if(typeof renderNews==='function')renderNews(allNews);
    if(typeof renderCreatorsNews==='function')renderCreatorsNews(allNews);
    if(typeof renderInterviewNews==='function')renderInterviewNews(allNews);
    const agendaResponse=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
-   if(agendaResponse.ok){const agendaData=await agendaResponse.json();allAgenda=Array.isArray(agendaData.titles)?agendaData.titles:[];}
-   const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',synopsis:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||''}));
-   allAgenda=[...agendaRows,...allAgenda];
+   let automaticAgenda=[];
+   if(agendaResponse.ok){const agendaData=await agendaResponse.json();automaticAgenda=Array.isArray(agendaData.titles)?agendaData.titles:[];}
+   const agendaRows=rows.filter(x=>x.type==='agenda').map(x=>({title:x.title,summary:x.summary||'',synopsis:x.summary||'',poster:x.image_url||'',source:x.source_url||'#',sourceName:'Novidades do Mundinho BL',country:x.country||'TAILÂNDIA',platform:x.platform||'A confirmar',date:x.release_date||'',manual:true}));
+   allAgenda=dedupeAgenda([...agendaRows,...automaticAgenda]).map(item=>{if(item.manual)return item;const key=String(item.title||'').trim().toLowerCase();return {...item,_agendaKey:key,...(agendaOverrides[key]||{})};});
    if(typeof renderAgenda==='function')renderAgenda();
   }catch(e){console.warn('Conteúdo editorial manual indisponível:',e.message)}
  };
