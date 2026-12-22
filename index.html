@@ -505,7 +505,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminQuizTitle">Título do quiz</label><input id="adminQuizTitle" required maxlength="180"></div>
         <div class="admin-field"><label for="adminQuizDescription">Descrição</label><textarea id="adminQuizDescription"></textarea></div>
         <div class="admin-field"><label for="adminQuizImage">Imagem (URL opcional)</label><input id="adminQuizImage" type="url" placeholder="https://..."></div>
-        <div class="admin-field"><label for="adminQuizQuestions">Perguntas, uma por linha</label><textarea id="adminQuizQuestions" required rows="9" placeholder="Pergunta|Opção 1|Opção 2|Opção 3|Opção 4|Número da correta (1-4)|Explicação"></textarea><p class="admin-help">Use exatamente este formato em cada linha: pergunta | opção 1 | opção 2 | opção 3 | opção 4 | número da resposta correta (1 a 4) | explicação.</p></div>
+        <div class="admin-field"><label>Perguntas do quiz</label><p class="admin-help">Adicione quantas perguntas quiser. Cada pergunta pode ter a quantidade de alternativas que você decidir.</p><div id="adminQuizQuestionBuilder"></div><button class="admin-btn secondary" id="adminQuizAddQuestion" type="button">＋ Adicionar pergunta</button></div>
         <div class="admin-field"><label for="adminQuizStatus">Status</label><select id="adminQuizStatus"><option value="draft">Rascunho</option><option value="published">Publicar agora</option><option value="closed">Ocultar / encerrar</option></select></div>
         <div class="admin-actions"><button class="admin-btn" type="submit">Salvar quiz</button><button class="admin-btn secondary" id="adminQuizClear" type="button">Limpar</button></div>
        </form><div class="admin-status" id="adminQuizStatusText"></div>
@@ -1086,9 +1086,35 @@ loadAgenda();
 
  // Enquetes e quizzes: criação e gestão pelo painel do proprietário.
  function clearPollForm(){ $('adminPollForm').reset();$('adminPollId').value=''; }
- function clearQuizForm(){ $('adminQuizForm').reset();$('adminQuizId').value=''; }
+ function addQuizQuestion(data={}){
+  const root=$('adminQuizQuestionBuilder');const card=document.createElement('div');card.className='admin-panel quiz-question-editor';card.style.margin='12px 0';
+  card.innerHTML='<div class="admin-actions" style="justify-content:space-between"><strong class="quiz-question-heading">Nova pergunta</strong><button class="admin-btn danger quiz-remove-question" type="button">Remover pergunta</button></div><div class="admin-field"><label>Enunciado</label><textarea class="quiz-question-text" required placeholder="Digite sua pergunta"></textarea></div><div class="admin-field"><label>Alternativas, uma por linha (mínimo 2)</label><textarea class="quiz-question-options" required rows="4" placeholder="Alternativa 1&#10;Alternativa 2&#10;Alternativa 3"></textarea></div><div class="admin-field"><label>Número da alternativa correta</label><input class="quiz-question-correct" type="number" min="1" step="1" required placeholder="Ex.: 1"></div><div class="admin-field"><label>Explicação da resposta (opcional)</label><textarea class="quiz-question-explanation" placeholder="Explique a resposta correta"></textarea></div>';
+  card.querySelector('.quiz-question-text').value=data.question||'';
+  card.querySelector('.quiz-question-options').value=(data.options||['','']).join('\n');
+  card.querySelector('.quiz-question-correct').value=Number.isInteger(data.correctIndex)?data.correctIndex+1:'';
+  card.querySelector('.quiz-question-explanation').value=data.explanation||'';
+  card.querySelector('.quiz-remove-question').addEventListener('click',()=>{card.remove();renumberQuizQuestions()});
+  root.appendChild(card);renumberQuizQuestions();
+ }
+ function renumberQuizQuestions(){document.querySelectorAll('#adminQuizQuestionBuilder .quiz-question-editor').forEach((card,i)=>card.querySelector('.quiz-question-heading').textContent='Pergunta '+(i+1))}
+ function readQuizQuestions(){
+  const cards=[...document.querySelectorAll('#adminQuizQuestionBuilder .quiz-question-editor')];
+  if(!cards.length)throw new Error('Adicione pelo menos uma pergunta ao quiz.');
+  return cards.map((card,i)=>{
+   const question=card.querySelector('.quiz-question-text').value.trim();
+   const options=card.querySelector('.quiz-question-options').value.split('\n').map(x=>x.trim()).filter(Boolean);
+   const correct=Number(card.querySelector('.quiz-question-correct').value);
+   if(!question)throw new Error('Preencha o enunciado da pergunta '+(i+1)+'.');
+   if(options.length<2)throw new Error('A pergunta '+(i+1)+' precisa ter pelo menos duas alternativas.');
+   if(!Number.isInteger(correct)||correct<1||correct>options.length)throw new Error('Informe uma alternativa correta válida na pergunta '+(i+1)+'.');
+   return {question,options,correctIndex:correct-1,explanation:card.querySelector('.quiz-question-explanation').value.trim()};
+  });
+ }
+ function clearQuizForm(){ $('adminQuizForm').reset();$('adminQuizId').value='';$('adminQuizQuestionBuilder').innerHTML='';addQuizQuestion(); }
  $('adminPollClear').addEventListener('click',clearPollForm);
  $('adminQuizClear').addEventListener('click',clearQuizForm);
+ $('adminQuizAddQuestion').addEventListener('click',()=>addQuizQuestion());
+ addQuizQuestion();
  async function loadInteractionAdmin(){
   try{
    const [polls,quizzes]=await Promise.all([
@@ -1098,7 +1124,7 @@ loadAgenda();
    $('adminPollList').innerHTML=polls.length?polls.map(p=>'<div class="admin-item"><div class="admin-item-copy"><strong>'+escape(p.title)+'</strong><small>'+escape(p.status)+' · '+(p.options||[]).length+' opções</small></div><button class="admin-btn secondary" type="button" data-poll-edit="'+escape(p.id)+'">Editar</button><button class="admin-btn danger" type="button" data-poll-delete="'+escape(p.id)+'">Excluir</button></div>').join(''):'<p class="admin-help">Nenhuma enquete criada.</p>';
    $('adminQuizList').innerHTML=quizzes.length?quizzes.map(q=>'<div class="admin-item"><div class="admin-item-copy"><strong>'+escape(q.title)+'</strong><small>'+escape(q.status)+' · '+(q.questions||[]).length+' perguntas</small></div><button class="admin-btn secondary" type="button" data-quiz-edit="'+escape(q.id)+'">Editar</button><button class="admin-btn danger" type="button" data-quiz-delete="'+escape(q.id)+'">Excluir</button></div>').join(''):'<p class="admin-help">Nenhum quiz criado.</p>';
    $('adminPollList').querySelectorAll('[data-poll-edit]').forEach(b=>b.addEventListener('click',()=>{const p=polls.find(x=>x.id===b.dataset.pollEdit);$('adminPollId').value=p.id;$('adminPollTitle').value=p.title;$('adminPollQuestion').value=p.question;$('adminPollDescription').value=p.description||'';$('adminPollOptions').value=(p.options||[]).map(x=>x.label).join('\n');$('adminPollImage').value=p.image_url||'';$('adminPollStatus').value=p.status;}));
-   $('adminQuizList').querySelectorAll('[data-quiz-edit]').forEach(b=>b.addEventListener('click',()=>{const q=quizzes.find(x=>x.id===b.dataset.quizEdit);$('adminQuizId').value=q.id;$('adminQuizTitle').value=q.title;$('adminQuizDescription').value=q.description||'';$('adminQuizImage').value=q.image_url||'';$('adminQuizQuestions').value=(q.questions||[]).map(x=>[x.question,...x.options,x.correctIndex+1,x.explanation||''].join('|')).join('\n');$('adminQuizStatus').value=q.status;}));
+   $('adminQuizList').querySelectorAll('[data-quiz-edit]').forEach(b=>b.addEventListener('click',()=>{const q=quizzes.find(x=>x.id===b.dataset.quizEdit);$('adminQuizId').value=q.id;$('adminQuizTitle').value=q.title;$('adminQuizDescription').value=q.description||'';$('adminQuizImage').value=q.image_url||'';$('adminQuizQuestionBuilder').innerHTML='';(q.questions||[]).forEach(x=>addQuizQuestion(x));if(!(q.questions||[]).length)addQuizQuestion();$('adminQuizStatus').value=q.status;}));
    $('adminPollList').querySelectorAll('[data-poll-delete]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Excluir esta enquete e seus votos?')){try{await api('site_polls?id=eq.'+encodeURIComponent(b.dataset.pollDelete),{method:'DELETE'});await loadInteractionAdmin()}catch(e){status('adminPollStatusText',e.message)}}}));
    $('adminQuizList').querySelectorAll('[data-quiz-delete]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Excluir este quiz e suas tentativas?')){try{await api('site_quizzes?id=eq.'+encodeURIComponent(b.dataset.quizDelete),{method:'DELETE'});await loadInteractionAdmin()}catch(e){status('adminQuizStatusText',e.message)}}}));
   }catch(e){status('adminPollStatusText','Erro ao carregar. Execute primeiro o arquivo polls-quizzes-setup.sql no Supabase. '+e.message)}
@@ -1119,9 +1145,7 @@ loadAgenda();
  $('adminQuizForm').addEventListener('submit',async e=>{
   e.preventDefault();
   try{
-   const lines=$('adminQuizQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean);
-   if(!lines.length)throw new Error('Adicione pelo menos uma pergunta.');
-   const questions=lines.map((line,i)=>{const p=line.split('|').map(x=>x.trim());if(p.length<7||p.slice(1,5).some(x=>!x)||!p[0])throw new Error('A pergunta '+(i+1)+' precisa ter enunciado, quatro opções, número da correta e explicação.');const n=Number(p[5]);if(!Number.isInteger(n)||n<1||n>4)throw new Error('Na pergunta '+(i+1)+', a resposta correta deve ser um número de 1 a 4.');return {question:p[0],options:p.slice(1,5),correctIndex:n-1,explanation:p.slice(6).join(' | ')};});
+   const questions=readQuizQuestions();
    const row={title:$('adminQuizTitle').value.trim(),description:$('adminQuizDescription').value.trim(),image_url:$('adminQuizImage').value.trim()||null,questions,status:$('adminQuizStatus').value,updated_at:new Date().toISOString()};
    const id=$('adminQuizId').value;
    if(id)await api('site_quizzes?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
