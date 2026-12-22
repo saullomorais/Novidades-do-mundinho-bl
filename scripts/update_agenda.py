@@ -202,11 +202,31 @@ def main():
         print("Nenhuma estreia futura pôde ser confirmada. Agenda anterior preservada.")
         return
 
-    # Cada pôster é extraído do cartão do próprio título na fonte do calendário.
-    # Nunca reutiliza uma imagem genérica para vários BLs.
+    # Recupera pôsteres já publicados para não apagar imagens quando
+    # a fonte do calendário falhar temporariamente ao carregar uma arte.
+    previous_posters = {}
+    try:
+        previous_data = json.loads(OUT.read_text(encoding="utf-8"))
+        for old_item in previous_data.get("titles", []):
+            key = (
+                re.sub(r"[^a-z0-9]", "", old_item.get("title", "").lower()),
+                old_item.get("date", ""),
+            )
+            if old_item.get("poster", "").startswith("https://"):
+                previous_posters[key] = old_item["poster"]
+    except (OSError, ValueError, TypeError):
+        pass
+
+    # Cada pôster é extraído do cartão do próprio título no calendário.
+    # Se a fonte não devolver imagem, mantém o pôster anterior daquele BL.
     for item in titles:
-        item["poster"] = poster_for(item["title"], item["source"])
-    print(f"Pôsteres localizados: {sum(1 for item in titles if item.get('poster'))}/{len(titles)}")
+        image = poster_for(item["title"], item["source"])
+        key = (
+            re.sub(r"[^a-z0-9]", "", item["title"].lower()),
+            item["date"],
+        )
+        item["poster"] = image or previous_posters.get(key, "")
+    print(f"Pôsteres localizados ou preservados: {sum(1 for item in titles if item.get('poster'))}/{len(titles)}")
 
     previous_note = "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais."
     OUT.write_text(json.dumps({
