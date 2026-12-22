@@ -451,7 +451,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    </div>
    <div id="adminDashboard" hidden>
     <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
-    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="agenda" type="button">Agenda BLs</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
       <div class="admin-panel">
@@ -477,6 +477,12 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     </section>
     <section id="adminTabPhotos" hidden>
      <div class="admin-grid"><div class="admin-panel"><h3>Encontrar notícia</h3><div class="admin-field"><label for="adminPhotoSearch">Pesquisar por título</label><input id="adminPhotoSearch" placeholder="Ex.: Gunshot, The Grim Lover..."></div><div class="admin-list" id="adminPhotoResults"></div></div><div class="admin-panel"><h3>Trocar imagem</h3><div id="adminPhotoSelected" class="admin-help">Escolha uma notícia na lista ao lado.</div><div class="admin-field"><label for="adminOverrideTitle">Título corrigido</label><input id="adminOverrideTitle" placeholder="Deixe em branco para manter o título atual"></div><div class="admin-field"><label for="adminOverrideSummary">Texto / resumo corrigido</label><textarea id="adminOverrideSummary" placeholder="Deixe em branco para manter o texto atual"></textarea></div><div class="admin-field"><label for="adminOverrideUrl">Nova URL da imagem</label><input id="adminOverrideUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminOverrideFile">Ou envie uma foto do celular</label><input id="adminOverrideFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" id="adminSavePhoto" type="button" disabled>Salvar alterações</button><button class="admin-btn danger" id="adminHideArticle" type="button" disabled>Ocultar notícia</button></div><div class="admin-status" id="adminPhotoStatus"></div></div></div>
+    </section>
+    <section id="adminTabAgenda" hidden>
+     <div class="admin-grid">
+      <div class="admin-panel"><h3>Agenda de lançamentos BL</h3><p class="admin-help">Selecione um título para corrigir pôster, sinopse, data, país, plataforma e link da fonte. As alterações ficam salvas mesmo quando a agenda original for atualizada.</p><div class="admin-field"><label for="adminAgendaSearch">Buscar título</label><input id="adminAgendaSearch" type="search" placeholder="Digite o nome do BL"></div><div class="admin-list" id="adminAgendaList"></div><div class="admin-status" id="adminAgendaListStatus"></div></div>
+      <div class="admin-panel"><h3>Editar título selecionado</h3><form id="adminAgendaForm"><input type="hidden" id="adminAgendaKey"><div class="admin-field"><label for="adminAgendaTitle">Título</label><input id="adminAgendaTitle" required maxlength="220"></div><div class="admin-field"><label for="adminAgendaSynopsis">Sinopse</label><textarea id="adminAgendaSynopsis" rows="6"></textarea></div><div class="admin-field"><label for="adminAgendaDate">Data de lançamento</label><input id="adminAgendaDate" type="date" required></div><div class="admin-grid"><div class="admin-field"><label for="adminAgendaCountry">País</label><input id="adminAgendaCountry" placeholder="TAILÂNDIA"></div><div class="admin-field"><label for="adminAgendaPlatform">Onde assistir</label><input id="adminAgendaPlatform" placeholder="A confirmar"></div></div><div class="admin-field"><label for="adminAgendaSource">Link da fonte</label><input id="adminAgendaSource" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminAgendaImage">URL do pôster</label><input id="adminAgendaImage" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminAgendaFile">Ou envie um pôster do celular</label><input id="adminAgendaFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" type="submit">Salvar correções</button><button class="admin-btn secondary" id="adminAgendaClear" type="button">Limpar seleção</button></div></form><div class="admin-status" id="adminAgendaStatus"></div></div>
+     </div>
     </section>
     <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
     <section id="adminTabCreators" hidden><div class="admin-grid"><div class="admin-panel"><h3>Nova publicação para Creators Brasil</h3><p class="admin-help">Você pode publicar sobre qualquer criador, mesmo que ele ainda não esteja cadastrado na lista de Creators Brasil. Informe o @ ou nome manualmente abaixo.</p><form id="adminCreatorForm"><input type="hidden" id="adminCreatorId"><div class="admin-field"><label for="adminCreatorHandle">Creator / @ do perfil</label><input id="adminCreatorHandle" required maxlength="100" placeholder="@nome do criador (não precisa estar cadastrado)"></div><div class="admin-field"><label for="adminCreatorTitle">Título</label><input id="adminCreatorTitle" required maxlength="220"></div><div class="admin-field"><label for="adminCreatorText">Texto / legenda</label><textarea id="adminCreatorText" required></textarea></div><div class="admin-field"><label for="adminCreatorImage">Imagem (URL) ou envie foto</label><input id="adminCreatorImage" type="url" placeholder="https://..."><input id="adminCreatorFile" type="file" accept="image/*"></div><div class="admin-field"><label for="adminCreatorLink">Link original (opcional)</label><input id="adminCreatorLink" type="url"></div><div class="admin-actions"><button class="admin-btn" type="submit">Publicar</button><button class="admin-btn secondary" id="adminCreatorDraft" type="button">Salvar rascunho</button><button class="admin-btn secondary" id="adminCreatorClear" type="button">Limpar</button></div></form><div class="admin-status" id="adminCreatorStatus"></div></div><div class="admin-panel"><h3>Publicações de creators</h3><div class="admin-list" id="adminCreatorList"></div></div><div class="admin-panel"><h3>Moderar comunidade e comentários</h3><p class="admin-help">Oculte ou exclua mensagens enviadas pelos visitantes.</p><div class="admin-list" id="adminCommunityModeration"></div><div class="admin-status" id="adminCommunityStatus"></div></div></div></section>
@@ -884,13 +890,60 @@ loadAgenda();
  client.auth.onAuthStateChange((_event,s)=>{session=s});
  document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
-  ['editor','photos','manage','creators','awards','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
+  ['editor','photos','agenda','manage','creators','awards','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
   if(tab.dataset.adminTab==='images')renderSiteImageManager();
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
+  if(tab.dataset.adminTab==='agenda')loadAgendaAdmin();
   if(tab.dataset.adminTab==='manage')loadManualItems();
   if(tab.dataset.adminTab==='creators'){loadCreatorItems();loadCommunityModeration();}
   if(tab.dataset.adminTab==='awards')loadAwardAdmin();
  }));
+ // Administração das entradas da agenda principal, com correções persistidas em site_settings.
+ let adminAgendaItems=[];
+ let selectedAgendaKey='';
+ function agendaItemKey(item){return String(item.source||item.title||'').trim().toLowerCase();}
+ function getAgendaOverrides(){return siteSettings.agendaOverrides||{};}
+ function renderAgendaAdmin(){
+  const q=($('adminAgendaSearch').value||'').trim().toLowerCase();
+  const items=adminAgendaItems.filter(x=>[x.title,x.country,x.platform].join(' ').toLowerCase().includes(q));
+  $('adminAgendaList').innerHTML=items.length?items.map((x,i)=>'<button class="admin-item" type="button" data-agenda-admin="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.poster?'<img src="'+escape(x.poster)+'" alt="">':'<span style="width:54px;height:54px;min-width:54px;display:grid;place-items:center;background:#f1efff">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.date||'Sem data')+' · '+escape(x.country||'País não informado')+'</small></span></button>').join(''):'<p class="admin-help">Nenhum título encontrado na agenda.</p>';
+  $('adminAgendaList').querySelectorAll('[data-agenda-admin]').forEach(b=>b.addEventListener('click',()=>selectAgendaAdmin(items[Number(b.dataset.agendaAdmin)])));
+ }
+ function selectAgendaAdmin(item){
+  if(!item)return;selectedAgendaKey=agendaItemKey(item);$('adminAgendaKey').value=selectedAgendaKey;
+  $('adminAgendaTitle').value=item.title||'';$('adminAgendaSynopsis').value=item.synopsis||item.summary||'';
+  $('adminAgendaDate').value=item.date||'';$('adminAgendaCountry').value=item.country||'';
+  $('adminAgendaPlatform').value=item.platform||'';$('adminAgendaSource').value=item.source||'';
+  $('adminAgendaImage').value=item.poster||'';status('adminAgendaStatus','Editando: '+item.title);
+ }
+ async function loadAgendaAdmin(){
+  try{
+   await loadSiteSettings();
+   const response=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('Não foi possível carregar agenda.json.');
+   const data=await response.json();const overrides=getAgendaOverrides();
+   adminAgendaItems=(Array.isArray(data.titles)?data.titles:[]).map(x=>({...x,...(overrides[agendaItemKey(x)]||{})}));
+   renderAgendaAdmin();status('adminAgendaListStatus',adminAgendaItems.length+' títulos carregados.');
+  }catch(e){status('adminAgendaListStatus',e.message)}
+ }
+ $('adminAgendaSearch').addEventListener('input',renderAgendaAdmin);
+ $('adminAgendaClear').addEventListener('click',()=>{selectedAgendaKey='';$('adminAgendaForm').reset();$('adminAgendaKey').value='';status('adminAgendaStatus','Seleção limpa.')});
+ $('adminAgendaForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!selectedAgendaKey){status('adminAgendaStatus','Selecione um título da lista primeiro.');return}
+  try{
+   let poster=$('adminAgendaImage').value.trim();const file=$('adminAgendaFile').files[0];if(file)poster=await uploadImage(file);
+   const current=adminAgendaItems.find(x=>agendaItemKey(x)===selectedAgendaKey);if(!current)throw new Error('Título não encontrado. Atualize a lista e tente novamente.');
+   const patch={title:$('adminAgendaTitle').value.trim(),synopsis:$('adminAgendaSynopsis').value.trim(),summary:$('adminAgendaSynopsis').value.trim(),date:$('adminAgendaDate').value,country:$('adminAgendaCountry').value.trim(),platform:$('adminAgendaPlatform').value.trim(),source:$('adminAgendaSource').value.trim(),poster};
+   if(!patch.title||!patch.date)throw new Error('Preencha o título e a data.');
+   const overrides={...getAgendaOverrides(),[selectedAgendaKey]:patch};
+   const cfg={...siteSettings,agendaOverrides:overrides};
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);adminAgendaItems=adminAgendaItems.map(x=>agendaItemKey(x)===selectedAgendaKey?{...x,...patch}:x);
+   allAgenda=allAgenda.map(x=>agendaItemKey(x)===selectedAgendaKey?{...x,...patch}:x);
+   renderAgenda();renderAgendaAdmin();selectAgendaAdmin(adminAgendaItems.find(x=>agendaItemKey(x)===selectedAgendaKey));
+   $('adminAgendaFile').value='';status('adminAgendaStatus','Correções salvas e aplicadas à agenda!');
+  }catch(err){status('adminAgendaStatus',err.message)}
+ });
  // Gestão editorial de Creators Brasil
  function clearCreator(){ $('adminCreatorForm').reset();$('adminCreatorId').value='';status('adminCreatorStatus',''); }
  $('adminCreatorClear').addEventListener('click',clearCreator);
