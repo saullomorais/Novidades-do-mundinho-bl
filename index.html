@@ -526,6 +526,23 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
       <div class="admin-panel"><h3>Agenda de lançamentos BL</h3><p class="admin-help">Selecione um título para corrigir pôster, sinopse, data, país, plataforma e link da fonte. As alterações ficam salvas mesmo quando a agenda original for atualizada.</p><div class="admin-field"><label for="adminAgendaSearch">Buscar título</label><input id="adminAgendaSearch" type="search" placeholder="Digite o nome do BL"></div><div class="admin-list" id="adminAgendaList"></div><div class="admin-status" id="adminAgendaListStatus"></div></div>
       <div class="admin-panel"><h3>Editar título selecionado</h3><form id="adminAgendaForm"><input type="hidden" id="adminAgendaKey"><div class="admin-field"><label for="adminAgendaTitle">Título</label><input id="adminAgendaTitle" required maxlength="220"></div><div class="admin-field"><label for="adminAgendaSynopsis">Sinopse</label><textarea id="adminAgendaSynopsis" rows="6"></textarea></div><div class="admin-field"><label for="adminAgendaDate">Data de lançamento</label><input id="adminAgendaDate" type="date" required></div><div class="admin-grid"><div class="admin-field"><label for="adminAgendaCountry">País</label><input id="adminAgendaCountry" placeholder="TAILÂNDIA"></div><div class="admin-field"><label for="adminAgendaPlatform">Onde assistir</label><input id="adminAgendaPlatform" placeholder="A confirmar"></div></div><div class="admin-field"><label for="adminAgendaSource">Link da fonte</label><input id="adminAgendaSource" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminAgendaImage">URL do pôster</label><input id="adminAgendaImage" type="url" placeholder="https://..."></div><div class="admin-field"><label for="adminAgendaFile">Ou envie um pôster do celular</label><input id="adminAgendaFile" type="file" accept="image/*"></div><div class="admin-actions"><button class="admin-btn" type="submit">Salvar correções</button><button class="admin-btn secondary" id="adminAgendaClear" type="button">Limpar seleção</button></div></form><div class="admin-status" id="adminAgendaStatus"></div></div>
      </div>
+     <div class="admin-panel" style="margin-top:18px">
+      <h3>Programação semanal e BL finalizados</h3>
+      <p class="admin-help">Edite qualquer informação, imagem, episódio, dia, plataforma ou status. Você também pode cadastrar títulos manualmente. Suas alterações ficam salvas no banco e prevalecem sobre a atualização automática.</p>
+      <div class="admin-grid">
+       <div><div class="admin-field"><label for="adminAiringSearch">Buscar BL</label><input id="adminAiringSearch" type="search" placeholder="Nome do BL"></div><div class="admin-list" id="adminAiringList"></div><div class="admin-status" id="adminAiringListStatus"></div></div>
+       <div><h4>Editar ou adicionar BL</h4><form id="adminAiringForm">
+        <input type="hidden" id="adminAiringKey">
+        <div class="admin-field"><label for="adminAiringTitle">Título</label><input id="adminAiringTitle" required maxlength="220"></div>
+        <div class="admin-grid"><div class="admin-field"><label for="adminAiringDate">Data / dia de exibição</label><input id="adminAiringDate" type="date" required></div><div class="admin-field"><label for="adminAiringEpisode">Episódio</label><input id="adminAiringEpisode" required placeholder="Ex.: 6 ou 1-2"></div></div>
+        <div class="admin-grid"><div class="admin-field"><label for="adminAiringCountry">País</label><input id="adminAiringCountry" placeholder="Tailândia"></div><div class="admin-field"><label for="adminAiringPlatform">Plataforma</label><input id="adminAiringPlatform" placeholder="iQIYI, YouTube..."></div></div>
+        <div class="admin-grid"><div class="admin-field"><label for="adminAiringStatus">Status</label><select id="adminAiringStatus"><option value="airing">Em exibição</option><option value="premiere">Estreia</option><option value="finale">Finalizado</option><option value="special">Especial final</option><option value="completed">Finalizado recentemente</option></select></div><div class="admin-field"><label for="adminAiringGroup">Área</label><select id="adminAiringGroup"><option value="shows">Programação semanal</option><option value="completed">Finalizados recentemente</option></select></div></div>
+        <div class="admin-field"><label for="adminAiringImage">URL do cartaz</label><input id="adminAiringImage" type="url" placeholder="https://..."></div>
+        <div class="admin-field"><label for="adminAiringFile">Ou envie um cartaz do celular</label><input id="adminAiringFile" type="file" accept="image/*"></div>
+        <div class="admin-actions"><button class="admin-btn" type="submit">Salvar alterações</button><button class="admin-btn secondary" id="adminAiringNew" type="button">Novo BL</button><button class="admin-btn danger" id="adminAiringDelete" type="button">Excluir</button></div>
+       </form><div class="admin-status" id="adminAiringStatus"></div></div>
+      </div>
+     </div>
     </section>
     <section id="adminTabManage" hidden><div class="admin-panel"><h3>Publicações manuais</h3><div class="admin-list" id="adminManageList"></div><div class="admin-status" id="adminManageStatus"></div></div></section>
     <section id="adminTabCreators" hidden><div class="admin-grid"><div class="admin-panel"><h3>Nova publicação para Creators Brasil</h3><p class="admin-help">Você pode publicar sobre qualquer criador, mesmo que ele ainda não esteja cadastrado na lista de Creators Brasil. Informe o @ ou nome manualmente abaixo.</p><form id="adminCreatorForm"><input type="hidden" id="adminCreatorId"><div class="admin-field"><label for="adminCreatorHandle">Creator / @ do perfil</label><input id="adminCreatorHandle" required maxlength="100" placeholder="@nome do criador (não precisa estar cadastrado)"></div><div class="admin-field"><label for="adminCreatorTitle">Título</label><input id="adminCreatorTitle" required maxlength="220"></div><div class="admin-field"><label for="adminCreatorText">Texto / legenda</label><textarea id="adminCreatorText" required></textarea></div><div class="admin-field"><label for="adminCreatorImage">Imagem (URL) ou envie foto</label><input id="adminCreatorImage" type="url" placeholder="https://..."><input id="adminCreatorFile" type="file" accept="image/*"></div><div class="admin-field"><label for="adminCreatorLink">Link original (opcional)</label><input id="adminCreatorLink" type="url"></div><div class="admin-actions"><button class="admin-btn" type="submit">Publicar</button><button class="admin-btn secondary" id="adminCreatorDraft" type="button">Salvar rascunho</button><button class="admin-btn secondary" id="adminCreatorClear" type="button">Limpar</button></div></form><div class="admin-status" id="adminCreatorStatus"></div></div><div class="admin-panel"><h3>Publicações de creators</h3><div class="admin-list" id="adminCreatorList"></div></div><div class="admin-panel"><h3>Moderar comunidade e comentários</h3><p class="admin-help">Oculte ou exclua mensagens enviadas pelos visitantes.</p><div class="admin-list" id="adminCommunityModeration"></div><div class="admin-status" id="adminCommunityStatus"></div></div></div></section>
@@ -648,8 +665,20 @@ function renderAiringSchedule(){
  }).join('');
 }
 async function loadAiringSchedule(){
- try{const response=await fetch('/airing.json?updated='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Programação semanal indisponível');const data=await response.json();airingSchedule=Array.isArray(data.shows)?data.shows:[];renderAiringSchedule();const completed=(Array.isArray(data.completed)?data.completed:[]).filter(x=>!agendaCountry.value||x.country===agendaCountry.value);const completedHost=document.getElementById('airingCompletedList');if(completedHost)completedHost.innerHTML=completed.length?completed.map(x=>'<article class="airing-completed-card"><strong>'+escapeHTML(x.title)+'</strong><small>'+escapeHTML(x.country)+' · EP. '+escapeHTML(x.episode)+' · Finalizado em '+new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR')+'</small><em>FINALIZADO</em></article>').join(''):'<div class="agenda-empty">Nenhum BL finalizado recentemente para este país.</div>';}
- catch(error){const host=document.getElementById('airingList');if(host)host.innerHTML='<div class="agenda-empty">Não foi possível carregar a programação semanal.</div>';console.warn(error);}
+ try{
+  const response=await fetch('/airing.json?updated='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Programação semanal indisponível');
+  const data=await response.json();let settings={};
+  try{const sr=await fetch(SUPABASE_URL+'/rest/v1/site_settings?select=settings&id=eq.main',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(sr.ok){const rows=await sr.json();settings=rows?.[0]?.settings||{};}}catch(e){console.warn('Edições da agenda semanal indisponíveis:',e.message)}
+  const overrides=settings.airingOverrides||{},hidden=new Set(settings.airingHidden||[]),added=Array.isArray(settings.airingAdded)?settings.airingAdded:[];
+  const key=x=>String(x.title||'').trim().toLowerCase()+'|'+String(x.date||'');
+  const merge=(items)=>[...(items||[]),...added.filter(x=>x.group===(items===data.completed?'completed':'shows'))].map(x=>({...x,...(overrides[key(x)]||{})})).filter(x=>!hidden.has(key(x)));
+  const shows=merge(data.shows||[]).filter(x=>x.status!=='completed');airingSchedule=shows;
+  const completed=merge(data.completed||[]).concat(shows.filter(x=>x.status==='completed')).filter(x=>!agendaCountry.value||x.country===agendaCountry.value);
+  window.mundinhoAiringBase={shows:data.shows||[],completed:data.completed||[]};
+  window.mundinhoAiringSettings=settings;window.mundinhoAiringCompleted=completed;
+  renderAiringSchedule();const completedHost=document.getElementById('airingCompletedList');
+  if(completedHost)completedHost.innerHTML=completed.length?completed.map(x=>'<article class="airing-completed-card"><strong>'+escapeHTML(x.title)+'</strong><small>'+escapeHTML(x.country)+' · EP. '+escapeHTML(x.episode)+' · Finalizado em '+new Date((x.date||'')+'T12:00:00').toLocaleDateString('pt-BR')+'</small><em>FINALIZADO</em></article>').join(''):'<div class="agenda-empty">Nenhum BL finalizado recentemente para este país.</div>';
+ }catch(error){const host=document.getElementById('airingList');if(host)host.innerHTML='<div class="agenda-empty">Não foi possível carregar a programação semanal.</div>';console.warn(error);}
 }
 function renderAgenda(){
   const country=agendaCountry.value, month=agendaMonth.value;
@@ -968,7 +997,7 @@ loadTpop();
   ['editor','photos','agenda','manage','creators','awards','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
   if(tab.dataset.adminTab==='images')renderSiteImageManager();
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
-  if(tab.dataset.adminTab==='agenda')loadAgendaAdmin();
+  if(tab.dataset.adminTab==='agenda'){loadAgendaAdmin();loadAiringAdmin();}
   if(tab.dataset.adminTab==='manage')loadManualItems();
   if(tab.dataset.adminTab==='creators'){loadCreatorItems();loadCommunityModeration();}
   if(tab.dataset.adminTab==='awards')loadAwardAdmin();
@@ -1018,6 +1047,58 @@ loadTpop();
    renderAgenda();renderAgendaAdmin();selectAgendaAdmin(adminAgendaItems.find(x=>agendaItemKey(x)===selectedAgendaKey));
    $('adminAgendaFile').value='';status('adminAgendaStatus','Correções salvas e aplicadas à agenda!');
   }catch(err){status('adminAgendaStatus',err.message)}
+ });
+ // Editor completo da programação semanal e dos finalizados, persistido em site_settings.
+ let adminAiringItems=[],selectedAiringKey='';
+ const airingKey=x=>String(x.title||'').trim().toLowerCase()+'|'+String(x.date||'');
+ async function loadAiringAdmin(){
+  try{
+   await loadSiteSettings();
+   const response=await fetch('/airing.json?updated='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Não foi possível carregar airing.json.');
+   const data=await response.json(),cfg=siteSettings,overrides=cfg.airingOverrides||{},hidden=new Set(cfg.airingHidden||[]),added=Array.isArray(cfg.airingAdded)?cfg.airingAdded:[];
+   const base=[...(data.shows||[]).map(x=>({...x,_group:'shows'})),...(data.completed||[]).map(x=>({...x,_group:'completed'}))];
+   adminAiringItems=[...base,...added].map(x=>({...x,...(overrides[airingKey(x)]||{})})).filter(x=>!hidden.has(airingKey(x)));
+   renderAiringAdmin();status('adminAiringListStatus',adminAiringItems.length+' títulos carregados.');
+  }catch(e){status('adminAiringListStatus',e.message)}
+ }
+ function renderAiringAdmin(){
+  const q=($('adminAiringSearch').value||'').trim().toLowerCase(),items=adminAiringItems.filter(x=>[x.title,x.country,x.platform].join(' ').toLowerCase().includes(q));
+  $('adminAiringList').innerHTML=items.length?items.map((x,i)=>'<button class="admin-item" type="button" data-airing-admin="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.poster?'<img src="'+escape(x.poster)+'" alt="">':'<span style="width:54px;height:54px;min-width:54px;display:grid;place-items:center;background:#f1efff">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.date||'Sem data')+' · EP. '+escape(x.episode||'?')+' · '+escape(x._group==='completed'?'Finalizado':'Programação')+'</small></span></button>').join(''):'<p class="admin-help">Nenhum título encontrado.</p>';
+  $('adminAiringList').querySelectorAll('[data-airing-admin]').forEach(b=>b.addEventListener('click',()=>selectAiringAdmin(items[Number(b.dataset.airingAdmin)])));
+ }
+ function selectAiringAdmin(x){
+  if(!x)return;selectedAiringKey=airingKey(x);$('adminAiringKey').value=selectedAiringKey;
+  $('adminAiringTitle').value=x.title||'';$('adminAiringDate').value=x.date||'';$('adminAiringEpisode').value=x.episode||'';
+  $('adminAiringCountry').value=x.country||'';$('adminAiringPlatform').value=x.platform||'';$('adminAiringStatus').value=x.status|| (x._group==='completed'?'completed':'airing');
+  $('adminAiringGroup').value=x._group||'shows';$('adminAiringImage').value=x.poster||'';
+  status('adminAiringStatus','Editando: '+x.title);
+ }
+ function clearAiringAdmin(){selectedAiringKey='';$('adminAiringForm').reset();$('adminAiringKey').value='';$('adminAiringDelete').disabled=true;status('adminAiringStatus','Novo cadastro.');}
+ $('adminAiringSearch').addEventListener('input',renderAiringAdmin);
+ $('adminAiringNew').addEventListener('click',clearAiringAdmin);
+ $('adminAiringDelete').disabled=true;
+ $('adminAiringForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+   let poster=$('adminAiringImage').value.trim();const file=$('adminAiringFile').files[0];if(file)poster=await uploadImage(file);
+   const item={title:$('adminAiringTitle').value.trim(),date:$('adminAiringDate').value,episode:$('adminAiringEpisode').value.trim(),country:$('adminAiringCountry').value.trim(),platform:$('adminAiringPlatform').value.trim(),status:$('adminAiringStatus').value,poster,_group:$('adminAiringGroup').value};
+   if(!item.title||!item.date||!item.episode)throw new Error('Preencha título, data e episódio.');
+   const cfg={...siteSettings,airingOverrides:{...(siteSettings.airingOverrides||{})},airingAdded:[...(siteSettings.airingAdded||[])],airingHidden:[...(siteSettings.airingHidden||[])]};
+   if(selectedAiringKey){cfg.airingOverrides[selectedAiringKey]=item;}
+   else{const k=airingKey(item);cfg.airingAdded=cfg.airingAdded.filter(x=>airingKey(x)!==k);cfg.airingAdded.push(item);delete cfg.airingOverrides[k];cfg.airingHidden=cfg.airingHidden.filter(x=>x!==k);}
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);$('adminAiringFile').value='';status('adminAiringStatus','Programação salva!');await loadAiringAdmin();await loadAiringSchedule();
+   const saved=adminAiringItems.find(x=>airingKey(x)===airingKey(item));if(saved)selectAiringAdmin(saved);
+  }catch(err){status('adminAiringStatus',err.message)}
+ });
+ $('adminAiringDelete').addEventListener('click',async()=>{
+  if(!selectedAiringKey||!confirm('Excluir este BL da programação?'))return;
+  try{
+   const cfg={...siteSettings,airingOverrides:{...(siteSettings.airingOverrides||{})},airingAdded:[...(siteSettings.airingAdded||[])],airingHidden:[...(siteSettings.airingHidden||[]),selectedAiringKey]};
+   cfg.airingAdded=cfg.airingAdded.filter(x=>airingKey(x)!==selectedAiringKey);delete cfg.airingOverrides[selectedAiringKey];
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);clearAiringAdmin();status('adminAiringStatus','BL removido da programação.');await loadAiringAdmin();await loadAiringSchedule();
+  }catch(err){status('adminAiringStatus',err.message)}
  });
  // Gestão editorial de Creators Brasil
  function clearCreator(){ $('adminCreatorForm').reset();$('adminCreatorId').value='';status('adminCreatorStatus',''); }
