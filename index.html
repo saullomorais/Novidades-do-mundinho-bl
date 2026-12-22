@@ -671,7 +671,7 @@ async function loadAiringSchedule(){
   try{const sr=await fetch(SUPABASE_URL+'/rest/v1/site_settings?select=settings&id=eq.main',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(sr.ok){const rows=await sr.json();settings=rows?.[0]?.settings||{};}}catch(e){console.warn('Edições da agenda semanal indisponíveis:',e.message)}
   const overrides=settings.airingOverrides||{},hidden=new Set(settings.airingHidden||[]),added=Array.isArray(settings.airingAdded)?settings.airingAdded:[];
   const key=x=>String(x.title||'').trim().toLowerCase()+'|'+String(x.date||'');
-  const merge=(items)=>[...(items||[]),...added.filter(x=>x.group===(items===data.completed?'completed':'shows'))].map(x=>({...x,...(overrides[key(x)]||{})})).filter(x=>!hidden.has(key(x)));
+  const merge=(items)=>[...(items||[]),...added.filter(x=>(x.group||x._group)===(items===data.completed?'completed':'shows'))].map(x=>({...x,...(overrides[key(x)]||{})})).filter(x=>!hidden.has(key(x)));
   const shows=merge(data.shows||[]).filter(x=>x.status!=='completed');airingSchedule=shows;
   const completed=merge(data.completed||[]).concat(shows.filter(x=>x.status==='completed')).filter(x=>!agendaCountry.value||x.country===agendaCountry.value);
   window.mundinhoAiringBase={shows:data.shows||[],completed:data.completed||[]};
