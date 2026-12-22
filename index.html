@@ -1129,7 +1129,8 @@ loadAgenda();
    status('adminQuizStatusText','Quiz salvo!');clearQuizForm();await loadInteractionAdmin();
   }catch(err){status('adminQuizStatusText',err.message)}
  });
-\n  Promise.all([loadNews(),loadAgenda(),loadSiteSettings(false)]).then(()=>window.loadManualContent());
+
+  Promise.all([loadNews(),loadAgenda(),loadSiteSettings(false)]).then(()=>window.loadManualContent());
 })();
 </script>
 
