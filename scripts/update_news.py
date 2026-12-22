@@ -284,6 +284,47 @@ def translate_to_portuguese(text):
                 time.sleep(1.5)
     return text
 
+def load_bl_titles():
+    """Carrega os nomes originais dos BLs da agenda para protegê-los na tradução."""
+    try:
+        data = json.loads(Path("agenda.json").read_text(encoding="utf-8"))
+        return sorted({
+            str(item.get("title", "")).strip()
+            for item in data.get("titles", [])
+            if str(item.get("title", "")).strip()
+        }, key=len, reverse=True)
+    except (OSError, ValueError, TypeError):
+        return []
+
+def translate_title_preserving_bl_names(title, bl_titles):
+    """Traduz o restante da manchete sem traduzir nomes de séries BL."""
+    if not title:
+        return title
+    matches = []
+    for name in bl_titles:
+        for match in re.finditer(re.escape(name), title, re.I):
+            matches.append((match.start(), match.end(), match.group(0)))
+    matches.sort(key=lambda item: (item[0], -(item[1] - item[0])))
+    selected = []
+    cursor = 0
+    for start, end, original in matches:
+        if start < cursor:
+            continue
+        selected.append((start, end, original))
+        cursor = end
+    if not selected:
+        return translate_to_portuguese(title)
+    pieces = []
+    cursor = 0
+    for start, end, original in selected:
+        if start > cursor:
+            pieces.append(translate_to_portuguese(title[cursor:start]))
+        pieces.append(original)
+        cursor = end
+    if cursor < len(title):
+        pieces.append(translate_to_portuguese(title[cursor:]))
+    return "".join(pieces).strip()
+
 def is_relevant(title, summary, category):
     text = (title + " " + summary).lower()
     if category == "CRIADORES BRASIL":
@@ -392,25 +433,32 @@ def main():
     # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
 
     translated_count = 0
+    bl_titles = load_bl_titles()
     for article in articles:
         cached = previous.get(article["url"])
-        if cached:
-            article["title"] = cached.get("title") or article["title"]
-            article["summary"] = cached.get("summary") or article["summary"]
-            article["translationStatus"] = "translated"
-            translated_count += 1
-            continue
+        original_title = (cached or {}).get("originalTitle") or article.get("originalTitle") or article.get("title", "")
+        article["originalTitle"] = original_title
 
-        # Traduz título e resumo separadamente para proteger a manchete.
-        article["originalTitle"] = article.get("originalTitle") or article["title"]
-        article["title"] = translate_to_portuguese(article["originalTitle"])
-        article["summary"] = translate_to_portuguese(article["originalSummary"]) if article.get("originalSummary") else ""
-        foreign_script = re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["title"] + article["summary"])
-        unchanged_foreign_title = article["title"].strip() == article["originalTitle"].strip() and bool(foreign_script and re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["originalTitle"]))
-        article["translationStatus"] = "fallback" if foreign_script or unchanged_foreign_title else "translated"
+        # Atualiza manchetes antigas uma única vez para proteger nomes de BLs.
+        if cached and cached.get("titleTranslationVersion") == 2:
+            article["title"] = cached.get("title") or original_title
+        else:
+            article["title"] = translate_title_preserving_bl_names(original_title, bl_titles)
+            article["titleTranslationVersion"] = 2
+
+        cached_summary = (cached or {}).get("summary", "")
+        summary_has_foreign_script = bool(re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", cached_summary))
+        if cached_summary and not summary_has_foreign_script:
+            article["summary"] = cached_summary
+        else:
+            article["summary"] = translate_to_portuguese(article.get("originalSummary", "")) if article.get("originalSummary") else ""
+
+        foreign_script = re.search(r"[\u0E00-\u0E7F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]", article["summary"])
+        article["translationStatus"] = "fallback" if foreign_script else "translated"
         if article["translationStatus"] == "translated":
             translated_count += 1
-        time.sleep(0.7)
+        if not cached:
+            time.sleep(0.7)
 
     OUT.write_text(json.dumps({
         "updatedAt": datetime.now(timezone.utc).isoformat(),
