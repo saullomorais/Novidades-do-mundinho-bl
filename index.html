@@ -865,7 +865,7 @@ loadAgenda();
  function showDashboard(user){
   $('adminLogin').hidden=true;$('adminDashboard').hidden=false;
   $('adminWelcome').textContent='Conectado como '+user.email;
-  loadManualItems();renderPhotoSearch();loadCreatorItems();loadAwardAdmin();
+  loadManualItems();renderPhotoSearch();if(typeof window.loadManualContent==='function')window.loadManualContent().then(()=>renderPhotoSearch());loadCreatorItems();loadAwardAdmin();
  }
  function showLogin(){ $('adminLogin').hidden=false;$('adminDashboard').hidden=true; }
  $('adminOpen').addEventListener('click',async()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(session){try{if(await isAdmin())showDashboard(session.user);else showLogin()}catch(e){showLogin();status('adminLoginStatus','Configure a tabela administrativa no Supabase antes do primeiro acesso.')}}});
@@ -960,7 +960,7 @@ loadAgenda();
  $('adminContentForm').addEventListener('submit',async e=>{e.preventDefault();try{status('adminEditorStatus','Publicando…');await saveContent(true)}catch(err){status('adminEditorStatus',err.message)}});
  $('adminDraft').addEventListener('click',async()=>{try{status('adminEditorStatus','Salvando…');await saveContent(false)}catch(err){status('adminEditorStatus',err.message)}});
  async function loadManualItems(){
-  try{manualItems=await api('site_content?select=*&order=created_at.desc');renderManualItems()}catch(err){status('adminManageStatus',err.message)}
+  try{manualItems=await api('site_content?select=*&order=created_at.desc');renderManualItems();renderPhotoSearch()}catch(err){status('adminManageStatus',err.message)}
  }
  function renderManualItems(){
   $('adminManageList').innerHTML=manualItems.length?manualItems.map(x=>'<div class="admin-item">'+(x.image_url?'<img src="'+escape(x.image_url)+'" alt="">':'')+'<div class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.type)+' · '+escape(x.status)+'</small></div><button class="admin-btn secondary" data-edit="'+escape(x.id)+'" type="button">Editar</button><button class="admin-btn danger" data-delete="'+escape(x.id)+'" type="button">Excluir</button></div>').join(''):'<p class="admin-help">Você ainda não criou publicações manuais.</p>';
@@ -1069,18 +1069,37 @@ loadAgenda();
  $('adminSiteImageSave').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{let url=$('adminSiteImageUrl').value.trim();const file=$('adminSiteImageFile').files[0];if(file)url=await uploadImage(file);if(!url.startsWith('https://'))throw new Error('Informe uma URL https ou envie uma imagem.');const images={...(siteSettings.images||{}),[selectedSiteImage.key]:url};await persistSiteImages(images);status('adminSiteImageStatus','Imagem atualizada e salva!');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
  $('adminSiteImageReset').addEventListener('click',async()=>{if(!selectedSiteImage)return;try{const images={...(siteSettings.images||{})};delete images[selectedSiteImage.key];await persistSiteImages(images);status('adminSiteImageStatus','Imagem original restaurada.');renderSiteImageManager();}catch(e){status('adminSiteImageStatus',e.message)}});
  function renderPhotoSearch(){
-  const q=($('adminPhotoSearch').value||'').toLowerCase();
-  const items=(allNews||[]).filter(x=>!x.manual&&[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)).slice(0,60);
-  $('adminPhotoResults').innerHTML=items.map((x,i)=>'<button class="admin-item" type="button" data-photo="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.image?'<img src="'+escape(x.image)+'" alt="">':'<span style="width:54px;height:54px;display:grid;place-items:center;background:#f1efff">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.source||'Fonte')+'</small></span></button>').join('')||'<p class="admin-help">Nenhuma notícia encontrada.</p>';
+  const q=($('adminPhotoSearch').value||'').trim().toLowerCase();
+  const automatic=(allNews||[]).filter(x=>!x.manual).map(x=>({...x,photoKind:'Notícia automática'}));
+  const manual=(manualItems||[]).map(x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',url:x.source_url||'',date:x.published_at||x.created_at,source:x.creator_handle||x.category||'Novidades do Mundinho BL',manual:true,photoKind:x.type==='agenda'?'Agenda':(x.category==='CRIADORES BRASIL'?'Creators Brasil':(x.type==='news'?'Notícia manual':'Publicação'))}));
+  const seen=new Set();
+  const items=[...manual,...automatic].filter(x=>{
+   const key=x.manual?'manual:'+x.id:'auto:'+(x.url||x.title);
+   if(seen.has(key))return false;seen.add(key);
+   return [x.title,x.summary,x.source,x.photoKind].join(' ').toLowerCase().includes(q);
+  }).slice(0,250);
+  $('adminPhotoResults').innerHTML=items.map((x,i)=>'<button class="admin-item" type="button" data-photo="'+i+'" style="text-align:left;background:#fff;width:100%">'+(x.image?'<img src="'+escape(x.image)+'" alt="">':'<span style="width:54px;height:54px;min-width:54px;display:grid;place-items:center;background:#f1efff;color:#6254a5;font-size:22px">♡</span>')+'<span class="admin-item-copy"><strong>'+escape(x.title||'Sem título')+'</strong><small>'+escape(x.photoKind||'Notícia automática')+' · '+escape(x.source||'Fonte')+' · '+(x.image?'Imagem cadastrada':'<b>Sem imagem</b>')+'</small></span></button>').join('')||'<p class="admin-help">Nenhuma publicação encontrada.</p>';
   $('adminPhotoResults').querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>selectPhoto(items[Number(b.dataset.photo)])));
  }
  $('adminPhotoSearch').addEventListener('input',renderPhotoSearch);
- function selectPhoto(article){selectedArticle=article;$('adminOverrideTitle').value=article.title||'';$('adminOverrideSummary').value=article.summary||'';$('adminHideArticle').disabled=false;$('adminPhotoSelected').innerHTML='<strong>'+escape(article.title)+'</strong>'+(article.image?'<img src="'+escape(article.image)+'" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:12px 0;border-radius:10px">':'');$('adminOverrideUrl').value=article.image||'';$('adminSavePhoto').disabled=false}
+ function selectPhoto(article){selectedArticle=article;$('adminOverrideTitle').value=article.title||'';$('adminOverrideSummary').value=article.summary||'';$('adminHideArticle').disabled=!!article.manual;$('adminPhotoSelected').innerHTML='<strong>'+escape(article.title||'Sem título')+'</strong><p class="admin-help">'+escape(article.photoKind||'Notícia automática')+'</p>'+(article.image?'<img src="'+escape(article.image)+'" style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:12px 0;border-radius:10px">':'<p class="admin-help">Esta publicação está sem imagem. Adicione uma abaixo.</p>');$('adminOverrideUrl').value=article.image||'';$('adminSavePhoto').disabled=false}
  $('adminSavePhoto').addEventListener('click',async()=>{
   if(!selectedArticle)return;
-  try{let image=$('adminOverrideUrl').value.trim();const file=$('adminOverrideFile').files[0];if(file)image=await uploadImage(file);if(!image)throw new Error('Informe uma URL ou envie uma imagem.');
-   await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,image_url:image||null,title:$('adminOverrideTitle').value.trim()||null,summary:$('adminOverrideSummary').value.trim()||null,hidden:false,updated_at:new Date().toISOString()})});
-   selectedArticle.image=image;status('adminPhotoStatus','Alterações salvas! Elas serão mantidas nas próximas atualizações.');await window.loadManualContent();
+  try{
+   let image=$('adminOverrideUrl').value.trim();const file=$('adminOverrideFile').files[0];if(file)image=await uploadImage(file);if(!image)throw new Error('Informe uma URL ou envie uma imagem.');
+   const title=$('adminOverrideTitle').value.trim()||null,summary=$('adminOverrideSummary').value.trim()||null;
+   if(selectedArticle.manual&&selectedArticle.id){
+    await api('site_content?id=eq.'+encodeURIComponent(selectedArticle.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({image_url:image,title,summary,updated_at:new Date().toISOString()})});
+    status('adminPhotoStatus','Imagem da publicação atualizada!');
+    await loadManualItems();
+   }else{
+    if(!selectedArticle.url||selectedArticle.url==='#')throw new Error('Esta notícia não possui link de origem para salvar a correção.');
+    await api('site_overrides?on_conflict=source_url',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({source_url:selectedArticle.url,image_url:image,title,summary,hidden:false,updated_at:new Date().toISOString()})});
+    status('adminPhotoStatus','Imagem da notícia atualizada! A correção será mantida nas próximas atualizações.');
+   }
+   selectedArticle.image=image;
+   await window.loadManualContent();
+   renderPhotoSearch();
   }catch(e){status('adminPhotoStatus',e.message)}
  });
  $('adminHideArticle').addEventListener('click',async()=>{
