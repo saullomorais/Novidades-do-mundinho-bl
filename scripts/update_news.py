@@ -359,26 +359,37 @@ def main():
             print(f"Busca indisponível ({query}): {exc}")
 
     articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
-    # Usa apenas a imagem OG/Twitter da própria URL da notícia.
-    # Se a página não fornecer imagem editorial, o cartão fica sem foto.
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        image_urls = list(pool.map(official_image_for, articles))
-    for article, image_url in zip(articles, image_urls):
-        article["image"] = image_url or ""
-        if not image_url:
-            article["imageSource"] = ""
-    print(f"Imagens encontradas em fontes oficiais: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
-    # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
+
+    # Preserva os dados anteriores para que uma falha temporária da fonte
+    # não apague imagens já publicadas nem traduções existentes.
     previous = {}
     try:
         previous_data = json.loads(OUT.read_text(encoding="utf-8"))
         previous = {
             item.get("url"): item
             for item in previous_data.get("articles", [])
-            if item.get("url") and item.get("translationStatus") == "translated"
+            if item.get("url")
         }
     except (OSError, ValueError, TypeError):
         pass
+
+    # Busca imagens novas, mas mantém a imagem anterior quando a fonte atual
+    # não disponibiliza uma imagem. Vale também para as notícias de T-Pop.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        image_urls = list(pool.map(official_image_for, articles))
+    for article, image_url in zip(articles, image_urls):
+        cached = previous.get(article["url"], {})
+        old_image = cached.get("image", "")
+        if image_url:
+            article["image"] = image_url
+        elif old_image.startswith("https://"):
+            article["image"] = old_image
+            article["imageSource"] = cached.get("imageSource") or "preserved_previous"
+        else:
+            article["image"] = ""
+            article["imageSource"] = ""
+    print(f"Imagens encontradas ou preservadas: {sum(1 for article in articles if article.get('image'))}/{len(articles)}")
+    # Reaproveita traduções já publicadas para evitar retraduzir o mesmo link em toda execução.
 
     translated_count = 0
     for article in articles:
