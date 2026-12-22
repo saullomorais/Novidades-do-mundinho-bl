@@ -38,7 +38,13 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script[^>]*>([\s\S]*?)</script>", html, re.I)
+          scripts = []
+          for match in re.finditer(r"<script([^>]*)>([\s\S]*?)</script>", html, re.I):
+              attrs, body = match.groups()
+              if re.search(r'type=["\']application/ld\+json["\']', attrs, re.I):
+                  continue
+              if not re.search(r"\bsrc\s*=", attrs, re.I):
+                  scripts.append(body)
           Path("/tmp/portal.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/portal.js
