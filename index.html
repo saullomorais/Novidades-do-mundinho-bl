@@ -620,7 +620,7 @@ const escapeHTML=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 let allNews=[];
 let allAgenda=[];
 const normalizeAgendaTitle=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-function dedupeAgenda(items){const seen=new Set();return (items||[]).filter(item=>{const title=normalizeAgendaTitle(item.title);const key=title+'|'+String(item.date||'').slice(0,10);if(!title||seen.has(key))return false;seen.add(key);return true;});}
+function dedupeAgenda(items){const merged=new Map();(items||[]).forEach(item=>{const key=normalizeAgendaTitle(item.title);if(!key)return;const old=merged.get(key);if(!old){merged.set(key,{...item});return;}const preferred=item.manual&&!old.manual?{...old,...item}:{...item,...old};preferred.poster=old.poster||item.poster||'';preferred.manual=!!(old.manual||item.manual);merged.set(key,preferred);});return [...merged.values()];}
 function dedupeNews(items){const seen=new Set();return (items||[]).filter(item=>{const url=String(item.url||'').trim().replace(/\/$/,'').toLowerCase();const title=normalizeAgendaTitle(item.title);const key=url&&url!=='#'?'url:'+url:'title:'+title+'|'+String(item.date||'').slice(0,10);if(!title||seen.has(key))return false;seen.add(key);return true;});}
 const agendaCountry=document.getElementById('agendaCountry');
 const agendaMonth=document.getElementById('agendaMonth');
@@ -892,7 +892,6 @@ loadAwards();
 loadNews();
 loadFilming();
 loadTpop();
-loadAgenda();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
