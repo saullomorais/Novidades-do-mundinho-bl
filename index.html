@@ -334,6 +334,25 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 
 
 .admin-highlight-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-highlight-field{margin:0;padding:14px;background:#f8f7ff;border:1px solid var(--line)}.admin-highlight-field h5{margin:0 0 10px;font:800 13px system-ui;color:var(--wine)}.admin-highlight-field .admin-grid{grid-template-columns:1fr}@media(max-width:700px){.admin-highlight-editor{grid-template-columns:1fr}}
+
+/* BRILHO ROXO METÁLICO NA ASSINATURA DA REVISTA */
+.brand{
+  color:transparent;
+  background:linear-gradient(108deg,#8c68c8 0%,#c9b5f2 17%,#7441b4 31%,#f2eaff 45%,#9566d2 57%,#d9c5ff 72%,#7546ad 88%,#b99be8 100%);
+  background-size:260% 100%;
+  background-position:100% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  animation:mundinhoMetalShine 2.6s cubic-bezier(.2,.7,.2,1) .35s 1 both;
+}
+.brand span{color:inherit;background:none;-webkit-text-fill-color:inherit}
+@keyframes mundinhoMetalShine{
+  0%{background-position:100% 50%;filter:brightness(.82)}
+  45%{filter:brightness(1.28)}
+  100%{background-position:0% 50%;filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){.brand{animation:none;background-position:50% 50%}}
+
 </style>
 </head>
 <body>
