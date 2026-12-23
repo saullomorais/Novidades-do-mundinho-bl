@@ -1401,8 +1401,6 @@ loadTpop();
  $('adminSiteSettingsForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
    const cfg={...siteSettings};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
-   const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
-   
    cfg.sections={};Object.keys(defaultSiteSettings.sections).forEach(key=>cfg.sections[key]=$('show'+key[0].toUpperCase()+key.slice(1)).checked);
    cfg.images={...(siteSettings.images||{})};
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
