@@ -291,6 +291,20 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 #creatorsNews .news-image img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 #creatorsNews .news-image:not(.has-image){aspect-ratio:4/5}
 .community-panel{margin-top:30px;padding:24px;background:#f0efff;border:1px solid #deddf8;border-radius:16px}.community-heading h3{font:700 28px Georgia,serif;margin:8px 0}.community-heading p{font-size:13px;line-height:1.6;color:var(--muted)}.community-form,.creator-comment-form{display:grid;gap:10px;margin:18px 0}.community-form input,.community-form textarea,.creator-comment-form input,.creator-comment-form textarea{width:100%;border:1px solid #dcdcf0;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}.community-form textarea,.creator-comment-form textarea{min-height:85px;resize:vertical}.community-feed,.creator-comment-list{display:grid;gap:10px}.community-post,.creator-comments{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.community-post-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}.community-post-head strong{color:#4b4eaa}.community-post p,.creator-comment p{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.community-post time,.creator-comment time{font-size:10px;color:var(--muted)}.creator-comments{margin-top:12px}.creator-comments summary{cursor:pointer;color:#555bb5;font-size:12px;font-weight:800}.creator-comment{padding:10px;background:#f8f8ff;border-radius:9px}.creator-comment-form textarea{min-height:65px}.creator-comments-empty{font-size:11px;color:var(--muted)}
+
+/* CAPA EDITORIAL DO MÊS */
+.monthly-cover{min-height:480px;isolation:isolate;background:linear-gradient(115deg,#17265f 0%,#343eaa 48%,#764ac5 100%);padding:30px;justify-content:space-between}
+.monthly-cover:before{content:"";inset:0;right:auto;top:0;width:100%;height:100%;background:linear-gradient(90deg,#101943ed 0%,#222d77c9 48%,#25245a30 100%);transform:none;z-index:-1}
+.monthly-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.monthly-cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;font-weight:900;letter-spacing:.18em;color:#fff}
+.cover-month{padding:8px 12px;border:1px solid #ffffff70;border-radius:3px;background:#ffffff18;backdrop-filter:blur(8px)}
+.cover-issue{font-size:9px;color:#e1ddff}
+.monthly-cover-copy{max-width:700px;position:relative;z-index:1}
+.monthly-cover .cover-category{display:inline-block;color:#f0d9ff;background:#ffffff18;padding:8px 11px;border-left:3px solid #d8b5ff}
+.monthly-cover h2{font:900 clamp(38px,5.6vw,68px)/.94 Georgia,serif;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 5px 25px #11163d80}
+.monthly-cover p{font-size:14px;max-width:540px;text-shadow:0 2px 10px #11163d}
+.monthly-cover-stamp{position:absolute;right:28px;bottom:28px;border:1px solid #ffffff75;border-radius:50%;width:86px;height:86px;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:950;letter-spacing:.1em;line-height:1.15;color:#fff;transform:rotate(12deg);background:#ffffff18}
+@media(max-width:760px){.monthly-cover{min-height:390px;padding:22px}.monthly-cover-stamp{width:62px;height:62px;font-size:8px;right:17px;bottom:17px}.monthly-cover h2{font-size:clamp(36px,10vw,52px)}.monthly-cover p{max-width:82%;font-size:12px}}
 </style>
 </head>
 <body>
@@ -305,10 +319,15 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 </nav>
 <main class="wrap" id="inicio">
   <section class="hero">
-    <article class="hero-main">
-      <span class="kicker">✦ Sua revista do mundo BL e T-Pop</span>
-      <h2>O mundinho BL não para. E a gente acompanha tudo.</h2>
-      <p>Notícias, bastidores, projetos em produção, estreias e lançamentos musicais da Tailândia, Coreia, Japão e China.</p>
+    <article class="hero-main monthly-cover" id="monthlyCover">
+      <img class="monthly-cover-image" id="monthlyCoverImage" alt="" hidden>
+      <div class="monthly-cover-top"><span class="cover-month">CAPA DO MÊS</span><span class="cover-issue">✦ NOVA EDIÇÃO ✦</span></div>
+      <div class="monthly-cover-copy">
+       <span class="kicker cover-category">✦ DESTAQUE DO MÊS</span>
+       <h2 class="cover-name">O mundinho BL nunca para. E a gente conta tudo.</h2>
+       <p class="cover-description">A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.</p>
+      </div>
+      <span class="monthly-cover-stamp">MUNDINHO<br>BL</span>
     </article>
     <div class="hero-side">
       <article class="side-card"><span class="pill">Radar BL</span><div><h3>Do anúncio ao último episódio.</h3><p>Acompanhe novidades de séries, elencos, teasers e produções.</p></div></article>
@@ -597,9 +616,15 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        </div>
        <div class="admin-field"><label for="setTopline">Faixa superior</label><input id="setTopline" maxlength="180"></div>
        <h4>Capa / destaque principal</h4>
-       <div class="admin-field"><label for="setHeroKicker">Texto pequeno</label><input id="setHeroKicker" maxlength="100"></div>
-       <div class="admin-field"><label for="setHeroTitle">Título principal</label><input id="setHeroTitle" maxlength="180"></div>
-       <div class="admin-field"><label for="setHeroText">Descrição da capa</label><textarea id="setHeroText"></textarea></div>
+       <p class="admin-help">Escolha quem vai estrelar a edição do mês. Você pode destacar um ship, ator, BL, criador ou grupo de T-Pop. A imagem e os textos ficam salvos no site até você trocar a capa.</p>
+       <div class="admin-grid">
+        <div class="admin-field"><label for="setCoverMonth">Mês / edição</label><input id="setCoverMonth" maxlength="50" placeholder="JANEIRO 2027"></div>
+        <div class="admin-field"><label for="setCoverType">Categoria do destaque</label><select id="setCoverType"><option>SHIP DO MÊS</option><option>ATOR DO MÊS</option><option>BL DO MÊS</option><option>CRIADOR DO MÊS</option><option>T-POP DO MÊS</option><option>DESTAQUE ESPECIAL</option></select></div>
+        <div class="admin-field"><label for="setCoverName">Nome do destaque</label><input id="setCoverName" maxlength="120" placeholder="Nome do ship, ator, BL ou criador"></div>
+        <div class="admin-field"><label for="setCoverTitle">Chamada principal da capa</label><input id="setCoverTitle" maxlength="180" placeholder="A manchete desta edição"></div>
+       </div>
+       <div class="admin-field"><label for="setCoverText">Texto de apresentação</label><textarea id="setCoverText" placeholder="Conte por que esse destaque merece a capa..."></textarea></div>
+       <div class="admin-field"><label for="setCoverImage">Imagem da capa (URL https)</label><input id="setCoverImage" placeholder="https://..."><input id="setCoverImageFile" type="file" accept="image/*"><small class="admin-help">Você pode colar um link ou enviar uma imagem.</small></div>
        <h4>Aparência</h4>
        <div class="admin-grid">
         <div class="admin-field"><label for="setColorPrimary">Cor principal</label><input id="setColorPrimary" type="color"></div>
@@ -1233,6 +1258,8 @@ loadTpop();
   heroKicker:'SUA REVISTA DO MUNDO BL E T-POP',
   heroTitle:'O mundinho BL nunca para. E a gente conta tudo.',
   heroText:'Notícias, bastidores, estreias, entrevistas e tudo o que movimenta o universo Boys Love e a música asiática.',
+  coverMonth:'DESTAQUE DO MÊS',coverType:'DESTAQUE ESPECIAL',coverName:'O mundinho BL nunca para. E a gente conta tudo.',
+  coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',
   colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
   filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
   awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
@@ -1240,12 +1267,14 @@ loadTpop();
   sections:{interviews:true,filming:true,companies:true,tpop:true,awards:true,creators:true,agenda:true}
  };
  let siteSettings={...defaultSiteSettings};
- const settingFields={siteTitle:'setSiteTitle',tagline:'setTagline',topline:'setTopline',heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText'};
+ const settingFields={siteTitle:'setSiteTitle',tagline:'setTagline',topline:'setTopline',heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText',coverMonth:'setCoverMonth',coverType:'setCoverType',coverName:'setCoverName',coverTitle:'setCoverTitle',coverText:'setCoverText',coverImage:'setCoverImage'};
  function applySiteSettings(cfg){
   const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};v.images={...(cfg?.images||{})};
   document.documentElement.style.setProperty('--blue',v.colorPrimary);document.documentElement.style.setProperty('--purple',v.colorSecondary);document.documentElement.style.setProperty('--paper',v.colorBackground);document.documentElement.style.setProperty('--ink',v.colorText);document.documentElement.style.setProperty('--rose',v.colorSecondary);document.documentElement.style.setProperty('--wine',v.colorPrimary);
   const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
-  text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.hero-main .kicker',v.heroKicker);text('.hero-main h2',v.heroTitle);text('.hero-main p',v.heroText);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
+  text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
+  text('.cover-month',v.coverMonth||'DESTAQUE DO MÊS');text('.cover-category',v.coverType||'DESTAQUE ESPECIAL');text('.cover-name',v.coverTitle||v.coverName||v.heroTitle);text('.cover-description',v.coverText||v.heroText);
+  const coverImage=document.getElementById('monthlyCoverImage');if(coverImage){if(v.coverImage){coverImage.src=v.coverImage;coverImage.hidden=false;}else{coverImage.removeAttribute('src');coverImage.hidden=true;}}
   const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
   Object.values(titles).forEach(([selector,value])=>text(selector,value));
   const sectionIds={interviews:'paises',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
@@ -1265,6 +1294,7 @@ loadTpop();
  $('adminSiteSettingsForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
    const cfg={};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
+   const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
    cfg.sections={};Object.keys(defaultSiteSettings.sections).forEach(key=>cfg.sections[key]=$('show'+key[0].toUpperCase()+key.slice(1)).checked);
    cfg.images={...(siteSettings.images||{})};
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
