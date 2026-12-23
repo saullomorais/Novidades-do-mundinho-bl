@@ -723,14 +723,19 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
          <div class="admin-field"><label for="setTpopIntroText">Texto de apresentação</label><textarea id="setTpopIntroText"></textarea></div>
         </div>
         <div id="tpopFeatureEditor" class="admin-highlight-editor"></div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopFeatures">Salvar alterações do T-Pop</button></div>
+        <div class="admin-status" id="tpopFeatureStatus" role="status"></div>
        </div>
        <div class="admin-panel">
         <h4>🇧🇷 Creators Brasil</h4>
+        <p class="admin-help">Este conteúdo é independente do T-Pop. Salvar aqui não altera os destaques da outra editoria.</p>
         <div class="admin-grid">
          <div class="admin-field"><label for="setCreatorsIntroTitle">Título principal</label><input id="setCreatorsIntroTitle" maxlength="140"></div>
          <div class="admin-field"><label for="setCreatorsIntroText">Texto de apresentação</label><textarea id="setCreatorsIntroText"></textarea></div>
         </div>
         <div id="creatorsFeatureEditor" class="admin-highlight-editor"></div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveCreatorsFeatures">Salvar alterações do Creators Brasil</button></div>
+        <div class="admin-status" id="creatorsFeatureStatus" role="status"></div>
        </div>
        <h4>Brilho do nome da revista</h4>
        <div class="admin-grid">
@@ -1491,8 +1496,6 @@ function applySiteSettings(cfg){
    ['siteTitle','tagline','topline','coverMonth','coverType','coverName','coverTitle','coverText','coverImage'].forEach(key=>{const id='set'+key[0].toUpperCase()+key.slice(1);cfg[key]=$(id).value.trim();});
    const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
    cfg.frontHighlights=await Promise.all(Array.from({length:6},async(_,index)=>{const n=index+1;let image=$('setHighlight'+n+'Image').value.trim();const file=$('setHighlight'+n+'ImageFile').files?.[0];if(file)image=await uploadImage(file);return {title:$('setHighlight'+n+'Title').value.trim(),category:$('setHighlight'+n+'Category').value.trim(),image,link:$('setHighlight'+n+'Link').value.trim()};})).then(items=>items.filter(x=>x.title));
-   cfg.tpopIntroTitle=$('setTpopIntroTitle').value.trim();cfg.tpopIntroText=$('setTpopIntroText').value.trim();
-   cfg.creatorsIntroTitle=$('setCreatorsIntroTitle').value.trim();cfg.creatorsIntroText=$('setCreatorsIntroText').value.trim();
    async function readEditorialFeatures(prefix){
     const root=document.getElementById(prefix+'FeatureEditor');
     if(root&&!root.querySelector('[id="set'+prefix+'Feature1Image"]'))buildEditorialFeatureEditor(prefix,siteSettings[prefix+'Features']||[]);
@@ -1504,12 +1507,34 @@ function applySiteSettings(cfg){
      return {title:value(base+'Title'),category:value(base+'Category'),text:value(base+'Text'),image,link:value(base+'Link')};
     })).then(items=>items.filter(x=>x.title||x.image));
    }
-   cfg.tpopFeatures=await readEditorialFeatures('tpop');cfg.creatorsFeatures=await readEditorialFeatures('creators');
    cfg.brandShine=$('setBrandShine').checked;cfg.brandShineSpeed=$('setBrandShineSpeed').value;
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
    applySiteSettings(cfg);status('adminCoverStatus','Capa, destaques, T-Pop e Creators Brasil salvos e publicados!');
   }catch(err){status('adminCoverStatus',err.message||'Não foi possível salvar.');}
  });
+ async function saveEditorialSection(prefix,statusId){
+  const statusEl=$(statusId);statusEl.textContent='Salvando…';
+  try{
+   const cfg={...siteSettings};
+   const readValue=id=>{const el=$(id);return el?String(el.value||'').trim():'';};
+   const root=$(prefix+'FeatureEditor');
+   if(root&&!root.querySelector('[id="set'+prefix+'Feature1Image"]'))buildEditorialFeatureEditor(prefix,siteSettings[prefix+'Features']||[]);
+   const items=await Promise.all(Array.from({length:3},async(_,i)=>{
+    const n=i+1,base='set'+prefix+'Feature'+n;
+    let image=readValue(base+'Image');
+    const file=$(base+'File')?.files?.[0];if(file)image=await uploadImage(file);
+    return {title:readValue(base+'Title'),category:readValue(base+'Category'),text:readValue(base+'Text'),image,link:readValue(base+'Link')};
+   }));
+   cfg[prefix+'Features']=items.filter(x=>x.title||x.image);
+   cfg[prefix+'IntroTitle']=readValue('set'+(prefix==='tpop'?'Tpop':'Creators')+'IntroTitle');
+   cfg[prefix+'IntroText']=readValue('set'+(prefix==='tpop'?'Tpop':'Creators')+'IntroText');
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);
+   statusEl.textContent=prefix==='tpop'?'Destaques do T-Pop salvos e publicados!':'Destaques do Creators Brasil salvos e publicados!';
+  }catch(err){statusEl.textContent=err.message||'Não foi possível salvar esta editoria.';}
+ }
+ $('saveTpopFeatures').addEventListener('click',()=>saveEditorialSection('tpop','tpopFeatureStatus'));
+ $('saveCreatorsFeatures').addEventListener('click',()=>saveEditorialSection('creators','creatorsFeatureStatus'));
  $('adminSiteSettingsForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
    const cfg={...siteSettings};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
