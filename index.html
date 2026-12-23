@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cinzel:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Dancing+Script:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Roboto+Slab:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#e8edff">
 <meta name="description" content="Novidades do Mundinho BL, sua revista do mundo BL e T-Pop. Acompanhe notícias de Boys Love, BL tailandês, dramas asiáticos, estreias, bastidores, gravações e música T-Pop.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -302,6 +305,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .monthly-cover-copy{max-width:700px;position:relative;z-index:2}
 .monthly-cover .cover-category{display:inline-block;color:#f0d9ff;background:#ffffff18;padding:8px 11px;border-left:3px solid #d8b5ff}
 .monthly-cover h2{font:900 clamp(38px,5.6vw,68px)/.94 Georgia,serif;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 5px 25px #11163d80}
+.monthly-cover h2{font-family:var(--cover-title-font,Georgia),serif}
 .monthly-cover p{font-size:14px;max-width:540px;text-shadow:0 2px 10px #11163d}
 .monthly-cover-stamp{display:none!important}
 @media(max-width:760px){.monthly-cover{min-height:390px;padding:22px}.monthly-cover h2{font-size:clamp(36px,10vw,52px)}.monthly-cover p{max-width:82%;font-size:12px}}
@@ -706,10 +710,11 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="setCoverMonth">Mês / edição</label><input id="setCoverMonth" maxlength="50" placeholder="JANEIRO 2027"></div>
         <div class="admin-field"><label for="setCoverType">Categoria do destaque</label><select id="setCoverType"><option>SHIP DO MÊS</option><option>ATOR DO MÊS</option><option>BL DO MÊS</option><option>CRIADOR DO MÊS</option><option>T-POP DO MÊS</option><option>DESTAQUE ESPECIAL</option></select></div>
         <div class="admin-field"><label for="setCoverName">Nome do destaque</label><input id="setCoverName" maxlength="120" placeholder="Nome do ship, ator, BL ou criador"></div>
-        <div class="admin-field"><label for="setCoverTitle">Chamada principal da capa</label><input id="setCoverTitle" maxlength="180" placeholder="A manchete desta edição"></div>
+        <div class="admin-field"><label for="setCoverTitle">Chamada principal da capa</label><input id="setCoverTitle" maxlength="180" placeholder="A manchete desta edição"></div><div class="admin-field"><label for="setCoverFont">Fonte do título da capa</label><select id="setCoverFont"><option value="Playfair Display">Playfair Display · editorial elegante</option><option value="DM Serif Display">DM Serif Display · revista clássica</option><option value="Abril Fatface">Abril Fatface · impacto e personalidade</option><option value="Cinzel">Cinzel · sofisticada</option><option value="Libre Baskerville">Libre Baskerville · tradicional</option><option value="Lora">Lora · delicada e editorial</option><option value="Roboto Slab">Roboto Slab · moderna com serifa</option><option value="Montserrat">Montserrat · moderna e limpa</option><option value="Poppins">Poppins · arredondada e atual</option><option value="Oswald">Oswald · forte e condensada</option><option value="Dancing Script">Dancing Script · manuscrita</option><option value="Great Vibes">Great Vibes · caligráfica</option></select><small class="admin-help">A escolha altera a fonte da chamada principal da capa.</small></div>
        </div>
        <div class="admin-field"><label for="setCoverText">Texto de apresentação</label><textarea id="setCoverText" placeholder="Conte por que esse destaque merece a capa..."></textarea></div>
        <div class="admin-field"><label for="setCoverImage">Imagem da capa (URL https)</label><input id="setCoverImage" placeholder="https://..."><input id="setCoverImageFile" type="file" accept="image/*"><small class="admin-help">Você pode colar um link ou enviar uma imagem.</small></div>
+       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar capa da revista</button></div><div class="admin-status" id="adminCoverStatus" role="status"></div>
        <h4>Destaques da página inicial</h4>
        <p class="admin-help">Esta área tem salvamento independente da capa principal. Você pode atualizar os cards sem alterar a edição do mês.</p>
        <p class="admin-help">Estes cards são escolhidos manualmente por você. Eles não serão substituídos pelas notícias automáticas. Preencha apenas os que quiser exibir; deixe os demais vazios. Use links https para imagens e destinos.</p>
@@ -745,7 +750,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <label class="admin-toggle"><input id="setBrandShine" type="checkbox" checked> Ativar brilho roxo metálico ao entrar</label>
         <div class="admin-field"><label for="setBrandShineSpeed">Duração do brilho (segundos)</label><select id="setBrandShineSpeed"><option value="1.8">Rápido</option><option value="2.6" selected>Suave</option><option value="3.8">Lento</option></select></div>
        </div>
-       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar capa da revista</button></div>
+       
       </form>
       <div class="admin-status" id="adminCoverStatus"></div>
      </div>
@@ -1460,6 +1465,7 @@ function applySiteSettings(cfg){
   const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
   text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
   text('.cover-month',v.coverMonth||'DESTAQUE DO MÊS');text('.cover-category',v.coverType||'DESTAQUE ESPECIAL');text('.cover-name',v.coverTitle||v.coverName||v.heroTitle);text('.cover-description',v.coverText||v.heroText);
+  document.documentElement.style.setProperty('--cover-title-font','\"'+String(v.coverFont||'Playfair Display').replace(/[^a-zA-Z0-9 ]/g,'')+'\"');
   document.documentElement.style.setProperty('--brand-shine-speed',String(v.brandShineSpeed||'2.6')+'s');document.querySelector('.brand')?.classList.toggle('brand-shine-disabled',v.brandShine===false);
   const coverImage=document.getElementById('monthlyCoverImage');if(coverImage){if(v.coverImage){coverImage.src=v.coverImage;coverImage.hidden=false;}else{coverImage.removeAttribute('src');coverImage.hidden=true;}}
   const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
@@ -1497,6 +1503,7 @@ function applySiteSettings(cfg){
   e.preventDefault();try{
    const cfg={...siteSettings};
    ['siteTitle','tagline','topline','coverMonth','coverType','coverName','coverTitle','coverText','coverImage'].forEach(key=>{const id='set'+key[0].toUpperCase()+key.slice(1);cfg[key]=$(id).value.trim();});
+   cfg.coverFont=$('setCoverFont')?.value||'Playfair Display';
    const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
    async function readEditorialFeatures(prefix){
     const root=document.getElementById(prefix+'FeatureEditor');
