@@ -322,7 +322,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .monthly-cover-image{object-position:center 35%}
 .monthly-cover-copy{max-width:760px}
 .monthly-cover h2{max-width:720px}
-.front-highlights{padding:25px 0 35px;border-bottom:1px solid var(--line)}
+.magazine-covers{display:grid;grid-template-columns:1fr 1fr;gap:14px}.magazine-covers .monthly-cover{min-width:0;min-height:clamp(330px,38vw,470px);padding:clamp(18px,2.7vw,32px)}.magazine-covers .monthly-cover h2{font-size:clamp(25px,3vw,42px)}.weekly-cover{background:linear-gradient(120deg,#42205f,#633e9c 52%,#253c83)}.cover-archive-section{padding:30px 0 38px;border-bottom:1px solid var(--line)}.cover-archive-section .front-highlights-head p{font-size:12px;color:var(--muted);margin:7px 0 0}.cover-archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.cover-archive-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px}.cover-archive-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e8f5}.cover-archive-card-copy{padding:12px}.cover-archive-card small{font-size:9px;font-weight:900;letter-spacing:.12em;color:var(--purple)}.cover-archive-card h3{font:700 17px/1.15 Georgia,serif;margin:6px 0}.cover-archive-card p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}@media(max-width:760px){.magazine-covers{grid-template-columns:1fr}.magazine-covers .monthly-cover{min-height:390px}.magazine-covers .monthly-cover h2{font-size:clamp(28px,8vw,40px)}}.front-highlights{padding:25px 0 35px;border-bottom:1px solid var(--line)}
 .front-highlights-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
 .front-highlights-head span{font-size:9px;letter-spacing:.2em;font-weight:900;color:var(--rose)}
 .front-highlights-head h2{font:900 30px Georgia,serif;margin:4px 0 0}
@@ -406,7 +406,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   <a href="#inicio">Início</a><a href="#agenda">Agenda</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
-  <section class="hero magazine-opening">
+  <section class="hero magazine-opening magazine-covers">
     <article class="hero-main monthly-cover" id="monthlyCover">
       <img class="monthly-cover-image" id="monthlyCoverImage" alt="" hidden>
       <div class="monthly-cover-top"><span class="cover-month">CAPA DO MÊS</span><span class="cover-issue">✦ NOVA EDIÇÃO ✦</span></div>
@@ -417,7 +417,9 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
       </div>
       <span class="monthly-cover-stamp">MUNDINHO<br>BL</span>
     </article>
+    <article class="hero-main monthly-cover weekly-cover" id="weeklyCover"><img class="monthly-cover-image" id="weeklyCoverImage" alt="" hidden><div class="monthly-cover-top"><span class="cover-month" id="weeklyCoverPeriod">CAPA DA SEMANA</span><span class="cover-issue">✦ EDIÇÃO SEMANAL ✦</span></div><div class="monthly-cover-copy"><span class="kicker cover-category" id="weeklyCoverType">✦ DESTAQUE DA SEMANA</span><h2 class="cover-name" id="weeklyCoverTitle">O que movimentou o mundinho BL nesta semana.</h2><p class="cover-description" id="weeklyCoverText">Uma seleção especial com os assuntos que marcaram os últimos dias.</p></div></article>
   </section>
+  <section class="cover-archive-section" id="arquivoCapas"><div class="front-highlights-head"><div><span>EDIÇÕES ANTERIORES</span><h2>Arquivo de capas</h2><p>Reviva as capas mensais e semanais do Mundinho BL.</p></div></div><div class="cover-archive-grid" id="coverArchive"><p class="admin-help">As capas anteriores aparecerão aqui.</p></div></section>
   <section class="front-highlights" aria-label="Destaques da revista">
     <div class="front-highlights-head"><div><span>GIRO DO MUNDINHO</span><h2>Destaques</h2></div><div class="front-highlights-controls"><button type="button" id="highlightPrev" aria-label="Destaques anteriores">‹</button><button type="button" id="highlightNext" aria-label="Próximos destaques">›</button></div></div>
     <div class="front-highlights-track" id="frontHighlights"><div class="front-highlights-empty">Carregando os destaques do mundinho…</div></div>
@@ -713,7 +715,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        </div>
        <div class="admin-field"><label for="setCoverText">Texto de apresentação</label><textarea id="setCoverText" placeholder="Conte por que esse destaque merece a capa..."></textarea></div>
        <div class="admin-field"><label for="setCoverImage">Imagem da capa (URL https)</label><input id="setCoverImage" placeholder="https://..."><input id="setCoverImageFile" type="file" accept="image/*"><small class="admin-help">Você pode colar um link ou enviar uma imagem.</small></div>
-       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar capa da revista</button></div><div class="admin-status" id="adminCoverStatus" role="status"></div>
+       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar capa do mês</button></div><div class="admin-status" id="adminCoverStatus" role="status"></div><h4>Segunda capa: edição da semana</h4><p class="admin-help">A capa semanal aparece ao lado da mensal. Ao publicar uma nova edição, a anterior vai para o arquivo público de capas.</p><div class="admin-grid"><div class="admin-field"><label for="setWeeklyCoverPeriod">Semana / edição</label><input id="setWeeklyCoverPeriod" maxlength="60" placeholder="EX.: 21 A 27 DE DEZEMBRO"></div><div class="admin-field"><label for="setWeeklyCoverType">Categoria do destaque</label><input id="setWeeklyCoverType" maxlength="80" placeholder="DESTAQUE DA SEMANA"></div><div class="admin-field"><label for="setWeeklyCoverTitle">Chamada principal</label><input id="setWeeklyCoverTitle" maxlength="180" placeholder="Manchete da semana"></div><div class="admin-field"><label for="setWeeklyCoverImage">Imagem da capa (URL https)</label><input id="setWeeklyCoverImage" placeholder="https://..."><input id="setWeeklyCoverImageFile" type="file" accept="image/*"></div></div><div class="admin-field"><label for="setWeeklyCoverText">Texto de apresentação</label><textarea id="setWeeklyCoverText" placeholder="Resumo do destaque semanal..."></textarea></div><div class="admin-actions"><button class="admin-btn" type="button" id="saveWeeklyCover">Salvar capa da semana</button></div><div class="admin-status" id="weeklyCoverStatus" role="status"></div>
        <h4>Destaques da página inicial</h4>
        <p class="admin-help">Esta área tem salvamento independente da capa principal. Você pode atualizar os cards sem alterar a edição do mês.</p>
        <p class="admin-help">Estes cards são escolhidos manualmente por você. Eles não serão substituídos pelas notícias automáticas. Preencha apenas os que quiser exibir; deixe os demais vazios. Use links https para imagens e destinos.</p>
@@ -1426,7 +1428,7 @@ loadTpop();
   heroTitle:'O mundinho BL nunca para. E a gente conta tudo.',
   heroText:'Notícias, bastidores, estreias, entrevistas e tudo o que movimenta o universo Boys Love e a música asiática.',
   coverMonth:'DESTAQUE DO MÊS',coverType:'DESTAQUE ESPECIAL',coverName:'O mundinho BL nunca para. E a gente conta tudo.',
-  brandShine:true,brandShineSpeed:'2.6',coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',frontHighlights:[],
+  brandShine:true,brandShineSpeed:'2.6',coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',weeklyCoverPeriod:'CAPA DA SEMANA',weeklyCoverType:'DESTAQUE DA SEMANA',weeklyCoverTitle:'O que movimentou o mundinho BL nesta semana.',weeklyCoverText:'Uma seleção especial com os assuntos que marcaram os últimos dias.',weeklyCoverImage:'',coverArchive:[],frontHighlights:[],
   colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
   filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
   awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
@@ -1461,6 +1463,17 @@ function buildEditorialFeatureEditor(prefix,items){
   if(preview){const url=URL.createObjectURL(file);preview.innerHTML='<img src="'+url+'" alt="Prévia da foto escolhida" style="display:block;width:100%;max-width:220px;max-height:150px;object-fit:cover;border-radius:10px;margin-top:9px">';}
  }));
 }
+function renderCoverArchive(items){
+ const root=document.getElementById('coverArchive');if(!root)return;
+ const list=(items||[]).slice().sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+ root.innerHTML=list.length?list.map(x=>'<article class="cover-archive-card">'+(x.image?'<img src="'+escapeHTML(x.image)+'" alt="'+escapeHTML(x.title||'Capa da revista')+'" loading="lazy">':'<div style="aspect-ratio:4/5;background:linear-gradient(140deg,#273b88,#7048a6)"></div>')+'<div class="cover-archive-card-copy"><small>'+escapeHTML(x.kind||'EDIÇÃO')+' · '+escapeHTML(x.period||'')+'</small><h3>'+escapeHTML(x.title||'Edição anterior')+'</h3><p>'+escapeHTML(x.text||'')+'</p></div></article>').join(''):'<p class="admin-help">As capas anteriores aparecerão aqui conforme novas edições forem publicadas.</p>';
+}
+function archiveCover(cfg,weekly){
+ const current={kind:weekly?'CAPA DA SEMANA':'CAPA DO MÊS',period:weekly?cfg.weeklyCoverPeriod:cfg.coverMonth,title:weekly?cfg.weeklyCoverTitle:cfg.coverTitle||cfg.coverName,text:weekly?cfg.weeklyCoverText:cfg.coverText,image:weekly?cfg.weeklyCoverImage:cfg.coverImage,savedAt:new Date().toISOString()};
+ const archive=Array.isArray(cfg.coverArchive)?cfg.coverArchive.slice():[];
+ if((current.image||current.title)&&!archive.some(x=>x.kind===current.kind&&x.period===current.period&&x.title===current.title&&x.image===current.image))archive.unshift(current);
+ return archive.slice(0,40);
+}
 function applySiteSettings(cfg){
   const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};v.images={...(cfg?.images||{})};
   document.documentElement.style.setProperty('--blue',v.colorPrimary);document.documentElement.style.setProperty('--purple',v.colorSecondary);document.documentElement.style.setProperty('--paper',v.colorBackground);document.documentElement.style.setProperty('--ink',v.colorText);document.documentElement.style.setProperty('--rose',v.colorSecondary);document.documentElement.style.setProperty('--wine',v.colorPrimary);
@@ -1471,6 +1484,10 @@ function applySiteSettings(cfg){
   document.documentElement.style.setProperty('--cover-text-color',/^#[0-9a-fA-F]{6}$/.test(v.coverTextColor||'')?v.coverTextColor:'#ffffff');
   document.documentElement.style.setProperty('--brand-shine-speed',String(v.brandShineSpeed||'2.6')+'s');document.querySelector('.brand')?.classList.toggle('brand-shine-disabled',v.brandShine===false);
   const coverImage=document.getElementById('monthlyCoverImage');if(coverImage){if(v.coverImage){coverImage.src=v.coverImage;coverImage.hidden=false;}else{coverImage.removeAttribute('src');coverImage.hidden=true;}}
+   const setText=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value;};
+   setText('weeklyCoverPeriod',v.weeklyCoverPeriod||'CAPA DA SEMANA');setText('weeklyCoverType',v.weeklyCoverType||'DESTAQUE DA SEMANA');setText('weeklyCoverTitle',v.weeklyCoverTitle||'O que movimentou o mundinho BL nesta semana.');setText('weeklyCoverText',v.weeklyCoverText||'');
+   const weeklyImage=document.getElementById('weeklyCoverImage');if(weeklyImage){if(v.weeklyCoverImage){weeklyImage.src=v.weeklyCoverImage;weeklyImage.hidden=false;}else{weeklyImage.removeAttribute('src');weeklyImage.hidden=true;}}
+   renderCoverArchive(v.coverArchive||[]);
   const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
   Object.values(titles).forEach(([selector,value])=>text(selector,value));
   const tpopTitle=document.querySelector('#tpop .tpop h2');if(tpopTitle&&v.tpopIntroTitle)tpopTitle.textContent=v.tpopIntroTitle;
@@ -1492,7 +1509,7 @@ function applySiteSettings(cfg){
    Object.entries(settingFields).forEach(([key,id])=>$(id).value=siteSettings[key]??defaultSiteSettings[key]);
    ['siteTitle','tagline','topline'].forEach(key=>$('set'+key[0].toUpperCase()+key.slice(1)).value=siteSettings[key]??defaultSiteSettings[key]);
    $('setCoverFont').value=siteSettings.coverFont||'Playfair Display';
-   $('setCoverTextColor').value=siteSettings.coverTextColor||'#ffffff';
+   $('setCoverTextColor').value=siteSettings.coverTextColor||'#ffffff';$('setWeeklyCoverPeriod').value=siteSettings.weeklyCoverPeriod||'CAPA DA SEMANA';$('setWeeklyCoverType').value=siteSettings.weeklyCoverType||'DESTAQUE DA SEMANA';$('setWeeklyCoverTitle').value=siteSettings.weeklyCoverTitle||'';$('setWeeklyCoverText').value=siteSettings.weeklyCoverText||'';$('setWeeklyCoverImage').value=siteSettings.weeklyCoverImage||'';
    $('setTpopIntroTitle').value=siteSettings.tpopIntroTitle||'O som tailandês está no repeat.';
    $('setTpopIntroText').value=siteSettings.tpopIntroText||'Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.';
    $('setCreatorsIntroTitle').value=siteSettings.creatorsIntroTitle||'Creators BL Brasil';
