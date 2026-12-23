@@ -311,6 +311,8 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .monthly-cover-stamp{display:none!important}
 @media(max-width:760px){.monthly-cover{min-height:390px;padding:22px}.monthly-cover-copy{transform:translateY(0)}.monthly-cover h2{font-size:clamp(28px,8vw,40px)}.monthly-cover p{max-width:82%;font-size:12px}}
 
+.magazine-cover-rotation{padding:24px 0 0}.magazine-cover-rotation .front-highlights-head{margin-bottom:14px}.cover-rotation-viewport{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.cover-rotation-viewport::-webkit-scrollbar{display:none}.cover-rotation-viewport>.monthly-cover{width:100%;min-width:0;min-height:clamp(350px,43vw,520px);scroll-snap-align:start}.cover-rotation-viewport .monthly-cover h2{font-size:clamp(30px,4.5vw,54px)}@media(max-width:760px){.magazine-cover-rotation{padding-top:20px}.cover-rotation-viewport>.monthly-cover{min-height:390px}.cover-rotation-viewport .monthly-cover h2{font-size:clamp(28px,8vw,40px)}}
+
 /* ABERTURA EDITORIAL EM FORMATO DE REVISTA */
 .masthead{padding:24px 0 19px;text-align:left;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:3px solid var(--ink)}
 .masthead .eyebrow{font:800 9px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -406,18 +408,17 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   <a href="#inicio">Início</a><a href="#arquivoCapas">Capas da revista</a><a href="#agenda">Agenda</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
-  <section class="hero magazine-opening magazine-covers">
-    <article class="hero-main monthly-cover" id="monthlyCover">
-      <img class="monthly-cover-image" id="monthlyCoverImage" alt="" hidden>
-      <div class="monthly-cover-top"><span class="cover-month">CAPA DO MÊS</span><span class="cover-issue">✦ NOVA EDIÇÃO ✦</span></div>
-      <div class="monthly-cover-copy">
-       <span class="kicker cover-category">✦ DESTAQUE DO MÊS</span>
-       <h2 class="cover-name">O mundinho BL nunca para. E a gente conta tudo.</h2>
-       <p class="cover-description">A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.</p>
-      </div>
-      <span class="monthly-cover-stamp">MUNDINHO<br>BL</span>
-    </article>
-    <article class="hero-main monthly-cover weekly-cover" id="weeklyCover"><img class="monthly-cover-image" id="weeklyCoverImage" alt="" hidden><div class="monthly-cover-top"><span class="cover-month" id="weeklyCoverPeriod">CAPA DA SEMANA</span><span class="cover-issue">✦ EDIÇÃO SEMANAL ✦</span></div><div class="monthly-cover-copy"><span class="kicker cover-category" id="weeklyCoverType">✦ DESTAQUE DA SEMANA</span><h2 class="cover-name" id="weeklyCoverTitle">O que movimentou o mundinho BL nesta semana.</h2><p class="cover-description" id="weeklyCoverText">Uma seleção especial com os assuntos que marcaram os últimos dias.</p></div></article>
+  <section class="magazine-cover-rotation">
+    <div class="front-highlights-head"><div><span>CAPAS DA REVISTA</span><h2>Edições da semana e do mês</h2></div><div class="front-highlights-controls"><button type="button" id="coverPrev" aria-label="Capa anterior">‹</button><button type="button" id="coverNext" aria-label="Próxima capa">›</button></div></div>
+    <div class="cover-rotation-viewport" id="coverRotationTrack">
+      <article class="hero-main monthly-cover" id="monthlyCover">
+        <img class="monthly-cover-image" id="monthlyCoverImage" alt="" hidden>
+        <div class="monthly-cover-top"><span class="cover-month">CAPA DO MÊS</span><span class="cover-issue">✦ NOVA EDIÇÃO ✦</span></div>
+        <div class="monthly-cover-copy"><span class="kicker cover-category">✦ DESTAQUE DO MÊS</span><h2 class="cover-name">O mundinho BL nunca para. E a gente conta tudo.</h2><p class="cover-description">A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.</p></div>
+        <span class="monthly-cover-stamp">MUNDINHO<br>BL</span>
+      </article>
+      <article class="hero-main monthly-cover weekly-cover" id="weeklyCover"><img class="monthly-cover-image" id="weeklyCoverImage" alt="" hidden><div class="monthly-cover-top"><span class="cover-month" id="weeklyCoverPeriod">CAPA DA SEMANA</span><span class="cover-issue">✦ EDIÇÃO SEMANAL ✦</span></div><div class="monthly-cover-copy"><span class="kicker cover-category" id="weeklyCoverType">✦ DESTAQUE DA SEMANA</span><h2 class="cover-name" id="weeklyCoverTitle">O que movimentou o mundinho BL nesta semana.</h2><p class="cover-description" id="weeklyCoverText">Uma seleção especial com os assuntos que marcaram os últimos dias.</p></div></article>
+    </div>
   </section>
   <section class="cover-archive-section" id="arquivoCapas"><div class="front-highlights-head"><div><span>EDIÇÕES ANTERIORES</span><h2>Arquivo de capas</h2><p>Reviva as capas mensais e semanais do Mundinho BL.</p></div></div><div class="cover-archive-grid" id="coverArchive"><p class="admin-help">As capas anteriores aparecerão aqui.</p></div></section>
   <section class="front-highlights" aria-label="Destaques da revista">
@@ -1028,6 +1029,15 @@ function initFrontHighlights(){
   start();
 }
 initFrontHighlights();
+function initCoverRotation(){
+ const track=document.getElementById('coverRotationTrack');if(!track)return;
+ const move=direction=>{const width=track.clientWidth;if(!width)return;const next=track.scrollLeft+direction*width;if(next>=track.scrollWidth-width/2)track.scrollTo({left:0,behavior:'smooth'});else if(next<0)track.scrollTo({left:track.scrollWidth-width,behavior:'smooth'});else track.scrollTo({left:next,behavior:'smooth'});};
+ document.getElementById('coverPrev')?.addEventListener('click',()=>move(-1));
+ document.getElementById('coverNext')?.addEventListener('click',()=>move(1));
+ let timer=null;const start=()=>{if(timer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>move(1),6000)};const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+ track.addEventListener('mouseenter',stop);track.addEventListener('focusin',stop);track.addEventListener('mouseleave',start);track.addEventListener('focusout',start);track.addEventListener('touchstart',stop,{passive:true});track.addEventListener('touchend',start,{passive:true});start();
+}
+initCoverRotation();
 async function loadNews(){
   try{
     const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
