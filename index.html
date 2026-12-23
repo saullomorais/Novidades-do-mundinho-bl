@@ -752,7 +752,6 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        </div>
        
       </form>
-      <div class="admin-status" id="adminCoverStatus"></div>
      </div>
     </section>
     <section id="adminTabSettings" hidden>
@@ -1488,6 +1487,7 @@ function applySiteSettings(cfg){
   if(fillForm){
    Object.entries(settingFields).forEach(([key,id])=>$(id).value=siteSettings[key]??defaultSiteSettings[key]);
    ['siteTitle','tagline','topline'].forEach(key=>$('set'+key[0].toUpperCase()+key.slice(1)).value=siteSettings[key]??defaultSiteSettings[key]);
+   $('setCoverFont').value=siteSettings.coverFont||'Playfair Display';
    $('setTpopIntroTitle').value=siteSettings.tpopIntroTitle||'O som tailandês está no repeat.';
    $('setTpopIntroText').value=siteSettings.tpopIntroText||'Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.';
    $('setCreatorsIntroTitle').value=siteSettings.creatorsIntroTitle||'Creators BL Brasil';
