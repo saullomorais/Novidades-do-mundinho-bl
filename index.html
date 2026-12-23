@@ -735,7 +735,11 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        </div>
        <div class="admin-panel">
         <h4>🇧🇷 Creators Brasil</h4>
-        <p class="admin-help">Edite os destaques visuais dos criadores brasileiros.</p>
+        <p class="admin-help">Edite o texto de apresentação e os destaques visuais dos criadores brasileiros.</p>
+        <div class="admin-grid">
+         <div class="admin-field"><label for="setCreatorsIntroTitle">Título principal</label><input id="setCreatorsIntroTitle" maxlength="140"></div>
+         <div class="admin-field"><label for="setCreatorsIntroText">Texto de apresentação</label><textarea id="setCreatorsIntroText"></textarea></div>
+        </div>
         <div id="creatorsFeatureEditor" class="admin-highlight-editor"></div>
         <div class="admin-actions"><button class="admin-btn" type="button" id="saveCreatorsFeatures">Salvar alterações do Creators Brasil</button></div>
         <div class="admin-status" id="creatorsFeatureStatus" role="status"></div>
