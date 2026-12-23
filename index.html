@@ -385,29 +385,6 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="front-highlights-head"><div><span>GIRO DO MUNDINHO</span><h2>Destaques</h2></div><div class="front-highlights-controls"><button type="button" id="highlightPrev" aria-label="Destaques anteriores">‹</button><button type="button" id="highlightNext" aria-label="Próximos destaques">›</button></div></div>
     <div class="front-highlights-track" id="frontHighlights"><div class="front-highlights-empty">Carregando os destaques do mundinho…</div></div>
   </section>
-  <section class="section" id="agenda">
-    <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Estreias futuras e episódios da semana, de segunda a domingo.</p></div>
-    <div class="airing-week-head"><div><span>ACOMPANHE A SEMANA</span><h3>BLs em exibição</h3></div><small id="airingWeekRange">Carregando programação…</small></div>
-    <div class="airing-week-grid" id="airingList"><div class="agenda-empty">Carregando BLs em exibição… ♡</div></div>
-    <div class="airing-completed-head"><h3>Finalizados recentemente</h3><span>Encerramentos confirmados</span></div><div class="airing-completed-grid" id="airingCompletedList"><div class="agenda-empty">Carregando finalizados…</div></div>
-    <div class="agenda-tools">
-      <select id="agendaCountry" aria-label="Filtrar por país"><option value="">Todos os países</option><option>Tailândia</option><option>Coreia do Sul</option><option>Japão</option><option>China</option><option>Taiwan</option><option>Filipinas</option></select>
-      <select id="agendaMonth" aria-label="Filtrar por mês"><option value="">Todos os meses</option><option value="2026-12">Dezembro 2026</option><option value="2027-01">Janeiro 2027</option><option value="2027-02">Fevereiro 2027</option></select>
-    </div>
-    <div class="agenda-grid" id="agendaList"><div class="agenda-empty">Carregando próximas estreias… ♡</div></div>
-    <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
-  </section>
-
-  <div class="agenda-modal" id="agendaDetailModal" role="dialog" aria-modal="true" aria-labelledby="agendaDetailTitle" aria-hidden="true">
-    <div class="agenda-modal-panel">
-      <button class="agenda-modal-close" id="agendaDetailClose" type="button" aria-label="Fechar">×</button>
-      <span class="agenda-modal-country" id="agendaDetailCountry"></span>
-      <h3 id="agendaDetailTitle"></h3>
-      <div class="agenda-modal-meta" id="agendaDetailMeta"></div>
-      <p id="agendaDetailSynopsis"></p>
-      <a class="agenda-modal-source" id="agendaDetailSource" href="#" target="_blank" rel="noopener noreferrer">Consultar fonte da sinopse ↗</a>
-    </div>
-  </div>
   <section class="section" id="ultimas">
     <div class="section-head"><h2>Últimas notícias</h2><p>Novidades verificadas do universo BL e T-Pop.</p></div>
     <div class="latest-grid" id="latestNews">
@@ -466,6 +443,29 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         </div>
       </article>
     </div>
+  </section>
+
+  <div class="agenda-modal" id="agendaDetailModal" role="dialog" aria-modal="true" aria-labelledby="agendaDetailTitle" aria-hidden="true">
+    <div class="agenda-modal-panel">
+      <button class="agenda-modal-close" id="agendaDetailClose" type="button" aria-label="Fechar">×</button>
+      <span class="agenda-modal-country" id="agendaDetailCountry"></span>
+      <h3 id="agendaDetailTitle"></h3>
+      <div class="agenda-modal-meta" id="agendaDetailMeta"></div>
+      <p id="agendaDetailSynopsis"></p>
+      <a class="agenda-modal-source" id="agendaDetailSource" href="#" target="_blank" rel="noopener noreferrer">Consultar fonte da sinopse ↗</a>
+    </div>
+  </div>
+  <section class="section" id="agenda">
+    <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Estreias futuras e episódios da semana, de segunda a domingo.</p></div>
+    <div class="airing-week-head"><div><span>ACOMPANHE A SEMANA</span><h3>BLs em exibição</h3></div><small id="airingWeekRange">Carregando programação…</small></div>
+    <div class="airing-week-grid" id="airingList"><div class="agenda-empty">Carregando BLs em exibição… ♡</div></div>
+    <div class="airing-completed-head"><h3>Finalizados recentemente</h3><span>Encerramentos confirmados</span></div><div class="airing-completed-grid" id="airingCompletedList"><div class="agenda-empty">Carregando finalizados…</div></div>
+    <div class="agenda-tools">
+      <select id="agendaCountry" aria-label="Filtrar por país"><option value="">Todos os países</option><option>Tailândia</option><option>Coreia do Sul</option><option>Japão</option><option>China</option><option>Taiwan</option><option>Filipinas</option></select>
+      <select id="agendaMonth" aria-label="Filtrar por mês"><option value="">Todos os meses</option><option value="2026-12">Dezembro 2026</option><option value="2027-01">Janeiro 2027</option><option value="2027-02">Fevereiro 2027</option></select>
+    </div>
+    <div class="agenda-grid" id="agendaList"><div class="agenda-empty">Carregando próximas estreias… ♡</div></div>
+    <div class="agenda-note" id="agendaNote">As datas são reunidas de calendários e páginas especializadas. Podem mudar; confirme sempre nos canais oficiais e confira a disponibilidade da plataforma no Brasil. Só listamos títulos BL nesta agenda.</div>
   </section>
   <section class="section" id="paises">
     <div class="section-head"><h2>Explore o universo BL</h2><p>Os atores fora das telas: entrevistas, conversas e bastidores.</p></div>
