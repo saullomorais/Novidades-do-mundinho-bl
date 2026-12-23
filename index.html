@@ -808,6 +808,7 @@ const input=document.getElementById('searchInput'), result=document.getElementBy
 const latest=document.getElementById('latestNews');
 const escapeHTML=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let allNews=[];
+let allEntertainmentNews=[];
 let allAgenda=[];
 const normalizeAgendaTitle=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function dedupeAgenda(items){const merged=new Map();(items||[]).forEach(item=>{const key=normalizeAgendaTitle(item.title);if(!key)return;const old=merged.get(key);if(!old){merged.set(key,{...item});return;}const preferred=item.manual&&!old.manual?{...old,...item}:{...item,...old};preferred.poster=old.poster||item.poster||'';preferred.manual=!!(old.manual||item.manual);merged.set(key,preferred);});return [...merged.values()];}
@@ -1052,8 +1053,11 @@ async function loadNews(){
     const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw new Error('Notícias ainda não disponíveis');
     const data=await response.json();
-    allNews=Array.isArray(data.articles)?data.articles:[];
+    const articles=Array.isArray(data.articles)?data.articles:[];
+    allEntertainmentNews=articles.filter(x=>String(x.category||'').startsWith('ENTRETENIMENTO ASIÁTICO'));
+    allNews=articles.filter(x=>!String(x.category||'').startsWith('ENTRETENIMENTO ASIÁTICO'));
     if(allNews.length) renderNews(allNews);
+    renderEntertainment(allEntertainmentNews);
     renderCreatorsNews(allNews);
     renderInterviewNews(allNews);
   }catch(error){console.warn('Não foi possível carregar as notícias automáticas:',error);}
@@ -1415,7 +1419,7 @@ loadTpop();
   const mapRow=x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',gallery:(siteSettings.postGalleries||{})[x.id]||[],url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',author:x.creator_handle||'',source:'Novidades do Mundinho BL',manual:true});
   const mapped=published.filter(x=>(x.type==='post'||x.type==='news')&&x.category!=='ENTRETENIMENTO ASIÁTICO').map(mapRow);
   const entertainment=published.filter(x=>(x.type==='post'||x.type==='news')&&x.category==='ENTRETENIMENTO ASIÁTICO').map(mapRow);
-  if(allNews){const base=allNews.filter(x=>!x.manual);allNews=[...mapped,...base];if(typeof renderNews==='function')renderNews(allNews);if(typeof renderTpopNews==='function')renderTpopNews(allNews);if(typeof renderEntertainment==='function')renderEntertainment(entertainment)}
+  if(allNews){const base=allNews.filter(x=>!x.manual);allNews=[...mapped,...base];if(typeof renderNews==='function')renderNews(allNews);if(typeof renderTpopNews==='function')renderTpopNews(allNews);if(typeof renderEntertainment==='function')renderEntertainment([...allEntertainmentNews,...entertainment].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)))}
  }
  async function publicApi(path){
   const res=await fetch(url+'/rest/v1/'+path,{headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'}});
@@ -1437,8 +1441,9 @@ loadTpop();
    const entertainmentRows=rows.filter(x=>(x.type==='post'||x.type==='news')&&x.category==='ENTRETENIMENTO ASIÁTICO');
    const mapped=rows.filter(x=>(x.type==='post'||x.type==='news')&&x.category!=='ENTRETENIMENTO ASIÁTICO').map(mapManual);
    allNews=dedupeNews([...mapped,...automaticNews]);
+   const automaticEntertainment=allEntertainmentNews.map(x=>{const o=map.get(x.url);return {...x,...(o?.image_url?{image:o.image_url}:{}),...(o?.title?{title:o.title}:{}),...(o?.summary?{summary:o.summary}:{}),...(o?.hidden?{hidden:true}:{})}}).filter(x=>!x.hidden);
    if(typeof renderNews==='function')renderNews(allNews);
-   if(typeof renderEntertainment==='function')renderEntertainment(entertainmentRows.map(mapManual));
+   if(typeof renderEntertainment==='function')renderEntertainment(dedupeNews([...entertainmentRows.map(mapManual),...automaticEntertainment]).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)));
    if(typeof renderCreatorsNews==='function')renderCreatorsNews(allNews);
    if(typeof renderInterviewNews==='function')renderInterviewNews(allNews);
    const agendaResponse=await fetch('/agenda.json?updated='+Date.now(),{cache:'no-store'});
