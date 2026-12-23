@@ -542,7 +542,6 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   </section>
   <section class="section" id="tpop">
     <div class="tpop"><div><span class="pill">T-Pop News · Tailândia</span><h2>O som tailandês está no repeat.</h2><p>Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.</p><div class="tpop-tags"><span>♪ Comebacks</span><span>✦ Novos MVs</span><span>♡ Boy & girl groups</span><span>★ Shows e festivais</span></div></div><div class="tpop-cover"><span class="tpop-cover-kicker">THE SOUND OF THAILAND</span><strong>T-POP<br>ON THE<br>SPOTLIGHT</strong><small>NEWS · MUSIC · ARTISTS</small><span class="tpop-cover-heart">♡</span></div></div>
-    <div id="tpopFeatured" class="editorial-featured-grid"></div>
     <div class="tpop-editorial">
       <div class="tpop-main-column">
         <div class="tpop-section-head"><div><span class="label">Atualizações musicais</span><h3>Últimas do T-Pop</h3></div><span class="tpop-live">RADAR ATIVO ✦</span></div>
@@ -723,25 +722,20 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        <div class="admin-actions"><button class="admin-btn" type="button" id="saveFrontHighlights">Salvar destaques da página inicial</button></div>
        <div class="admin-status" id="frontHighlightsStatus" role="status"></div>
 
-       <h4>Editorias especiais: T-Pop e Creators Brasil</h4>
-       <p class="admin-help">Edite os textos de apresentação e escolha até três fotos de destaque para cada editoria. As imagens ficam salvas mesmo quando as notícias automáticas são atualizadas.</p>
        <div class="admin-panel">
-        <h4>🎵 T-Pop</h4>
+        <h4>🎵 Apresentação do T-Pop</h4>
+        <p class="admin-help">Personalize o texto e escolha uma imagem para aparecer junto à apresentação principal da editoria T-Pop.</p>
         <div class="admin-grid">
          <div class="admin-field"><label for="setTpopIntroTitle">Título principal</label><input id="setTpopIntroTitle" maxlength="140"></div>
          <div class="admin-field"><label for="setTpopIntroText">Texto de apresentação</label><textarea id="setTpopIntroText"></textarea></div>
+         <div class="admin-field"><label for="setTpopIntroImageFile">Imagem da apresentação</label><input id="setTpopIntroImageFile" type="file" accept="image/*"><small class="admin-help" id="setTpopIntroImageName">Escolha uma foto da galeria do celular ou computador (máx. 8 MB).</small><div id="setTpopIntroImagePreview"></div></div>
         </div>
-        <div id="tpopFeatureEditor" class="admin-highlight-editor"></div>
-        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopFeatures">Salvar alterações do T-Pop</button></div>
-        <div class="admin-status" id="tpopFeatureStatus" role="status"></div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopIntro">Salvar apresentação do T-Pop</button></div>
+        <div class="admin-status" id="tpopIntroStatus" role="status"></div>
        </div>
        <div class="admin-panel">
         <h4>🇧🇷 Creators Brasil</h4>
-        <p class="admin-help">Este conteúdo é independente do T-Pop. Salvar aqui não altera os destaques da outra editoria.</p>
-        <div class="admin-grid">
-         <div class="admin-field"><label for="setCreatorsIntroTitle">Título principal</label><input id="setCreatorsIntroTitle" maxlength="140"></div>
-         <div class="admin-field"><label for="setCreatorsIntroText">Texto de apresentação</label><textarea id="setCreatorsIntroText"></textarea></div>
-        </div>
+        <p class="admin-help">Edite os destaques visuais dos criadores brasileiros.</p>
         <div id="creatorsFeatureEditor" class="admin-highlight-editor"></div>
         <div class="admin-actions"><button class="admin-btn" type="button" id="saveCreatorsFeatures">Salvar alterações do Creators Brasil</button></div>
         <div class="admin-status" id="creatorsFeatureStatus" role="status"></div>
@@ -1477,7 +1471,7 @@ function applySiteSettings(cfg){
   const tpopText=document.querySelector('#tpop .tpop p');if(tpopText&&v.tpopIntroText)tpopText.textContent=v.tpopIntroText;
   const creatorsTitle=document.querySelector('#creators .creators-banner h2');if(creatorsTitle&&v.creatorsIntroTitle)creatorsTitle.textContent=v.creatorsIntroTitle;
   const creatorsText=document.querySelector('#creators .creators-banner p');if(creatorsText&&v.creatorsIntroText)creatorsText.textContent=v.creatorsIntroText;
-  renderEditorialFeatures('tpopFeatured',v.tpopFeatures||[],'T-POP');
+  const tpopCover=document.querySelector('#tpop .tpop-cover');if(tpopCover){const image=v.tpopIntroImage||'';tpopCover.style.backgroundImage=image?'linear-gradient(135deg,#10153b66,#36206c55),url("'+image.replace(/"/g,'%22')+'")':'radial-gradient(circle at 85% 18%,#b5aaff88 0 9%,transparent 10%),linear-gradient(145deg,#7187ed,#6745c5 58%,#a36be2)';tpopCover.style.backgroundSize=image?'cover':'auto';tpopCover.style.backgroundPosition='center';}
   renderEditorialFeatures('creatorsFeatured',v.creatorsFeatures||[],'CREATORS BRASIL');
   const sectionIds={interviews:'paises',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
@@ -1497,7 +1491,8 @@ function applySiteSettings(cfg){
    $('setTpopIntroText').value=siteSettings.tpopIntroText||'Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.';
    $('setCreatorsIntroTitle').value=siteSettings.creatorsIntroTitle||'Creators BL Brasil';
    $('setCreatorsIntroText').value=siteSettings.creatorsIntroText||'As novidades de quem cria, comenta e movimenta o universo Boys Love por aqui.';
-   buildEditorialFeatureEditor('tpop',siteSettings.tpopFeatures||[]);
+   $('setTpopIntroImageName').textContent=siteSettings.tpopIntroImage?'Imagem atual salva. Escolha outra para substituir.':'Escolha uma foto da galeria do celular ou computador (máx. 8 MB).';
+   $('setTpopIntroImagePreview').innerHTML=siteSettings.tpopIntroImage?'<img src="'+escape(siteSettings.tpopIntroImage)+'" alt="Prévia da imagem T-Pop" style="display:block;width:100%;max-width:240px;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px">':'';
    buildEditorialFeatureEditor('creators',siteSettings.creatorsFeatures||[]);
    $('setBrandShine').checked=siteSettings.brandShine!==false;$('setBrandShineSpeed').value=siteSettings.brandShineSpeed||'2.6';
    (siteSettings.frontHighlights||[]).forEach((item,index)=>{const n=index+1;if(n>6)return; $('setHighlight'+n+'Title').value=item.title||'';$('setHighlight'+n+'Category').value=item.category||'';$('setHighlight'+n+'Image').value=item.image||'';$('setHighlight'+n+'Link').value=item.link||'';});
@@ -1565,7 +1560,24 @@ function applySiteSettings(cfg){
    statusEl.textContent=prefix==='tpop'?'Destaques do T-Pop salvos e publicados!':'Destaques do Creators Brasil salvos e publicados!';
   }catch(err){statusEl.textContent=err.message||'Não foi possível salvar esta editoria.';}
  }
- $('saveTpopFeatures').addEventListener('click',()=>saveEditorialSection('tpop','tpopFeatureStatus'));
+ const tpopIntroFile=$('setTpopIntroImageFile');
+ tpopIntroFile.addEventListener('change',()=>{
+  const file=tpopIntroFile.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){status('tpopIntroStatus','Escolha um arquivo de imagem.');tpopIntroFile.value='';return;}
+  if(file.size>8*1024*1024){status('tpopIntroStatus','A imagem precisa ter menos de 8 MB.');tpopIntroFile.value='';return;}
+  $('setTpopIntroImageName').textContent='Foto selecionada: '+file.name;
+  $('setTpopIntroImagePreview').innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="Prévia da imagem T-Pop" style="display:block;width:100%;max-width:240px;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px">';
+ });
+ $('saveTpopIntro').addEventListener('click',async()=>{
+  const out=$('tpopIntroStatus');out.textContent='Salvando apresentação…';
+  try{
+   const cfg={...siteSettings,tpopIntroTitle:$('setTpopIntroTitle').value.trim(),tpopIntroText:$('setTpopIntroText').value.trim()};
+   const file=tpopIntroFile.files?.[0];if(file)cfg.tpopIntroImage=await uploadImage(file);
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);tpopIntroFile.value='';$('setTpopIntroImageName').textContent=cfg.tpopIntroImage?'Imagem salva na apresentação do T-Pop.':'Nenhuma imagem escolhida.';
+   out.textContent='Apresentação do T-Pop salva e publicada!';
+  }catch(err){out.textContent=err.message||'Não foi possível salvar a apresentação.';}
+ });
  $('saveCreatorsFeatures').addEventListener('click',()=>saveEditorialSection('creators','creatorsFeatureStatus'));
  $('adminSiteSettingsForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
