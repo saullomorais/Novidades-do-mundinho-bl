@@ -343,7 +343,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   background-position:100% 50%;
   -webkit-background-clip:text;
   background-clip:text;
-  animation:mundinhoMetalShine 2.6s cubic-bezier(.2,.7,.2,1) .35s 1 both;
+  animation:mundinhoMetalShine var(--brand-shine-speed,2.6s) cubic-bezier(.2,.7,.2,1) .35s 1 both;
 }
 .brand span{color:inherit;background:none;-webkit-text-fill-color:inherit}
 @keyframes mundinhoMetalShine{
@@ -351,7 +351,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   45%{filter:brightness(1.28)}
   100%{background-position:0% 50%;filter:brightness(1)}
 }
-@media(prefers-reduced-motion:reduce){.brand{animation:none;background-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){.brand{animation:none;background-position:50% 50%}}.brand.brand-shine-disabled{animation:none;background-position:50% 50%}
 
 </style>
 </head>
@@ -561,7 +561,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    </div>
    <div id="adminDashboard" hidden>
     <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
-    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="agenda" type="button">Agenda BLs</button><button class="admin-tab" data-admin-tab="airing" type="button">Programação semanal</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
+    <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="agenda" type="button">Agenda BLs</button><button class="admin-tab" data-admin-tab="airing" type="button">Programação semanal</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="cover" type="button">Capa e destaques</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
       <div class="admin-panel">
@@ -652,11 +652,11 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      <div class="admin-panel" style="margin-top:18px"><h3>Enquetes cadastradas</h3><div class="admin-list" id="adminPollList"></div></div>
      <div class="admin-panel" style="margin-top:18px"><h3>Quizzes cadastrados</h3><div class="admin-list" id="adminQuizList"></div></div>
     </section>
-    <section id="adminTabSettings" hidden>
+    <section id="adminTabCover" hidden>
      <div class="admin-panel">
-      <h3>Personalizar o site inteiro</h3>
-      <p class="admin-help">Edite a identidade da revista, textos da capa, cores, rodapé e escolha quais editorias aparecem. As mudanças são salvas no banco e continuam após as atualizações automáticas.</p>
-      <form id="adminSiteSettingsForm">
+      <h3>Capa da revista e destaques</h3>
+      <p class="admin-help">Controle a abertura da revista: nome, textos, capa do mês, imagem, brilho das letras e os seis destaques escolhidos manualmente. Nada aqui é substituído pelas notícias automáticas.</p>
+      <form id="adminCoverForm">
        <h4>Identidade da revista</h4>
        <div class="admin-grid">
         <div class="admin-field"><label for="setSiteTitle">Nome do site</label><input id="setSiteTitle" maxlength="100"></div>
@@ -676,6 +676,22 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
        <h4>Destaques da página inicial</h4>
        <p class="admin-help">Estes cards são escolhidos manualmente por você. Eles não serão substituídos pelas notícias automáticas. Preencha apenas os que quiser exibir; deixe os demais vazios. Use links https para imagens e destinos.</p>
        <div class="admin-highlight-editor"><div class="admin-panel admin-highlight-field"><h5>Destaque 1</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight1Title">Título</label><input id="setHighlight1Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight1Category">Categoria / chamada curta</label><input id="setHighlight1Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight1Image">Imagem (URL https)</label><input id="setHighlight1Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight1Link">Link ao clicar (opcional)</label><input id="setHighlight1Link" placeholder="https://..."></div></div></div><div class="admin-panel admin-highlight-field"><h5>Destaque 2</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight2Title">Título</label><input id="setHighlight2Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight2Category">Categoria / chamada curta</label><input id="setHighlight2Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight2Image">Imagem (URL https)</label><input id="setHighlight2Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight2Link">Link ao clicar (opcional)</label><input id="setHighlight2Link" placeholder="https://..."></div></div></div><div class="admin-panel admin-highlight-field"><h5>Destaque 3</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight3Title">Título</label><input id="setHighlight3Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight3Category">Categoria / chamada curta</label><input id="setHighlight3Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight3Image">Imagem (URL https)</label><input id="setHighlight3Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight3Link">Link ao clicar (opcional)</label><input id="setHighlight3Link" placeholder="https://..."></div></div></div><div class="admin-panel admin-highlight-field"><h5>Destaque 4</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight4Title">Título</label><input id="setHighlight4Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight4Category">Categoria / chamada curta</label><input id="setHighlight4Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight4Image">Imagem (URL https)</label><input id="setHighlight4Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight4Link">Link ao clicar (opcional)</label><input id="setHighlight4Link" placeholder="https://..."></div></div></div><div class="admin-panel admin-highlight-field"><h5>Destaque 5</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight5Title">Título</label><input id="setHighlight5Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight5Category">Categoria / chamada curta</label><input id="setHighlight5Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight5Image">Imagem (URL https)</label><input id="setHighlight5Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight5Link">Link ao clicar (opcional)</label><input id="setHighlight5Link" placeholder="https://..."></div></div></div><div class="admin-panel admin-highlight-field"><h5>Destaque 6</h5><div class="admin-grid"><div class="admin-field"><label for="setHighlight6Title">Título</label><input id="setHighlight6Title" maxlength="120" placeholder="Ex.: Entrevista exclusiva"></div><div class="admin-field"><label for="setHighlight6Category">Categoria / chamada curta</label><input id="setHighlight6Category" maxlength="60" placeholder="Ex.: ENTREVISTA"></div><div class="admin-field"><label for="setHighlight6Image">Imagem (URL https)</label><input id="setHighlight6Image" placeholder="https://..."></div><div class="admin-field"><label for="setHighlight6Link">Link ao clicar (opcional)</label><input id="setHighlight6Link" placeholder="https://..."></div></div></div>       </div>
+
+       <h4>Brilho do nome da revista</h4>
+       <div class="admin-grid">
+        <label class="admin-toggle"><input id="setBrandShine" type="checkbox" checked> Ativar brilho roxo metálico ao entrar</label>
+        <div class="admin-field"><label for="setBrandShineSpeed">Duração do brilho (segundos)</label><select id="setBrandShineSpeed"><option value="1.8">Rápido</option><option value="2.6" selected>Suave</option><option value="3.8">Lento</option></select></div>
+       </div>
+       <div class="admin-actions"><button class="admin-btn" type="submit">Salvar capa e destaques</button></div>
+      </form>
+      <div class="admin-status" id="adminCoverStatus"></div>
+     </div>
+    </section>
+    <section id="adminTabSettings" hidden>
+     <div class="admin-panel">
+      <h3>Personalizar o site inteiro</h3>
+      <p class="admin-help">Edite a identidade da revista, textos da capa, cores, rodapé e escolha quais editorias aparecem. As mudanças são salvas no banco e continuam após as atualizações automáticas.</p>
+      <form id="adminSiteSettingsForm">
        <h4>Aparência</h4>
        <div class="admin-grid">
         <div class="admin-field"><label for="setColorPrimary">Cor principal</label><input id="setColorPrimary" type="color"></div>
@@ -1100,7 +1116,7 @@ loadTpop();
  client.auth.onAuthStateChange((_event,s)=>{session=s});
  document.querySelectorAll('.admin-tab').forEach(tab=>tab.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===tab));
-  ['editor','photos','agenda','airing','manage','creators','awards','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
+  ['editor','photos','agenda','airing','manage','creators','awards','cover','settings','images','interactions'].forEach(name=>$('adminTab'+name[0].toUpperCase()+name.slice(1)).hidden=name!==tab.dataset.adminTab); if(tab.dataset.adminTab==='settings')loadSiteSettings(true); if(tab.dataset.adminTab==='cover')loadSiteSettings(true); if(tab.dataset.adminTab==='interactions')loadInteractionAdmin();
   if(tab.dataset.adminTab==='images')renderSiteImageManager();
   if(tab.dataset.adminTab==='photos')renderPhotoSearch();
   if(tab.dataset.adminTab==='agenda')loadAgendaAdmin();
@@ -1335,7 +1351,7 @@ loadTpop();
   heroTitle:'O mundinho BL nunca para. E a gente conta tudo.',
   heroText:'Notícias, bastidores, estreias, entrevistas e tudo o que movimenta o universo Boys Love e a música asiática.',
   coverMonth:'DESTAQUE DO MÊS',coverType:'DESTAQUE ESPECIAL',coverName:'O mundinho BL nunca para. E a gente conta tudo.',
-  coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',frontHighlights:[],
+  brandShine:true,brandShineSpeed:'2.6',coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',frontHighlights:[],
   colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
   filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
   awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
@@ -1343,13 +1359,14 @@ loadTpop();
   sections:{interviews:true,filming:true,companies:true,tpop:true,awards:true,creators:true,agenda:true}
  };
  let siteSettings={...defaultSiteSettings};
- const settingFields={siteTitle:'setSiteTitle',tagline:'setTagline',topline:'setTopline',heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText',coverMonth:'setCoverMonth',coverType:'setCoverType',coverName:'setCoverName',coverTitle:'setCoverTitle',coverText:'setCoverText',coverImage:'setCoverImage'};
+ const settingFields={heroKicker:'setHeroKicker',heroTitle:'setHeroTitle',heroText:'setHeroText',colorPrimary:'setColorPrimary',colorSecondary:'setColorSecondary',colorBackground:'setColorBackground',colorText:'setColorText',filmingTitle:'setFilmingTitle',companiesTitle:'setCompaniesTitle',tpopTitle:'setTpopTitle',awardsTitle:'setAwardsTitle',creatorsTitle:'setCreatorsTitle',agendaTitle:'setAgendaTitle',footerText:'setFooterText',coverMonth:'setCoverMonth',coverType:'setCoverType',coverName:'setCoverName',coverTitle:'setCoverTitle',coverText:'setCoverText',coverImage:'setCoverImage'};
  function applySiteSettings(cfg){
   const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};v.images={...(cfg?.images||{})};
   document.documentElement.style.setProperty('--blue',v.colorPrimary);document.documentElement.style.setProperty('--purple',v.colorSecondary);document.documentElement.style.setProperty('--paper',v.colorBackground);document.documentElement.style.setProperty('--ink',v.colorText);document.documentElement.style.setProperty('--rose',v.colorSecondary);document.documentElement.style.setProperty('--wine',v.colorPrimary);
   const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
   text('.topline',v.topline);text('.brand',v.siteTitle);text('.tagline',v.tagline);text('.footer h2',v.siteTitle);text('.footer p',v.footerText);
   text('.cover-month',v.coverMonth||'DESTAQUE DO MÊS');text('.cover-category',v.coverType||'DESTAQUE ESPECIAL');text('.cover-name',v.coverTitle||v.coverName||v.heroTitle);text('.cover-description',v.coverText||v.heroText);
+  document.documentElement.style.setProperty('--brand-shine-speed',String(v.brandShineSpeed||'2.6')+'s');document.querySelector('.brand')?.classList.toggle('brand-shine-disabled',v.brandShine===false);
   const coverImage=document.getElementById('monthlyCoverImage');if(coverImage){if(v.coverImage){coverImage.src=v.coverImage;coverImage.hidden=false;}else{coverImage.removeAttribute('src');coverImage.hidden=true;}}
   const titles={filming:['#gravacoes .section-head h2',v.filmingTitle],companies:['#empresas .section-head h2',v.companiesTitle],tpop:['#tpop .tpop h2',v.tpopTitle],awards:['#premios .section-head h2',v.awardsTitle],creators:['#creators .creators-banner h2',v.creatorsTitle],agenda:['#agenda .section-head h2',v.agendaTitle]};
   Object.values(titles).forEach(([selector,value])=>text(selector,value));
@@ -1364,15 +1381,28 @@ loadTpop();
   try{const rows=await publicApi('site_settings?select=settings&id=eq.main');if(rows?.[0]?.settings)applySiteSettings(rows[0].settings)}catch(e){console.warn('Personalização ainda não configurada:',e.message)}
   if(fillForm){
    Object.entries(settingFields).forEach(([key,id])=>$(id).value=siteSettings[key]??defaultSiteSettings[key]);
+   ['siteTitle','tagline','topline'].forEach(key=>$('set'+key[0].toUpperCase()+key.slice(1)).value=siteSettings[key]??defaultSiteSettings[key]);
+   $('setBrandShine').checked=siteSettings.brandShine!==false;$('setBrandShineSpeed').value=siteSettings.brandShineSpeed||'2.6';
    (siteSettings.frontHighlights||[]).forEach((item,index)=>{const n=index+1;if(n>6)return; $('setHighlight'+n+'Title').value=item.title||'';$('setHighlight'+n+'Category').value=item.category||'';$('setHighlight'+n+'Image').value=item.image||'';$('setHighlight'+n+'Link').value=item.link||'';});
    Object.entries(defaultSiteSettings.sections).forEach(([key])=>$('show'+key[0].toUpperCase()+key.slice(1)).checked=siteSettings.sections[key]!==false);
   }
  }
- $('adminSiteSettingsForm').addEventListener('submit',async e=>{
+ $('adminCoverForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
-   const cfg={};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
+   const cfg={...siteSettings};
+   ['siteTitle','tagline','topline','coverMonth','coverType','coverName','coverTitle','coverText','coverImage'].forEach(key=>{const id='set'+key[0].toUpperCase()+key.slice(1);cfg[key]=$(id).value.trim();});
    const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
    cfg.frontHighlights=Array.from({length:6},(_,index)=>{const n=index+1;return {title:$('setHighlight'+n+'Title').value.trim(),category:$('setHighlight'+n+'Category').value.trim(),image:$('setHighlight'+n+'Image').value.trim(),link:$('setHighlight'+n+'Link').value.trim()};}).filter(x=>x.title);
+   cfg.brandShine=$('setBrandShine').checked;cfg.brandShineSpeed=$('setBrandShineSpeed').value;
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);status('adminCoverStatus','Capa, textos e destaques salvos e publicados!');
+  }catch(err){status('adminCoverStatus',err.message||'Não foi possível salvar.');}
+ });
+ $('adminSiteSettingsForm').addEventListener('submit',async e=>{
+  e.preventDefault();try{
+   const cfg={...siteSettings};Object.entries(settingFields).forEach(([key,id])=>cfg[key]=$(id).value.trim());
+   const coverFile=$('setCoverImageFile')?.files?.[0];if(coverFile)cfg.coverImage=await uploadImage(coverFile);
+   
    cfg.sections={};Object.keys(defaultSiteSettings.sections).forEach(key=>cfg.sections[key]=$('show'+key[0].toUpperCase()+key.slice(1)).checked);
    cfg.images={...(siteSettings.images||{})};
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
