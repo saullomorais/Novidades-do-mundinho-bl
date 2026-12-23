@@ -910,8 +910,15 @@ function renderFrontHighlights(articles){
 }
 function initFrontHighlights(){
   const track=document.getElementById('frontHighlights');if(!track)return;
-  document.getElementById('highlightPrev')?.addEventListener('click',()=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'}));
-  document.getElementById('highlightNext')?.addEventListener('click',()=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'}));
+  const move=direction=>track.scrollBy({left:direction*track.clientWidth*.8,behavior:'smooth'});
+  document.getElementById('highlightPrev')?.addEventListener('click',()=>move(-1));
+  document.getElementById('highlightNext')?.addEventListener('click',()=>move(1));
+  let timer=null;
+  const start=()=>{if(timer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(track.scrollWidth<=track.clientWidth+4)return;if(track.scrollLeft+track.clientWidth>=track.scrollWidth-8)track.scrollTo({left:0,behavior:'smooth'});else move(1)},4500)};
+  const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+  track.addEventListener('mouseenter',stop);track.addEventListener('focusin',stop);
+  track.addEventListener('mouseleave',start);track.addEventListener('focusout',start);
+  start();
 }
 initFrontHighlights();
 async function loadNews(){
