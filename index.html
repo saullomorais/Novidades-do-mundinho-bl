@@ -305,6 +305,33 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .monthly-cover p{font-size:14px;max-width:540px;text-shadow:0 2px 10px #11163d}
 .monthly-cover-stamp{position:absolute;z-index:2;right:28px;bottom:28px;border:1px solid #ffffff75;border-radius:50%;width:86px;height:86px;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:950;letter-spacing:.1em;line-height:1.15;color:#fff;transform:rotate(12deg);background:#ffffff18}
 @media(max-width:760px){.monthly-cover{min-height:390px;padding:22px}.monthly-cover-stamp{width:62px;height:62px;font-size:8px;right:17px;bottom:17px}.monthly-cover h2{font-size:clamp(36px,10vw,52px)}.monthly-cover p{max-width:82%;font-size:12px}}
+
+/* ABERTURA EDITORIAL EM FORMATO DE REVISTA */
+.masthead{padding:24px 0 19px;text-align:left;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:3px solid var(--ink)}
+.masthead .eyebrow{font:800 9px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.brand{font:900 clamp(34px,6vw,66px)/.9 Georgia,serif;letter-spacing:-.065em;margin:8px 0 5px;text-transform:uppercase}
+.tagline{font:italic 14px Georgia,serif}
+.magazine-opening{display:block;padding:24px 0 0}
+.monthly-cover{width:100%;min-height:clamp(330px,42vw,520px);border-radius:0;padding:clamp(22px,4vw,46px)}
+.monthly-cover:after{content:"NOV. BL";position:absolute;right:25px;top:50%;transform:translateY(-50%) rotate(90deg);font:900 clamp(36px,6vw,76px) Georgia,serif;letter-spacing:.12em;color:#ffffff20;z-index:1}
+.monthly-cover-image{object-position:center 35%}
+.monthly-cover-copy{max-width:760px}
+.monthly-cover h2{max-width:720px}
+.front-highlights{padding:25px 0 35px;border-bottom:1px solid var(--line)}
+.front-highlights-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.front-highlights-head span{font-size:9px;letter-spacing:.2em;font-weight:900;color:var(--rose)}
+.front-highlights-head h2{font:900 30px Georgia,serif;margin:4px 0 0}
+.front-highlights-controls{display:flex;gap:7px}
+.front-highlights-controls button{width:38px;height:38px;border:1px solid var(--line);background:#fff;color:var(--wine);font-size:25px;cursor:pointer;border-radius:50%}
+.front-highlights-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,28%);gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:thin}
+.front-highlight-card{position:relative;min-width:0;min-height:180px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;padding:10px;background:#fff;border:1px solid var(--line);scroll-snap-align:start;color:var(--ink)}
+.front-highlight-card img{width:104px;height:145px;object-fit:cover;background:#ececff}
+.front-highlight-card-copy small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);font-weight:900}
+.front-highlight-card-copy strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 17px/1.15 Georgia,serif;margin-top:8px}
+.front-highlight-card-copy span{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:8px}
+.front-highlights-empty{padding:20px;background:#fff;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){.masthead{align-items:flex-start;flex-direction:column;gap:5px}.brand{font-size:clamp(31px,9vw,48px)}.monthly-cover{min-height:390px}.front-highlights-track{grid-auto-columns:minmax(230px,82%)}.front-highlight-card{min-height:155px}.front-highlight-card img{height:130px}}
+
 </style>
 </head>
 <body>
@@ -318,7 +345,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
   <a href="#inicio">Início</a><a href="#agenda">Agenda</a><a href="#ultimas">Últimas notícias</a><a href="#paises">BL por país</a><a href="#gravacoes">Em gravação</a><a href="#empresas">Empresas</a><a href="#tpop">T-Pop</a><a href="#creators">Creators BL Brasil</a><a href="#premios">Premiações</a>
 </nav>
 <main class="wrap" id="inicio">
-  <section class="hero">
+  <section class="hero magazine-opening">
     <article class="hero-main monthly-cover" id="monthlyCover">
       <img class="monthly-cover-image" id="monthlyCoverImage" alt="" hidden>
       <div class="monthly-cover-top"><span class="cover-month">CAPA DO MÊS</span><span class="cover-issue">✦ NOVA EDIÇÃO ✦</span></div>
@@ -329,10 +356,10 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
       </div>
       <span class="monthly-cover-stamp">MUNDINHO<br>BL</span>
     </article>
-    <div class="hero-side">
-      <article class="side-card"><span class="pill">Radar BL</span><div><h3>Do anúncio ao último episódio.</h3><p>Acompanhe novidades de séries, elencos, teasers e produções.</p></div></article>
-      <article class="side-card"><span class="pill">Som na caixa</span><div><h3>T-Pop em destaque.</h3><p>Combacks, singles, videoclipes, grupos e novidades dos artistas.</p></div></article>
-    </div>
+  </section>
+  <section class="front-highlights" aria-label="Destaques da revista">
+    <div class="front-highlights-head"><div><span>GIRO DO MUNDINHO</span><h2>Destaques</h2></div><div class="front-highlights-controls"><button type="button" id="highlightPrev" aria-label="Destaques anteriores">‹</button><button type="button" id="highlightNext" aria-label="Próximos destaques">›</button></div></div>
+    <div class="front-highlights-track" id="frontHighlights"><div class="front-highlights-empty">Carregando os destaques do mundinho…</div></div>
   </section>
   <section class="section" id="agenda">
     <div class="section-head"><h2>Agenda de Lançamentos BL</h2><p>Estreias futuras e episódios da semana, de segunda a domingo.</p></div>
@@ -869,6 +896,24 @@ async function loadFilming(){
     if(grid)grid.innerHTML='<div class="filming-empty">Não foi possível carregar as atualizações de gravação agora. Tente novamente mais tarde. ♡</div>';
   }
 }
+function renderFrontHighlights(articles){
+  const root=document.getElementById('frontHighlights');if(!root)return;
+  const items=(articles||[]).filter(a=>a&&a.title&&a.url&&/^https:\/\//i.test(a.url))
+    .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,12);
+  if(!items.length){root.innerHTML='<div class="front-highlights-empty">Os destaques aparecerão aqui assim que as notícias forem carregadas. ♡</div>';return;}
+  root.innerHTML=items.map(a=>{
+    const image=a.image&&/^https:\/\//i.test(a.image)?'<img src="'+escapeHTML(a.image)+'" alt="" loading="lazy">':'<div class="front-highlight-placeholder">✦</div>';
+    const category=[a.country,a.category].filter(Boolean).join(' · ')||'MUNDINHO BL';
+    const date=a.date?new Date(a.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):'';
+    return '<a class="front-highlight-card" href="'+escapeHTML(a.url)+'" target="_blank" rel="noopener noreferrer">'+image+'<span class="front-highlight-card-copy"><small>'+escapeHTML(category)+'</small><strong>'+escapeHTML(a.title)+'</strong><span>'+escapeHTML(date)+' · Leia a matéria ↗</span></span></a>';
+  }).join('');
+}
+function initFrontHighlights(){
+  const track=document.getElementById('frontHighlights');if(!track)return;
+  document.getElementById('highlightPrev')?.addEventListener('click',()=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'}));
+  document.getElementById('highlightNext')?.addEventListener('click',()=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'}));
+}
+initFrontHighlights();
 async function loadNews(){
   try{
     const response=await fetch('/news.json?updated='+Date.now(),{cache:'no-store'});
@@ -876,6 +921,7 @@ async function loadNews(){
     const data=await response.json();
     allNews=Array.isArray(data.articles)?data.articles:[];
     if(allNews.length) renderNews(allNews);
+    renderFrontHighlights(allNews);
     renderCreatorsNews(allNews);
     renderInterviewNews(allNews);
   }catch(error){console.warn('Não foi possível carregar as notícias automáticas:',error);}
