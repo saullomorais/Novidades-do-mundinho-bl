@@ -1508,7 +1508,7 @@ function applySiteSettings(cfg){
  }
  $('adminCoverForm').addEventListener('submit',async e=>{
   e.preventDefault();try{
-   const cfg={...siteSettings};
+   const cfg={...siteSettings};cfg.coverArchive=archiveCover(cfg,false);
    ['siteTitle','tagline','topline','coverMonth','coverType','coverName','coverTitle','coverText','coverImage'].forEach(key=>{const id='set'+key[0].toUpperCase()+key.slice(1);cfg[key]=$(id).value.trim();});
    cfg.coverFont=$('setCoverFont')?.value||'Playfair Display';
    cfg.coverTextColor=$('setCoverTextColor')?.value||'#ffffff';
