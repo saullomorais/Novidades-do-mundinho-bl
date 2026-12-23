@@ -336,7 +336,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 @media(max-width:760px){.masthead{align-items:flex-start;flex-direction:column;gap:5px}.brand{font-size:clamp(31px,9vw,48px)}.monthly-cover{min-height:390px}.front-highlights-track{grid-auto-columns:minmax(290px,88%);gap:13px}.front-highlight-card{height:370px}.front-highlight-card-copy{padding:21px 19px}.front-highlight-card-copy strong{font-size:26px}}
 
 
-.admin-highlight-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-highlight-field{margin:0;padding:14px;background:#f8f7ff;border:1px solid var(--line)}.admin-highlight-field h5{margin:0 0 10px;font:800 13px system-ui;color:var(--wine)}.admin-highlight-field .admin-grid{grid-template-columns:1fr}@media(max-width:700px){.admin-highlight-editor{grid-template-columns:1fr}}
+\n.editorial-upload-label{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px 14px;border:1px dashed #6558d9;border-radius:10px;background:#f0efff;color:#40399b;font-size:12px;font-weight:850;cursor:pointer}.editorial-upload-label:hover{background:#e7e5ff}.editorial-feature-file{display:block!important;width:100%;margin-top:8px;padding:9px!important;background:#fff!important;border:1px solid #d9daf0!important;border-radius:9px!important}\n.admin-highlight-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-highlight-field{margin:0;padding:14px;background:#f8f7ff;border:1px solid var(--line)}.admin-highlight-field h5{margin:0 0 10px;font:800 13px system-ui;color:var(--wine)}.admin-highlight-field .admin-grid{grid-template-columns:1fr}@media(max-width:700px){.admin-highlight-editor{grid-template-columns:1fr}}
 
 /* BRILHO ROXO METÁLICO NA ASSINATURA DA REVISTA */
 .brand{
@@ -1405,9 +1405,16 @@ loadTpop();
 function buildEditorialFeatureEditor(prefix,items){
  const root=document.getElementById(prefix+'FeatureEditor');if(!root)return;
  root.innerHTML=Array.from({length:3},(_,i)=>{
-  const n=i+1,x=(items||[])[i]||{};
-  return '<div class="admin-panel admin-highlight-field"><h5>Destaque '+n+'</h5><div class="admin-field"><label>Título</label><input id="set'+prefix+'Feature'+n+'Title" maxlength="120" value="'+escapeHTML(x.title||'')+'"></div><div class="admin-field"><label>Categoria</label><input id="set'+prefix+'Feature'+n+'Category" maxlength="60" value="'+escapeHTML(x.category||'')+'"></div><div class="admin-field"><label>Texto curto</label><textarea id="set'+prefix+'Feature'+n+'Text">'+escapeHTML(x.text||'')+'</textarea></div><div class="admin-field"><label>Imagem (URL) ou foto da galeria</label><input id="set'+prefix+'Feature'+n+'Image" value="'+escapeHTML(x.image||'')+'" placeholder="https://..."><input id="set'+prefix+'Feature'+n+'File" type="file" accept="image/*"></div><div class="admin-field"><label>Link ao clicar (opcional)</label><input id="set'+prefix+'Feature'+n+'Link" value="'+escapeHTML(x.link||'')+'" placeholder="https://..."></div></div>';
+  const n=i+1,x=(items||[])[i]||{},fileId='set'+prefix+'Feature'+n+'File';
+  const preview=x.image?'<img src="'+escapeHTML(x.image)+'" alt="Prévia do destaque" style="display:block;width:100%;max-width:180px;max-height:130px;object-fit:cover;border-radius:10px;margin-top:9px">':'';
+  return '<div class="admin-panel admin-highlight-field"><h5>Destaque '+n+'</h5><div class="admin-field"><label>Título</label><input id="set'+prefix+'Feature'+n+'Title" maxlength="120" value="'+escapeHTML(x.title||'')+'"></div><div class="admin-field"><label>Categoria</label><input id="set'+prefix+'Feature'+n+'Category" maxlength="60" value="'+escapeHTML(x.category||'')+'"></div><div class="admin-field"><label>Texto curto</label><textarea id="set'+prefix+'Feature'+n+'Text">'+escapeHTML(x.text||'')+'</textarea></div><div class="admin-field"><label>Imagem por link (opcional)</label><input id="set'+prefix+'Feature'+n+'Image" value="'+escapeHTML(x.image||'')+'" placeholder="Cole aqui um link https://..."><label class="editorial-upload-label" for="'+fileId+'">📷 Adicionar foto da galeria do celular/computador</label><input id="'+fileId+'" type="file" accept="image/*" class="editorial-feature-file"><small class="admin-help" id="'+fileId+'Name">'+(x.image?'Imagem atual carregada. Você pode escolher outra foto.':'Nenhuma foto escolhida ainda.')+'</small><div id="'+fileId+'Preview">'+preview+'</div></div><div class="admin-field"><label>Link ao clicar (opcional)</label><input id="set'+prefix+'Feature'+n+'Link" value="'+escapeHTML(x.link||'')+'" placeholder="https://..."></div></div>';
  }).join('');
+ root.querySelectorAll('.editorial-feature-file').forEach(input=>input.addEventListener('change',()=>{
+  const file=input.files&&input.files[0],name=document.getElementById(input.id+'Name'),preview=document.getElementById(input.id+'Preview');
+  if(!file)return;
+  if(name)name.textContent='Foto selecionada: '+file.name;
+  if(preview){const url=URL.createObjectURL(file);preview.innerHTML='<img src="'+url+'" alt="Prévia da foto escolhida" style="display:block;width:100%;max-width:180px;max-height:130px;object-fit:cover;border-radius:10px;margin-top:9px">';}
+ }));
 }
 function applySiteSettings(cfg){
   const v={...defaultSiteSettings,...(cfg||{})};v.sections={...defaultSiteSettings.sections,...(cfg?.sections||{})};v.images={...(cfg?.images||{})};
