@@ -365,9 +365,32 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 .editorial-feature-copy h4{font:700 19px/1.15 Georgia,serif;margin:7px 0}.editorial-feature-copy p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
 @media(max-width:650px){.editorial-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.editorial-feature-copy{padding:10px}.editorial-feature-copy h4{font-size:16px}}
 @media(max-width:400px){.editorial-featured-grid{grid-template-columns:1fr}}
+
+/* MENU RAPIDO FIXO NO CANTO SUPERIOR ESQUERDO */
+.quick-menu-toggle{position:fixed;z-index:10020;top:16px;left:16px;width:46px;height:46px;border:1px solid #ffffff66;border-radius:13px;background:linear-gradient(135deg,#393b82,#7254c7);box-shadow:0 5px 20px #17183230;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.quick-menu-toggle span{display:block;width:21px;height:2px;border-radius:3px;background:#fff;transition:transform .2s,opacity .2s}
+.quick-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.quick-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.quick-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.quick-menu-backdrop{position:fixed;inset:0;z-index:10010;background:#17183255}
+.quick-menu{position:fixed;z-index:10015;top:70px;left:16px;width:min(300px,calc(100vw - 32px));padding:15px;background:#fff;border:1px solid #e4e0f7;border-radius:17px;box-shadow:0 18px 55px #17183235}
+.quick-menu[hidden],.quick-menu-backdrop[hidden]{display:none}
+.quick-menu-head{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 12px;color:#393b82;font:800 17px system-ui}
+.quick-menu-head button{border:0;background:#f0efff;color:#5144aa;border-radius:9px;width:32px;height:32px;font-size:22px;cursor:pointer}
+.quick-menu>a{display:block;padding:12px 10px;border-top:1px solid #efedf8;color:#34345f;text-decoration:none;font-weight:700;font-size:14px}
+.quick-menu>a:hover{background:#f7f5ff}
+.quick-menu-admin{width:100%;margin-top:12px;padding:13px;border:0;border-radius:11px;background:linear-gradient(110deg,#5144aa,#7658ca);color:white;font-weight:850;font-size:14px;cursor:pointer}
+@media(max-width:700px){.quick-menu-toggle{top:12px;left:12px;width:43px;height:43px}.quick-menu{top:64px;left:12px}}
 </style>
 </head>
 <body>
+<button class="quick-menu-toggle" id="quickMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="quickMenu"><span></span><span></span><span></span></button>
+<div class="quick-menu-backdrop" id="quickMenuBackdrop" hidden></div>
+<aside class="quick-menu" id="quickMenu" aria-label="Menu rápido" hidden>
+ <div class="quick-menu-head"><strong>Menu</strong><button type="button" id="quickMenuClose" aria-label="Fechar menu">×</button></div>
+ <a href="#inicio">Início</a><a href="#ultimas">Últimas notícias</a><a href="#agenda">Agenda de lançamentos</a><a href="#tpop">T-Pop</a><a href="#creators">Creators Brasil</a>
+ <button type="button" class="quick-menu-admin" id="quickMenuAdmin">⚙ Área de administração</button>
+</aside>
 <div class="topline">Seu radar de notícias do universo BL e da música tailandesa ✦</div>
 <header class="masthead wrap">
   <div class="eyebrow">CULTURA POP ASIÁTICA · NOTÍCIAS · ENTRETENIMENTO</div>
@@ -1132,6 +1155,13 @@ loadTpop();
   loadManualItems();renderPhotoSearch();if(typeof window.loadManualContent==='function')window.loadManualContent().then(()=>renderPhotoSearch());loadCreatorItems();loadAwardAdmin();
  }
  function showLogin(){ $('adminLogin').hidden=false;$('adminDashboard').hidden=true; }
+ const quickMenu=$('quickMenu'),quickMenuToggle=$('quickMenuToggle'),quickMenuBackdrop=$('quickMenuBackdrop');
+ function closeQuickMenu(){quickMenu.hidden=true;quickMenuBackdrop.hidden=true;quickMenuToggle.setAttribute('aria-expanded','false');}
+ quickMenuToggle.addEventListener('click',()=>{const opening=quickMenu.hidden;quickMenu.hidden=!opening;quickMenuBackdrop.hidden=!opening;quickMenuToggle.setAttribute('aria-expanded',String(opening));});
+ $('quickMenuClose').addEventListener('click',closeQuickMenu);
+ quickMenuBackdrop.addEventListener('click',closeQuickMenu);
+ quickMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeQuickMenu));
+ $('quickMenuAdmin').addEventListener('click',()=>{closeQuickMenu();$('adminOpen').click();});
  $('adminOpen').addEventListener('click',async()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(session){try{if(await isAdmin())showDashboard(session.user);else showLogin()}catch(e){showLogin();status('adminLoginStatus','Configure a tabela administrativa no Supabase antes do primeiro acesso.')}}});
  $('adminClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
