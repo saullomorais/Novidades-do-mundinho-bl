@@ -4,6 +4,7 @@ import html
 import time
 import urllib.request
 import urllib.parse
+import urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -271,17 +272,16 @@ def translate_to_portuguese(text):
     params = urllib.parse.urlencode({
         "client": "gtx", "sl": "auto", "tl": "pt", "dt": "t", "q": text[:1800]
     })
-    request = urllib.request.Request(endpoint + "?" + params, headers=HEADERS)
-    for attempt in range(2):
+    url = endpoint + "?" + params
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=18) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+            payload = json.loads(fetch_bytes(url, timeout=18, attempts=1).decode("utf-8"))
             translated = "".join(part[0] for part in payload[0] if part and part[0])
             return translated.strip() or text
         except Exception as exc:
             print(f"Tradução temporariamente indisponível: {exc}")
-            if attempt == 0:
-                time.sleep(1.5)
+            if attempt < 2:
+                time.sleep(2 ** (attempt + 1))
     return text
 
 def load_bl_titles():
@@ -376,10 +376,31 @@ def parse_feed(xml_bytes, country, category, default_source):
         })
     return results
 
+def fetch_bytes(url, timeout=20, attempts=3):
+    """Consulta fontes com tentativas graduais para contornar falhas transitórias e limites temporários."""
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            request = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+            last_error = exc
+            retry_after = 0
+            if isinstance(exc, urllib.error.HTTPError):
+                try:
+                    retry_after = int(exc.headers.get("Retry-After", "0"))
+                except (TypeError, ValueError):
+                    retry_after = 0
+            if attempt + 1 < attempts:
+                delay = min(max(retry_after, 2 ** (attempt + 1)), 30)
+                print(f"Nova tentativa em {delay}s para {urllib.parse.urlparse(url).netloc}: {exc}")
+                time.sleep(delay)
+    raise last_error
+
+
 def fetch_url(url, country, category, source):
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=15) as response:
-        return parse_feed(response.read(), country, category, source)
+    return parse_feed(fetch_bytes(url), country, category, source)
 
 def main():
     found = {}
@@ -391,15 +412,20 @@ def main():
         except Exception as exc:
             print(f"Feed direto indisponível ({source}): {exc}")
 
-    for query, country, category in QUERIES:
+    # Divide as buscas do Google em oito grupos. Como a automação roda a cada
+    # três horas, todas as consultas são cobertas ao longo de 24 horas sem
+    # disparar dezenas de requisições em sequência em cada execução.
+    slot = int(datetime.now(timezone.utc).timestamp() // (3 * 60 * 60)) % 8
+    selected_queries = [(i, item) for i, item in enumerate(QUERIES) if i % 8 == slot]
+    print(f"Grupo de buscas {slot + 1}/8: {len(selected_queries)} consultas.")
+    for index, (query, country, category) in selected_queries:
         try:
             url = BASE.format(urllib.parse.quote(query))
             for article in fetch_url(url, country, category, "Google Notícias"):
                 found.setdefault(article["url"], article)
+            time.sleep(1.2)
         except Exception as exc:
             print(f"Busca indisponível ({query}): {exc}")
-
-    articles = sorted(found.values(), key=lambda a: a["date"], reverse=True)[:100]
 
     # Preserva os dados anteriores para que uma falha temporária da fonte
     # não apague imagens já publicadas nem traduções existentes.
@@ -413,6 +439,27 @@ def main():
         }
     except (OSError, ValueError, TypeError):
         pass
+
+    # Combina os resultados recém-encontrados com notícias anteriores recentes.
+    # Assim, cada grupo de buscas complementa o feed em vez de apagar notícias
+    # que não foram consultadas nesta execução ou cujas fontes falharam.
+    merged = dict(found)
+    now = datetime.now(timezone.utc)
+    for url, item in previous.items():
+        try:
+            published = datetime.fromisoformat(str(item.get("date", "")).replace("Z", "+00:00"))
+            if published.tzinfo is None:
+                published = published.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            published = now
+        if url not in merged and (now - published).days <= 30:
+            merged[url] = item
+    articles = sorted(merged.values(), key=lambda a: a.get("date", ""), reverse=True)[:100]
+    print(f"Notícias novas: {len(found)}; notícias recentes preservadas: {len(articles) - len(found)}.")
+
+    # Se todas as fontes falharem, não substitui o arquivo por uma lista vazia.
+    if not articles and previous:
+        articles = sorted(previous.values(), key=lambda a: a.get("date", ""), reverse=True)[:100]
 
     # Busca imagens novas, mas mantém a imagem anterior quando a fonte atual
     # não disponibiliza uma imagem. Vale também para as notícias de T-Pop.
