@@ -294,16 +294,16 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 
 /* CAPA EDITORIAL DO MÊS */
 .monthly-cover{min-height:480px;isolation:isolate;background:linear-gradient(115deg,#17265f 0%,#343eaa 48%,#764ac5 100%);padding:30px;justify-content:space-between}
-.monthly-cover:before{content:"";inset:0;right:auto;top:0;width:100%;height:100%;background:linear-gradient(90deg,#101943ed 0%,#222d77c9 48%,#25245a30 100%);transform:none;z-index:-1}
-.monthly-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.monthly-cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;font-weight:900;letter-spacing:.18em;color:#fff}
+.monthly-cover:before{content:"";inset:0;right:auto;top:0;width:100%;height:100%;background:linear-gradient(90deg,#101943ed 0%,#222d77c9 48%,#25245a30 100%);transform:none;z-index:1}
+.monthly-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.monthly-cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;font-weight:900;letter-spacing:.18em;color:#fff;position:relative;z-index:2}
 .cover-month{padding:8px 12px;border:1px solid #ffffff70;border-radius:3px;background:#ffffff18;backdrop-filter:blur(8px)}
 .cover-issue{font-size:9px;color:#e1ddff}
-.monthly-cover-copy{max-width:700px;position:relative;z-index:1}
+.monthly-cover-copy{max-width:700px;position:relative;z-index:2}
 .monthly-cover .cover-category{display:inline-block;color:#f0d9ff;background:#ffffff18;padding:8px 11px;border-left:3px solid #d8b5ff}
 .monthly-cover h2{font:900 clamp(38px,5.6vw,68px)/.94 Georgia,serif;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 5px 25px #11163d80}
 .monthly-cover p{font-size:14px;max-width:540px;text-shadow:0 2px 10px #11163d}
-.monthly-cover-stamp{position:absolute;right:28px;bottom:28px;border:1px solid #ffffff75;border-radius:50%;width:86px;height:86px;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:950;letter-spacing:.1em;line-height:1.15;color:#fff;transform:rotate(12deg);background:#ffffff18}
+.monthly-cover-stamp{position:absolute;z-index:2;right:28px;bottom:28px;border:1px solid #ffffff75;border-radius:50%;width:86px;height:86px;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:950;letter-spacing:.1em;line-height:1.15;color:#fff;transform:rotate(12deg);background:#ffffff18}
 @media(max-width:760px){.monthly-cover{min-height:390px;padding:22px}.monthly-cover-stamp{width:62px;height:62px;font-size:8px;right:17px;bottom:17px}.monthly-cover h2{font-size:clamp(36px,10vw,52px)}.monthly-cover p{max-width:82%;font-size:12px}}
 </style>
 </head>
