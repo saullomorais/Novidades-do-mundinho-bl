@@ -544,7 +544,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     <div class="tpop"><div><span class="pill">T-Pop News · Tailândia</span><h2>O som tailandês está no repeat.</h2><p>Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.</p><div class="tpop-tags"><span>♪ Comebacks</span><span>✦ Novos MVs</span><span>♡ Boy & girl groups</span><span>★ Shows e festivais</span></div></div><div class="tpop-cover-wrap"><div class="tpop-cover"><span class="tpop-cover-heart">♡</span></div><div class="tpop-cover-caption"><span class="tpop-cover-kicker">THE SOUND OF THAILAND</span><small>NEWS · MUSIC · ARTISTS</small></div></div></div>
     <div class="tpop-editorial">
       <div class="tpop-main-column">
-        <div class="tpop-section-head"><div><span class="label">Atualizações musicais</span><h3>Últimas do T-Pop</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="tpop-live">RADAR ATIVO ✦</span><button class="admin-btn secondary" id="tpopCreatePost" type="button">＋ Publicar no T-Pop</button></div></div>
+        <div class="tpop-section-head"><div><span class="label">Atualizações musicais</span><h3>Últimas do T-Pop</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="tpop-live">RADAR ATIVO ✦</span></div></div>
         <div class="tpop-news-grid" id="tpopNews"><div class="tpop-empty">Carregando novidades musicais… ♡</div></div>
       </div>
       <aside class="tpop-sidebar">
@@ -600,7 +600,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
     </form><div class="admin-status" id="adminLoginStatus"></div>
    </div>
    <div id="adminDashboard" hidden>
-    <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div>
+    <div class="admin-actions" style="justify-content:space-between;margin:0 0 15px"><span class="admin-help" id="adminWelcome">Sessão administrativa ativa</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-btn secondary" id="adminTpopCreatePost" type="button">＋ Publicar no T-Pop</button><button class="admin-btn secondary" id="adminLogout" type="button">Sair</button></div></div>
     <nav class="admin-tabs"><button class="admin-tab active" data-admin-tab="editor" type="button">Publicações</button><button class="admin-tab" data-admin-tab="photos" type="button">Notícias e fotos</button><button class="admin-tab" data-admin-tab="agenda" type="button">Agenda BLs</button><button class="admin-tab" data-admin-tab="airing" type="button">Programação semanal</button><button class="admin-tab" data-admin-tab="manage" type="button">Conteúdos</button><button class="admin-tab" data-admin-tab="creators" type="button">Creators Brasil</button><button class="admin-tab" data-admin-tab="awards" type="button">Premiação</button><button class="admin-tab" data-admin-tab="cover" type="button">Capa e destaques</button><button class="admin-tab" data-admin-tab="settings" type="button">Site inteiro</button><button class="admin-tab" data-admin-tab="images" type="button">Imagens do site</button><button class="admin-tab" data-admin-tab="interactions" type="button">Enquetes e quizzes</button></nav>
     <section id="adminTabEditor">
      <div class="admin-grid">
@@ -1175,7 +1175,7 @@ loadTpop();
  $('adminOpen').addEventListener('click',async()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(session){try{if(await isAdmin())showDashboard(session.user);else showLogin()}catch(e){showLogin();status('adminLoginStatus','Configure a tabela administrativa no Supabase antes do primeiro acesso.')}}});
  let tpopComposerPending=false;
  function prepareTpopComposer(){document.querySelector('[data-admin-tab="editor"]').click();clearEditor();$('adminContentType').value='post';$('adminCategory').value='T-Pop';$('adminCountry').value='TAILÂNDIA';$('adminContentType').dispatchEvent(new Event('change'));$('adminTitleInput').focus();}
- $('tpopCreatePost').addEventListener('click',async()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(session){try{if(await isAdmin()){showDashboard(session.user);prepareTpopComposer()}else{tpopComposerPending=true;showLogin()}}catch(e){tpopComposerPending=true;showLogin()}}else{tpopComposerPending=true;showLogin()}});
+ $('adminTpopCreatePost').addEventListener('click',()=>prepareTpopComposer());
  $('adminClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
  $('adminLoginForm').addEventListener('submit',async e=>{
