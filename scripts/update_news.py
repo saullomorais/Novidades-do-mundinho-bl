@@ -368,7 +368,14 @@ def is_relevant(title, summary, category):
     if category == "T-POP":
         return any(term in text for term in TPOP_TERMS)
     if category.startswith("ENTRETENIMENTO ASIÁTICO"):
-        return any(term in text for term in (\n            "drama", "lakorn", "actor", "actress", "celebrity", "film", "movie",\n            "cinema", "variety show", "reality show", "television", "tv show",\n            "casting", "cast", "award", "red carpet", "interview", "director",\n            "production", "behind the scenes", "box office", "series", "star",\n            "entertainment", "seiyu", "voice actor", "tencent video", "apan"\n        ))\n    if category in ("BL", "EMPRESAS", "PLATAFORMAS", "REDES SOCIAIS"):
+        return any(term in text for term in (
+            "drama", "lakorn", "actor", "actress", "celebrity", "film", "movie",
+            "cinema", "variety show", "reality show", "television", "tv show",
+            "casting", "cast", "award", "red carpet", "interview", "director",
+            "production", "behind the scenes", "box office", "series", "star",
+            "entertainment", "seiyu", "voice actor", "tencent video", "apan"
+        ))
+    if category in ("BL", "EMPRESAS", "PLATAFORMAS", "REDES SOCIAIS"):
         return any(term in text for term in BL_TERMS)
     return False
 
