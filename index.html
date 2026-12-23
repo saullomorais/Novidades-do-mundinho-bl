@@ -1464,9 +1464,14 @@ function applySiteSettings(cfg){
    cfg.tpopIntroTitle=$('setTpopIntroTitle').value.trim();cfg.tpopIntroText=$('setTpopIntroText').value.trim();
    cfg.creatorsIntroTitle=$('setCreatorsIntroTitle').value.trim();cfg.creatorsIntroText=$('setCreatorsIntroText').value.trim();
    async function readEditorialFeatures(prefix){
+    const root=document.getElementById(prefix+'FeatureEditor');
+    if(root&&!root.querySelector('[id="set'+prefix+'Feature1Image"]'))buildEditorialFeatureEditor(prefix,siteSettings[prefix+'Features']||[]);
+    const value=id=>{const el=document.getElementById(id);return el&&'value'in el?String(el.value||'').trim():'';};
+    const selectedFile=id=>{const el=document.getElementById(id);return el&&el.files?el.files[0]:null;};
     return await Promise.all(Array.from({length:3},async(_,i)=>{
-     const n=i+1;let image=$('set'+prefix+'Feature'+n+'Image').value.trim();const file=$('set'+prefix+'Feature'+n+'File').files?.[0];if(file)image=await uploadImage(file);
-     return {title:$('set'+prefix+'Feature'+n+'Title').value.trim(),category:$('set'+prefix+'Feature'+n+'Category').value.trim(),text:$('set'+prefix+'Feature'+n+'Text').value.trim(),image,link:$('set'+prefix+'Feature'+n+'Link').value.trim()};
+     const n=i+1,base='set'+prefix+'Feature'+n;
+     let image=value(base+'Image');const file=selectedFile(base+'File');if(file)image=await uploadImage(file);
+     return {title:value(base+'Title'),category:value(base+'Category'),text:value(base+'Text'),image,link:value(base+'Link')};
     })).then(items=>items.filter(x=>x.title||x.image));
    }
    cfg.tpopFeatures=await readEditorialFeatures('tpop');cfg.creatorsFeatures=await readEditorialFeatures('creators');
