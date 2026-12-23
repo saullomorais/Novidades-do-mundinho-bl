@@ -1529,6 +1529,15 @@ function applySiteSettings(cfg){
    applySiteSettings(cfg);status('adminCoverStatus','Capa da revista salva e publicada!');
   }catch(err){status('adminCoverStatus',err.message||'Não foi possível salvar.');}
  });
+ $('saveWeeklyCover').addEventListener('click',async()=>{
+  try{
+   const cfg={...siteSettings};cfg.coverArchive=archiveCover(cfg,true);
+   cfg.weeklyCoverPeriod=$('setWeeklyCoverPeriod').value.trim();cfg.weeklyCoverType=$('setWeeklyCoverType').value.trim();cfg.weeklyCoverTitle=$('setWeeklyCoverTitle').value.trim();cfg.weeklyCoverText=$('setWeeklyCoverText').value.trim();cfg.weeklyCoverImage=$('setWeeklyCoverImage').value.trim();
+   const file=$('setWeeklyCoverImageFile').files?.[0];if(file)cfg.weeklyCoverImage=await uploadImage(file);
+   await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
+   applySiteSettings(cfg);$('setWeeklyCoverImageFile').value='';status('weeklyCoverStatus','Capa semanal salva e publicada!');
+  }catch(err){status('weeklyCoverStatus',err.message||'Não foi possível salvar a capa semanal.');}
+ });
  async function saveFrontHighlights(){
   const out=$('frontHighlightsStatus');out.textContent='Salvando destaques…';
   try{
