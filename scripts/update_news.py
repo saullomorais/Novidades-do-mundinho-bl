@@ -42,6 +42,27 @@ QUERIES = [
     ('Thai singers Billkin OR PP Krit OR Jeff Satur OR Phuwin OR Fourth OR MILLI new music', "TAILÂNDIA", "T-POP"),
     ('Thai music awards chart streaming T-Pop Thailand', "TAILÂNDIA", "T-POP"),
     ('Thai T-Pop concert tour fan meeting festival 2027', "TAILÂNDIA", "T-POP"),
+    # Entretenimento asiático: dramas, celebridades, cinema, variedades e bastidores.
+    ('Asian entertainment news Thailand actors actresses dramas lakorns television variety shows', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · DRAMAS & LAKORNS"),
+    ('Thai drama lakorn casting announcements production updates television ratings', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · DRAMAS & LAKORNS"),
+    ('Thai actors actresses celebrity news interviews awards fashion events', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · CELEBRIDADES"),
+    ('Thai cinema movie news film releases directors actors box office', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · CINEMA"),
+    ('Thai variety shows reality television entertainment news hosts guests', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · VARIEDADES"),
+    ('Thai entertainment behind the scenes production studios television industry', "TAILÂNDIA", "ENTRETENIMENTO ASIÁTICO · BASTIDORES"),
+    ('Korean entertainment news K-drama casting actors actresses variety shows', "COREIA DO SUL", "ENTRETENIMENTO ASIÁTICO · DRAMAS & LAKORNS"),
+    ('Korean actors actresses celebrity news interviews awards fashion events', "COREIA DO SUL", "ENTRETENIMENTO ASIÁTICO · CELEBRIDADES"),
+    ('South Korean cinema film news movie releases actors box office', "COREIA DO SUL", "ENTRETENIMENTO ASIÁTICO · CINEMA"),
+    ('Korean variety shows reality television entertainment news', "COREIA DO SUL", "ENTRETENIMENTO ASIÁTICO · VARIEDADES"),
+    ('Korean entertainment industry production behind the scenes television studios', "COREIA DO SUL", "ENTRETENIMENTO ASIÁTICO · BASTIDORES"),
+    ('Japanese drama television actors actresses entertainment news', "JAPÃO", "ENTRETENIMENTO ASIÁTICO · DRAMAS & LAKORNS"),
+    ('Japanese actors actresses celebrity news interviews awards', "JAPÃO", "ENTRETENIMENTO ASIÁTICO · CELEBRIDADES"),
+    ('Japanese cinema film news movie releases directors actors', "JAPÃO", "ENTRETENIMENTO ASIÁTICO · CINEMA"),
+    ('Japanese variety shows television reality entertainment news', "JAPÃO", "ENTRETENIMENTO ASIÁTICO · VARIEDADES"),
+    ('Chinese drama C-drama actors actresses casting production news', "CHINA", "ENTRETENIMENTO ASIÁTICO · DRAMAS & LAKORNS"),
+    ('Chinese actors actresses celebrity news interviews awards', "CHINA", "ENTRETENIMENTO ASIÁTICO · CELEBRIDADES"),
+    ('Chinese cinema film news movie releases directors actors', "CHINA", "ENTRETENIMENTO ASIÁTICO · CINEMA"),
+    ('Chinese variety shows reality television entertainment news', "CHINA", "ENTRETENIMENTO ASIÁTICO · VARIEDADES"),
+    ('Taiwan Hong Kong Asian entertainment celebrities drama cinema news', "TAIWAN", "ENTRETENIMENTO ASIÁTICO · CELEBRIDADES"),
     ('GMMTV OR "GMM TV" OR "GMM Studios" BL', "TAILÂNDIA", "EMPRESAS"),
     ('"one31" OR "The One Enterprise" Thai BL', "TAILÂNDIA", "EMPRESAS"),
     ('Domundi OR "Mandee Work" Thai BL', "TAILÂNDIA", "EMPRESAS"),
@@ -346,7 +367,8 @@ def is_relevant(title, summary, category):
         return has_bl and has_creator
     if category == "T-POP":
         return any(term in text for term in TPOP_TERMS)
-    if category in ("BL", "EMPRESAS", "PLATAFORMAS", "REDES SOCIAIS"):
+    if category.startswith("ENTRETENIMENTO ASIÁTICO"):
+        return any(term in text for term in (\n            "drama", "lakorn", "actor", "actress", "celebrity", "film", "movie",\n            "cinema", "variety show", "reality show", "television", "tv show",\n            "casting", "cast", "award", "red carpet", "interview", "director",\n            "production", "behind the scenes", "box office", "series", "star",\n            "entertainment", "seiyu", "voice actor", "tencent video", "apan"\n        ))\n    if category in ("BL", "EMPRESAS", "PLATAFORMAS", "REDES SOCIAIS"):
         return any(term in text for term in BL_TERMS)
     return False
 
