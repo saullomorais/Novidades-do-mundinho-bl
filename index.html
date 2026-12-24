@@ -506,7 +506,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
    <article class="entertainment-article">
     <div class="entertainment-article-heading"><span id="entArticleCategory"></span><h1 id="entArticleTitle"></h1><div class="entertainment-article-signature"><strong id="entArticleAuthor"></strong><time id="entArticleDate"></time></div></div>
     <img id="entArticleImage" class="entertainment-article-image" alt="" hidden>
-    <div id="entArticleBody" class="entertainment-article-body"></div>
+    <div id="entArticleVideo" class="entertainment-article-video" hidden></div><div id="entArticleBody" class="entertainment-article-body"></div>
     <div class="entertainment-article-footer">NOV.B.L · Novidades do Mundinho BL</div>
    </article>
   </section>
@@ -615,7 +615,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminContentType">Tipo</label><select id="adminContentType"><option value="post">Post / matéria</option><option value="news">Notícia</option><option value="agenda">Item da agenda</option></select></div>
         <div class="admin-field"><label for="adminTitleInput">Título</label><input id="adminTitleInput" maxlength="220" required></div>
         <div class="admin-field"><label for="adminSummary">Texto completo da matéria</label><textarea id="adminSummary" rows="12" placeholder="Escreva aqui a crítica, análise ou matéria completa. Separe os parágrafos com uma linha em branco."></textarea><small class="admin-help">Esse texto será exibido integralmente quando o leitor abrir a matéria. Na página principal aparece apenas uma chamada.</small></div>
-        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
+        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoUrl">Vídeo da matéria (YouTube ou Vimeo)</label><input id="adminVideoUrl" type="url" placeholder="Cole o link do vídeo do YouTube ou Vimeo"><small class="admin-help">O vídeo será exibido dentro da matéria completa. Deixe em branco se não houver vídeo.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
         <div class="admin-field"><label for="adminSource">Link da fonte (opcional)</label><input id="adminSource" type="url" placeholder="https://..."></div>
         <div class="admin-field" id="adminColumnistField" hidden><label for="adminColumnist">Nome do colunista / autor da matéria</label><input id="adminColumnist" maxlength="100" placeholder="Ex.: Saullo Morais"><small class="admin-help">Esse nome aparecerá como assinatura na publicação de Entretenimento.</small></div>
         <div class="admin-grid">
@@ -929,6 +929,9 @@ function renderEntertainment(items){
   card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
  });
 }
+function entertainmentVideoEmbed(raw){
+ try{const u=new URL(raw);let id='',src='';if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){id=u.hostname==='youtu.be'?u.pathname.slice(1):(u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/\\/(?:embed|shorts)\\/([^/?]+)/)||[])[1]);if(id)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);}else if(u.hostname.endsWith('vimeo.com')){id=(u.pathname.match(/\\/(\\d+)/)||[])[1];if(id)src='https://player.vimeo.com/video/'+encodeURIComponent(id);}return src?'<iframe src="'+src+'" title="Vídeo da matéria" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'';}catch{return '';}
+}
 function openEntertainmentArticle(article){
  const view=document.getElementById('entertainmentArticleView');if(!view)return;
  const date=article.date?new Date(article.date):null;
@@ -938,6 +941,7 @@ function openEntertainmentArticle(article){
  document.getElementById('entArticleAuthor').textContent=article.author?'Por '+article.author:'Novidades do Mundinho BL';
  document.getElementById('entArticleDate').textContent=dateText;
  const img=document.getElementById('entArticleImage');if(article.image&&/^https?:\/\//i.test(article.image)){img.src=article.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+ const video=document.getElementById('entArticleVideo');video.innerHTML=entertainmentVideoEmbed(article.video||'');video.hidden=!video.innerHTML;
  const body=document.getElementById('entArticleBody');
  body.innerHTML=String(article.summary||'') .split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+escapeHTML(p).replace(/\n/g,'<br>')+'</p>').join('');
  view.hidden=false;document.body.classList.add('ent-article-open');
@@ -1431,7 +1435,7 @@ loadTpop();
  let editorGallery=[];
  function renderEditorGallery(){const root=$('adminGalleryPreview');if(!root)return;root.innerHTML=editorGallery.map((url,i)=>'<span style="display:inline-flex;flex-direction:column;gap:4px"><img src="'+escape(url)+'" alt="Foto '+(i+1)+'"><button type="button" data-gallery-remove="'+i+'">Remover</button></span>').join('');root.querySelectorAll('[data-gallery-remove]').forEach(b=>b.addEventListener('click',()=>{editorGallery.splice(Number(b.dataset.galleryRemove),1);renderEditorGallery()}));}
  function clearEditor(){
-  $('adminContentForm').reset();$('adminContentId').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
+  $('adminContentForm').reset();$('adminContentId').value='';$('adminVideoUrl').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
  }
  function updateColumnistField(){const editorial=$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO';$('adminColumnistField').hidden=!editorial;const countryLabel=document.querySelector('label[for="adminCountry"]');if(countryLabel)countryLabel.textContent=editorial?'Tipo de matéria':'País';$('adminCountry').placeholder=editorial?'Crítica, Opinião, Análise, Especial...':'TAILÂNDIA';}
  $('adminCategory').addEventListener('input',updateColumnistField);
@@ -1457,7 +1461,7 @@ loadTpop();
   let savedId=id;
   if(id){await api('site_content?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
   else{row.created_by=session.user.id;const created=await api('site_content',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});savedId=created?.[0]?.id;if(!savedId)throw new Error('Publicação salva, mas não consegui recuperar o identificador para vincular as fotos.')}
-  {const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
+  {const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()},postVideos:{...(siteSettings.postVideos||{}),[savedId]:$('adminVideoUrl').value.trim()}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
   status('adminEditorStatus',publish?'Publicado!':'Rascunho salvo.');clearEditor();await loadManualItems();await publishManualContent();
  }
  $('adminContentForm').addEventListener('submit',async e=>{e.preventDefault();try{status('adminEditorStatus','Publicando…');await saveContent(true)}catch(err){status('adminEditorStatus',err.message)}});
@@ -1472,12 +1476,12 @@ loadTpop();
  }
  function editItem(id){
   const x=manualItems.find(v=>v.id===id);if(!x)return;
-  $('adminContentId').value=x.id;editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
+  $('adminContentId').value=x.id;$('adminVideoUrl').value=(siteSettings.postVideos||{})[x.id]||'';editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
  }
  async function deleteItem(id){if(!confirm('Excluir esta publicação?'))return;try{await api('site_content?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await loadManualItems();await publishManualContent()}catch(e){status('adminManageStatus',e.message)}}
  async function publishManualContent(){
   const published=manualItems.filter(x=>x.status==='published');
-  const mapRow=x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',gallery:(siteSettings.postGalleries||{})[x.id]||[],url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',author:x.creator_handle||'',source:'Novidades do Mundinho BL',manual:true});
+  const mapRow=x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',video:(siteSettings.postVideos||{})[x.id]||'',gallery:(siteSettings.postGalleries||{})[x.id]||[],url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',author:x.creator_handle||'',source:'Novidades do Mundinho BL',manual:true});
   const mapped=published.filter(x=>(x.type==='post'||x.type==='news')&&x.category!=='ENTRETENIMENTO ASIÁTICO').map(mapRow);
   const entertainment=published.filter(x=>(x.type==='post'||x.type==='news')&&x.category==='ENTRETENIMENTO ASIÁTICO').map(mapRow);
   if(allNews){const base=allNews.filter(x=>!x.manual);allNews=[...mapped,...base];if(typeof renderNews==='function')renderNews(allNews);if(typeof renderTpopNews==='function')renderTpopNews(allNews);if(typeof renderEntertainment==='function')renderEntertainment(entertainment.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)))}
@@ -1498,7 +1502,7 @@ loadTpop();
    if(settingsRows?.[0]?.settings)applySiteSettings(settingsRows[0].settings);const agendaOverrides=siteSettings.agendaOverrides||{};
    const map=new Map(overrides.map(x=>[x.source_url,x]));
    const automaticGalleries=siteSettings.automaticPostGalleries||{};const automaticNews=allNews.filter(x=>!x.manual).map(x=>{const o=map.get(x.url);return {...x,...(o?.image_url?{image:o.image_url}:{}),...(o?.title?{title:o.title}:{}),...(o?.summary?{summary:o.summary}:{}),...(o?.hidden?{hidden:true}:{}),gallery:automaticGalleries[x.url]||x.gallery||[]}}).filter(x=>!x.hidden);
-   const mapManual=x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',gallery:(siteSettings.postGalleries||{})[x.id]||[],url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',author:x.creator_handle||'',source:x.creator_handle||'Novidades do Mundinho BL',manual:true});
+   const mapManual=x=>({id:x.id,title:x.title,summary:x.summary||'',image:x.image_url||'',video:(siteSettings.postVideos||{})[x.id]||'',gallery:(siteSettings.postGalleries||{})[x.id]||[],url:x.source_url||'#',date:x.published_at||x.created_at,country:x.country||'MUNDINHO BL',category:x.category||'BL',author:x.creator_handle||'',source:x.creator_handle||'Novidades do Mundinho BL',manual:true});
    const entertainmentRows=rows.filter(x=>(x.type==='post'||x.type==='news')&&x.category==='ENTRETENIMENTO ASIÁTICO');
    const mapped=rows.filter(x=>(x.type==='post'||x.type==='news')&&x.category!=='ENTRETENIMENTO ASIÁTICO').map(mapManual);
    allNews=dedupeNews([...mapped,...automaticNews]);
