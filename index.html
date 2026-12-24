@@ -930,7 +930,7 @@ function renderEntertainment(items){
  });
 }
 function entertainmentVideoEmbed(raw){
- try{const u=new URL(raw);let id='',src='';if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){id=u.hostname==='youtu.be'?u.pathname.slice(1):(u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/\\/(?:embed|shorts)\\/([^/?]+)/)||[])[1]);if(id)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);}else if(u.hostname.endsWith('vimeo.com')){id=(u.pathname.match(/\\/(\\d+)/)||[])[1];if(id)src='https://player.vimeo.com/video/'+encodeURIComponent(id);}return src?'<iframe src="'+src+'" title="Vídeo da matéria" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'';}catch{return '';}
+ try{const u=new URL(raw);let id='',src='';if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){id=u.hostname==='youtu.be'?u.pathname.slice(1):(u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]);if(id)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);}else if(u.hostname.endsWith('vimeo.com')){id=(u.pathname.match(/\/(\d+)/)||[])[1];if(id)src='https://player.vimeo.com/video/'+encodeURIComponent(id);}return src?'<iframe src="'+src+'" title="Vídeo da matéria" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'';}catch{return '';}
 }
 function openEntertainmentArticle(article){
  const view=document.getElementById('entertainmentArticleView');if(!view)return;
