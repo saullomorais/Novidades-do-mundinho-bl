@@ -615,7 +615,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminContentType">Tipo</label><select id="adminContentType"><option value="post">Post / matéria</option><option value="news">Notícia</option><option value="agenda">Item da agenda</option></select></div>
         <div class="admin-field"><label for="adminTitleInput">Título</label><input id="adminTitleInput" maxlength="220" required></div>
         <div class="admin-field"><label for="adminSummary">Texto completo da matéria</label><textarea id="adminSummary" rows="12" placeholder="Escreva aqui a crítica, análise ou matéria completa. Separe os parágrafos com uma linha em branco."></textarea><small class="admin-help">Esse texto será exibido integralmente quando o leitor abrir a matéria. Na página principal aparece apenas uma chamada.</small></div>
-        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoFile">Enviar vídeo do dispositivo</label><input id="adminVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="admin-help">Envie um arquivo MP4, WebM ou MOV. O vídeo será armazenado no site e reproduzido na própria matéria (limite de 50 MB por arquivo).</small><label for="adminVideoUrl">Ou usar link do YouTube/Vimeo</label><input id="adminVideoUrl" type="url" placeholder="https://..."><small class="admin-help">Se enviar um arquivo, ele terá prioridade sobre o link.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
+        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoFile">Enviar vídeo do dispositivo</label><input id="adminVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="admin-help">Envie um arquivo MP4, WebM ou MOV de até 500 MB. O envio é feito em partes e pode continuar após uma queda de conexão.</small><label for="adminVideoUrl">Ou usar link do YouTube/Vimeo</label><input id="adminVideoUrl" type="url" placeholder="https://..."><small class="admin-help">Se enviar um arquivo, ele terá prioridade sobre o link.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
         <div class="admin-field"><label for="adminSource">Link da fonte (opcional)</label><input id="adminSource" type="url" placeholder="https://..."></div>
         <div class="admin-field" id="adminColumnistField" hidden><label for="adminColumnist">Nome do colunista / autor da matéria</label><input id="adminColumnist" maxlength="100" placeholder="Ex.: Saullo Morais"><small class="admin-help">Esse nome aparecerá como assinatura na publicação de Entretenimento.</small></div>
         <div class="admin-grid">
@@ -1227,6 +1227,7 @@ loadTpop();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
@@ -1454,11 +1455,35 @@ loadTpop();
  async function uploadVideo(file){
   if(!file)return '';
   if(!file.type.startsWith('video/'))throw new Error('Escolha um arquivo de vídeo.');
-  if(file.size>50*1024*1024)throw new Error('O vídeo precisa ter menos de 50 MB. Comprima o arquivo ou use um link.');
+  const maxVideoSize=500*1024*1024;
+  if(file.size>maxVideoSize)throw new Error('O vídeo ultrapassa o limite de 500 MB.');
+  if(!window.tus||!window.tus.Upload)throw new Error('O sistema de envio de vídeos não carregou. Atualize a página e tente novamente.');
+  const {data,error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  const accessToken=data?.session?.access_token;
+  if(!accessToken)throw new Error('Sua sessão expirou. Entre novamente no painel.');
   const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
   const path=session.user.id+'/videos/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
-  const {error}=await client.storage.from('site-media').upload(path,file,{upsert:false,contentType:file.type});
-  if(error)throw error;
+  const projectId='lhqgcpahgonxpaabhpjy';
+  const endpoint='https://'+projectId+'.storage.supabase.co/storage/v1/upload/resumable';
+  status('adminEditorStatus','Preparando envio do vídeo…');
+  await new Promise((resolve,reject)=>{
+   const upload=new window.tus.Upload(file,{
+    endpoint,
+    retryDelays:[0,1000,3000,5000,10000,20000],
+    headers:{authorization:'Bearer '+accessToken,apikey:key},
+    metadata:{bucketName:'site-media',objectName:path,contentType:file.type,cacheControl:'3600'},
+    chunkSize:6*1024*1024,
+    onError:error=>reject(new Error('Falha no envio do vídeo: '+error.message)),
+    onProgress:(uploaded,total)=>status('adminEditorStatus','Enviando vídeo: '+Math.round(uploaded/total*100)+'%'),
+    onSuccess:()=>resolve()
+   });
+   upload.findPreviousUploads().then(previous=>{
+    if(previous.length)upload.resumeFromPreviousUpload(previous[0]);
+    upload.start();
+   }).catch(reject);
+  });
+  status('adminEditorStatus','Vídeo enviado! Salvando a matéria…');
   return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
  }
  async function saveContent(publish){
