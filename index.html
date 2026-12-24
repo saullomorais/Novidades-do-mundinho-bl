@@ -615,7 +615,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminContentType">Tipo</label><select id="adminContentType"><option value="post">Post / matéria</option><option value="news">Notícia</option><option value="agenda">Item da agenda</option></select></div>
         <div class="admin-field"><label for="adminTitleInput">Título</label><input id="adminTitleInput" maxlength="220" required></div>
         <div class="admin-field"><label for="adminSummary">Texto completo da matéria</label><textarea id="adminSummary" rows="12" placeholder="Escreva aqui a crítica, análise ou matéria completa. Separe os parágrafos com uma linha em branco."></textarea><small class="admin-help">Esse texto será exibido integralmente quando o leitor abrir a matéria. Na página principal aparece apenas uma chamada.</small></div>
-        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoUrl">Vídeo da matéria (YouTube ou Vimeo)</label><input id="adminVideoUrl" type="url" placeholder="Cole o link do vídeo do YouTube ou Vimeo"><small class="admin-help">O vídeo será exibido dentro da matéria completa. Deixe em branco se não houver vídeo.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
+        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoFile">Enviar vídeo do dispositivo</label><input id="adminVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="admin-help">Envie um arquivo MP4, WebM ou MOV. O vídeo será armazenado no site e reproduzido na própria matéria (limite de 50 MB por arquivo).</small><label for="adminVideoUrl">Ou usar link do YouTube/Vimeo</label><input id="adminVideoUrl" type="url" placeholder="https://..."><small class="admin-help">Se enviar um arquivo, ele terá prioridade sobre o link.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
         <div class="admin-field"><label for="adminSource">Link da fonte (opcional)</label><input id="adminSource" type="url" placeholder="https://..."></div>
         <div class="admin-field" id="adminColumnistField" hidden><label for="adminColumnist">Nome do colunista / autor da matéria</label><input id="adminColumnist" maxlength="100" placeholder="Ex.: Saullo Morais"><small class="admin-help">Esse nome aparecerá como assinatura na publicação de Entretenimento.</small></div>
         <div class="admin-grid">
@@ -930,7 +930,7 @@ function renderEntertainment(items){
  });
 }
 function entertainmentVideoEmbed(raw){
- try{const u=new URL(raw);let id='',src='';if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){id=u.hostname==='youtu.be'?u.pathname.slice(1):(u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]);if(id)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);}else if(u.hostname.endsWith('vimeo.com')){id=(u.pathname.match(/\/(\d+)/)||[])[1];if(id)src='https://player.vimeo.com/video/'+encodeURIComponent(id);}return src?'<iframe src="'+src+'" title="Vídeo da matéria" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'';}catch{return '';}
+ try{const u=new URL(raw);if(/\.(mp4|webm|ogg|mov)(?:$|\?)/i.test(u.pathname+u.search)){const type=/\.webm/i.test(u.pathname)?'video/webm':/\.ogg/i.test(u.pathname)?'video/ogg':/\.mov/i.test(u.pathname)?'video/quicktime':'video/mp4';return '<video controls playsinline preload="metadata"><source src="'+escapeHTML(raw)+'" type="'+type+'">Seu navegador não conseguiu reproduzir este vídeo.</video>';}let id='',src='';if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){id=u.hostname==='youtu.be'?u.pathname.slice(1):(u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]);if(id)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);}else if(u.hostname.endsWith('vimeo.com')){id=(u.pathname.match(/\/(\d+)/)||[])[1];if(id)src='https://player.vimeo.com/video/'+encodeURIComponent(id);}return src?'<iframe src="'+src+'" title="Vídeo da matéria" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'';}catch{return '';}
 }
 function openEntertainmentArticle(article){
  const view=document.getElementById('entertainmentArticleView');if(!view)return;
@@ -1435,7 +1435,7 @@ loadTpop();
  let editorGallery=[];
  function renderEditorGallery(){const root=$('adminGalleryPreview');if(!root)return;root.innerHTML=editorGallery.map((url,i)=>'<span style="display:inline-flex;flex-direction:column;gap:4px"><img src="'+escape(url)+'" alt="Foto '+(i+1)+'"><button type="button" data-gallery-remove="'+i+'">Remover</button></span>').join('');root.querySelectorAll('[data-gallery-remove]').forEach(b=>b.addEventListener('click',()=>{editorGallery.splice(Number(b.dataset.galleryRemove),1);renderEditorGallery()}));}
  function clearEditor(){
-  $('adminContentForm').reset();$('adminContentId').value='';$('adminVideoUrl').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
+  $('adminContentForm').reset();$('adminContentId').value='';$('adminVideoUrl').value='';$('adminVideoFile').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
  }
  function updateColumnistField(){const editorial=$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO';$('adminColumnistField').hidden=!editorial;const countryLabel=document.querySelector('label[for="adminCountry"]');if(countryLabel)countryLabel.textContent=editorial?'Tipo de matéria':'País';$('adminCountry').placeholder=editorial?'Crítica, Opinião, Análise, Especial...':'TAILÂNDIA';}
  $('adminCategory').addEventListener('input',updateColumnistField);
@@ -1451,17 +1451,28 @@ loadTpop();
   if(error)throw error;
   return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
  }
+ async function uploadVideo(file){
+  if(!file)return '';
+  if(!file.type.startsWith('video/'))throw new Error('Escolha um arquivo de vídeo.');
+  if(file.size>50*1024*1024)throw new Error('O vídeo precisa ter menos de 50 MB. Comprima o arquivo ou use um link.');
+  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
+  const path=session.user.id+'/videos/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error}=await client.storage.from('site-media').upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+ }
  async function saveContent(publish){
   const id=$('adminContentId').value,type=$('adminContentType').value;
   let image=$('adminImageUrl').value.trim();
   const file=$('adminImageFile').files[0];if(file)image=await uploadImage(file);
+  let video=$('adminVideoUrl').value.trim();const videoFile=$('adminVideoFile').files[0];if(videoFile)video=await uploadVideo(videoFile);
   for(const photo of Array.from($('adminGalleryFiles').files||[]))editorGallery.push(await uploadImage(photo));
   const row={type,title:$('adminTitleInput').value.trim(),published_at:publish?new Date().toISOString():null,summary:$('adminSummary').value.trim(),image_url:image,source_url:$('adminSource').value.trim()||null,country:$('adminCountry').value.trim()||null,category:$('adminCategory').value.trim()||null,release_date:$('adminDate').value||null,platform:$('adminPlatform').value.trim()||null,creator_handle:$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO'?($('adminColumnist').value.trim()||null):null,status:publish?'published':'draft',updated_at:new Date().toISOString()};
   if(!row.title)throw new Error('Informe um título.');
   let savedId=id;
   if(id){await api('site_content?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}
   else{row.created_by=session.user.id;const created=await api('site_content',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});savedId=created?.[0]?.id;if(!savedId)throw new Error('Publicação salva, mas não consegui recuperar o identificador para vincular as fotos.')}
-  {const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()},postVideos:{...(siteSettings.postVideos||{}),[savedId]:$('adminVideoUrl').value.trim()}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
+  {const cfg={...siteSettings,postGalleries:{...(siteSettings.postGalleries||{}),[savedId]:editorGallery.slice()},postVideos:{...(siteSettings.postVideos||{}),[savedId]:video}};await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});applySiteSettings(cfg)}
   status('adminEditorStatus',publish?'Publicado!':'Rascunho salvo.');clearEditor();await loadManualItems();await publishManualContent();
  }
  $('adminContentForm').addEventListener('submit',async e=>{e.preventDefault();try{status('adminEditorStatus','Publicando…');await saveContent(true)}catch(err){status('adminEditorStatus',err.message)}});
@@ -1476,7 +1487,7 @@ loadTpop();
  }
  function editItem(id){
   const x=manualItems.find(v=>v.id===id);if(!x)return;
-  $('adminContentId').value=x.id;$('adminVideoUrl').value=(siteSettings.postVideos||{})[x.id]||'';editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
+  $('adminContentId').value=x.id;$('adminVideoUrl').value=(siteSettings.postVideos||{})[x.id]||'';$('adminVideoFile').value='';editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
  }
  async function deleteItem(id){if(!confirm('Excluir esta publicação?'))return;try{await api('site_content?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await loadManualItems();await publishManualContent()}catch(e){status('adminManageStatus',e.message)}}
  async function publishManualContent(){
