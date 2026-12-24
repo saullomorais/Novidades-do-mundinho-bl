@@ -163,7 +163,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 }
 
 
-/* EDITORIA T-POP */
+.tpop-music-picks{margin-top:30px;padding:25px;background:linear-gradient(135deg,#171d50,#30266c 58%,#49317c);border-radius:18px;color:#fff}.tpop-music-heading>span{font-size:10px;letter-spacing:.18em;font-weight:900;color:#c9c5ff}.tpop-music-heading h3{font:850 clamp(25px,4vw,34px)/1.05 Inter,system-ui,sans-serif;margin:9px 0 5px}.tpop-music-heading p{color:#d5d2f2;font-size:13px;margin:0}.tpop-music-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.tpop-track-card{background:#fff;color:#24234b;border-radius:14px;padding:17px;min-width:0}.tpop-track-recommendation{background:#f0edff}.tpop-track-label{font-size:9px;font-weight:950;letter-spacing:.15em;color:#6652ba}.tpop-track-content{display:flex;align-items:center;gap:14px;margin-top:13px}.tpop-track-content img{width:104px;height:104px;object-fit:cover;border-radius:9px;flex:none}.tpop-track-content img[hidden],.tpop-track-content a[hidden]{display:none}.tpop-track-content h4{font:850 19px/1.15 Inter,system-ui,sans-serif;margin:0 0 6px}.tpop-track-content p{font-size:12px;color:#777;margin:0 0 14px}.tpop-track-content a{display:inline-block;background:#1db954;color:#092b16;padding:9px 12px;border-radius:999px;text-decoration:none;font-size:10px;font-weight:950;letter-spacing:.04em}@media(max-width:650px){.tpop-music-picks{padding:18px}.tpop-music-grid{grid-template-columns:1fr}.tpop-track-content img{width:90px;height:90px}}/* EDITORIA T-POP */
 .tpop{grid-template-columns:1.15fr .85fr;gap:28px;padding:34px}
 .tpop-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tpop-tags span{padding:8px 11px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;font-size:11px;font-weight:750}
@@ -552,6 +552,13 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="tpop-note">A editoria acompanha lançamentos, anúncios oficiais, turnês, premiações e novidades dos artistas. Datas e informações podem mudar, então confira a fonte original.</div>
       </aside>
     </div>
+    <section class="tpop-music-picks" aria-label="Música do dia e indicação musical">
+     <div class="tpop-music-heading"><span>♫ PLAYLIST DO MUNDINHO</span><h3>Para dar play hoje</h3><p>Uma descoberta tailandesa para entrar no seu repeat.</p></div>
+     <div class="tpop-music-grid">
+      <article class="tpop-track-card"><span class="tpop-track-label">MÚSICA DO DIA</span><div class="tpop-track-content"><img id="tpopDailyImage" alt="" hidden><div><h4 id="tpopDailyTitle">A música de hoje</h4><p id="tpopDailyArtist"></p><a id="tpopDailyLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
+      <article class="tpop-track-card tpop-track-recommendation"><span class="tpop-track-label">INDICAÇÃO MUSICAL</span><div class="tpop-track-content"><img id="tpopRecommendImage" alt="" hidden><div><h4 id="tpopRecommendTitle">Uma indicação para conhecer</h4><p id="tpopRecommendArtist"></p><a id="tpopRecommendLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
+     </div>
+    </section>
   </section>
 
   <section class="section" id="premios">
@@ -725,6 +732,12 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         </div>
         <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopIntro">Salvar apresentação do T-Pop</button></div>
         <div class="admin-status" id="tpopIntroStatus" role="status"></div>
+       <div class="admin-panel"><h4>♫ Música do dia e indicação musical</h4><p class="admin-help">Cadastre duas faixas, envie as capas e cole os links diretos do Spotify.</p>
+        <h5>Música do dia</h5><div class="admin-grid">
+         <div class="admin-field"><label for="setTpopDailyTitle">Nome da música</label><input id="setTpopDailyTitle" maxlength="140"></div><div class="admin-field"><label for="setTpopDailyArtist">Artista</label><input id="setTpopDailyArtist" maxlength="120"></div><div class="admin-field"><label for="setTpopDailyLink">Link do Spotify</label><input id="setTpopDailyLink" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopDailyImageFile">Capa</label><input id="setTpopDailyImageFile" type="file" accept="image/*"><small id="setTpopDailyImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopDailyImagePreview"></div></div>
+        </div><h5>Indicação musical</h5><div class="admin-grid">
+         <div class="admin-field"><label for="setTpopRecommendTitle">Nome da música</label><input id="setTpopRecommendTitle" maxlength="140"></div><div class="admin-field"><label for="setTpopRecommendArtist">Artista</label><input id="setTpopRecommendArtist" maxlength="120"></div><div class="admin-field"><label for="setTpopRecommendLink">Link do Spotify</label><input id="setTpopRecommendLink" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopRecommendImageFile">Capa</label><input id="setTpopRecommendImageFile" type="file" accept="image/*"><small id="setTpopRecommendImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopRecommendImagePreview"></div></div>
+        </div><div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopMusic">Salvar indicações musicais</button></div><div class="admin-status" id="tpopMusicStatus" role="status"></div></div>
        </div>
        <div class="admin-panel"><h4>🇧🇷 Capas rotativas do Creators Brasil</h4><p class="admin-help">Edite cada capa separadamente. As imagens podem ser escolhidas diretamente da galeria. A vitrine alterna automaticamente e também possui setas.</p>
         <div class="creators-admin-cover"><h5>♡ Capa 1 · Destaque do mês ou da semana</h5><div class="admin-grid">
@@ -1502,6 +1515,7 @@ loadTpop();
   brandShine:true,brandShineSpeed:'2.6',coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',weeklyCoverPeriod:'CAPA DA SEMANA',weeklyCoverType:'DESTAQUE DA SEMANA',weeklyCoverTitle:'O que movimentou o mundinho BL nesta semana.',weeklyCoverText:'Uma seleção especial com os assuntos que marcaram os últimos dias.',weeklyCoverImage:'',weeklyCoverTextColor:'#ffffff',coverArchive:[],frontHighlights:[],
   colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
   filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
+  tpopDailyMusic:{title:'',artist:'',link:'',image:''},tpopRecommendedMusic:{title:'',artist:'',link:'',image:''},
   awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
   footerText:'Um portal feito por fãs, para quem acompanha cada novidade.',
   creatorsCovers:[{period:'DESTAQUE DO MÊS',category:'CREATOR EM DESTAQUE',title:'Creators BL Brasil',text:'As vozes que movimentam o nosso mundinho.',image:'',link:''},{period:'CAPA ESPECIAL',category:'ESCOLHA DA REDAÇÃO',title:'Uma história para contar',text:'Uma vitrine livre para o próximo destaque.',image:'',link:''}],
@@ -1566,6 +1580,7 @@ function applySiteSettings(cfg){
   const tpopTitle=document.querySelector('#tpop .tpop h2');if(tpopTitle&&v.tpopIntroTitle)tpopTitle.textContent=v.tpopIntroTitle;
   const tpopText=document.querySelector('#tpop .tpop p');if(tpopText&&v.tpopIntroText)tpopText.textContent=v.tpopIntroText;
   const tpopCover=document.querySelector('#tpop .tpop-cover');if(tpopCover){const image=v.tpopIntroImage||'';tpopCover.style.backgroundImage=image?'linear-gradient(135deg,#10153b66,#36206c55),url("'+image.replace(/"/g,'%22')+'")':'radial-gradient(circle at 85% 18%,#b5aaff88 0 9%,transparent 10%),linear-gradient(145deg,#7187ed,#6745c5 58%,#a36be2)';tpopCover.style.backgroundSize=image?'cover':'auto';tpopCover.style.backgroundPosition='center';}
+  renderTpopMusic(v.tpopDailyMusic||{},v.tpopRecommendedMusic||{});
   renderCreatorsCovers(v.creatorsCovers||defaultSiteSettings.creatorsCovers);
   const sectionIds={interviews:'paises',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
@@ -1583,6 +1598,7 @@ function applySiteSettings(cfg){
    $('setCoverTextColor').value=siteSettings.coverTextColor||'#ffffff';$('setWeeklyCoverPeriod').value=siteSettings.weeklyCoverPeriod||'CAPA DA SEMANA';$('setWeeklyCoverType').value=siteSettings.weeklyCoverType||'DESTAQUE DA SEMANA';$('setWeeklyCoverTitle').value=siteSettings.weeklyCoverTitle||'';$('setWeeklyCoverText').value=siteSettings.weeklyCoverText||'';$('setWeeklyCoverImage').value=siteSettings.weeklyCoverImage||'';$('setWeeklyCoverTextColor').value=siteSettings.weeklyCoverTextColor||'#ffffff';
    $('setTpopIntroTitle').value=siteSettings.tpopIntroTitle||'O som tailandês está no repeat.';
    $('setTpopIntroText').value=siteSettings.tpopIntroText||'Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.';
+   [['Daily',siteSettings.tpopDailyMusic||{}],['Recommend',siteSettings.tpopRecommendedMusic||{}]].forEach(([p,x])=>{['Title','Artist','Link'].forEach(f=>{$('setTpop'+p+f).value=x[f.toLowerCase()]||'';});$('setTpop'+p+'ImageName').textContent=x.image?'Imagem já cadastrada. Escolha outra para substituir.':'Nenhuma imagem selecionada.';});
    const cc=Array.isArray(siteSettings.creatorsCovers)?siteSettings.creatorsCovers:defaultSiteSettings.creatorsCovers;
    cc.forEach((item,i)=>{const n=i+1;$('setCreatorsCover'+n+'Period').value=item.period||'';$('setCreatorsCover'+n+'Category').value=item.category||'';$('setCreatorsCover'+n+'Title').value=item.title||'';$('setCreatorsCover'+n+'Text').value=item.text||'';$('setCreatorsCover'+n+'Link').value=item.link||'';$('setCreatorsCover'+n+'ImageName').textContent=item.image?'Imagem atual salva. Escolha outra para substituir.':'Escolha uma foto da galeria (máx. 50 MB).';$('setCreatorsCover'+n+'ImagePreview').innerHTML=item.image?'<img src="'+escape(item.image)+'" alt="Prévia da capa '+n+'" style="display:block;width:100%;max-width:240px;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px">':'';});
    $('setTpopIntroImageName').textContent=siteSettings.tpopIntroImage?'Imagem atual salva. Escolha outra para substituir.':'Escolha uma foto da galeria do celular ou computador (máx. 50 MB).';
@@ -1661,6 +1677,11 @@ async function saveEditorialSection(prefix,statusId){
    statusEl.textContent=prefix==='tpop'?'Destaques do T-Pop salvos e publicados!':'Destaques do Creators Brasil salvos e publicados!';
   }catch(err){statusEl.textContent=err.message||'Não foi possível salvar esta editoria.';}
  }
+ function renderTpopMusic(daily,recommended){
+  [['Daily',daily],['Recommend',recommended]].forEach(([p,x])=>{const title=$('tpop'+p+'Title'),artist=$('tpop'+p+'Artist'),link=$('tpop'+p+'Link'),img=$('tpop'+p+'Image');title.textContent=x.title||'Uma descoberta para hoje';artist.textContent=x.artist||'Artista a descobrir';const valid=/^https:\/\/open\.spotify\.com\/(track|album|playlist)\//i.test(x.link||'');link.href=valid?x.link:'https://open.spotify.com/';link.hidden=!valid;if(x.image){img.src=x.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true;}});
+ }
+ ['Daily','Recommend'].forEach(p=>{$('setTpop'+p+'ImageFile').addEventListener('change',()=>{const input=$('setTpop'+p+'ImageFile'),file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>50*1024*1024){status('tpopMusicStatus','Escolha uma imagem válida de até 50 MB.');input.value='';return;}$('setTpop'+p+'ImageName').textContent='Foto selecionada: '+file.name;$('setTpop'+p+'ImagePreview').innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="Prévia da capa" style="width:110px;height:110px;object-fit:cover;border-radius:9px;margin-top:8px">';});});
+ $('saveTpopMusic').addEventListener('click',async()=>{const out=$('tpopMusicStatus');out.textContent='Salvando músicas…';try{const cfg={...siteSettings};for(const [p,k] of [['Daily','tpopDailyMusic'],['Recommend','tpopRecommendedMusic']]){const prev=cfg[k]||{},file=$('setTpop'+p+'ImageFile').files?.[0],link=$('setTpop'+p+'Link').value.trim();if(link&&!/^https:\/\/open\.spotify\.com\/(track|album|playlist)\//i.test(link))throw new Error('Use um link de faixa, álbum ou playlist do Spotify.');cfg[k]={title:$('setTpop'+p+'Title').value.trim(),artist:$('setTpop'+p+'Artist').value.trim(),link,image:file?await uploadImage(file):(prev.image||'')};}await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});siteSettings=cfg;renderTpopMusic(cfg.tpopDailyMusic,cfg.tpopRecommendedMusic);['Daily','Recommend'].forEach(p=>{$('setTpop'+p+'ImageFile').value='';$('setTpop'+p+'ImageName').textContent='Imagem salva.';$('setTpop'+p+'ImagePreview').innerHTML='';});out.textContent='Música do dia e indicação musical salvas!';}catch(err){out.textContent=err.message||'Não foi possível salvar as músicas.';}});
  const tpopIntroFile=$('setTpopIntroImageFile');
  tpopIntroFile.addEventListener('change',()=>{
   const file=tpopIntroFile.files?.[0];if(!file)return;
