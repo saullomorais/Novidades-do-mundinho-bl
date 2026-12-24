@@ -896,9 +896,9 @@ function renderEntertainment(items){
  root.innerHTML=articles.map(article=>{
   const date=article.date?new Date(article.date):null;
   const dateText=date&&!isNaN(date)?date.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'';
-  const image=article.image&&/^https?:\\/\\//i.test(article.image)?'<div class="entertainment-post-image"><img src="'+escapeHTML(article.image)+'" alt="'+escapeHTML(article.title)+'" loading="lazy"></div>':'<div class="entertainment-post-image entertainment-no-image">NOV.B.L · ENTRETENIMENTO</div>';
-  const excerpt=String(article.summary||'').replace(/\\s+/g,' ').trim();
-  return '<article class="entertainment-post-card" role="button" tabindex="0" data-entertainment-article="'+escapeHTML(article.id||'')+'">'+image+'<div class="entertainment-post-copy"><div class="entertainment-post-meta"><span>'+escapeHTML(article.category||'MATÉRIA ESPECIAL')+'</span>'+(dateText?'<time>'+escapeHTML(dateText)+'</time>':'')+'</div><h3>'+escapeHTML(article.title)+'</h3>'+(article.author?'<p class="entertainment-byline">Por '+escapeHTML(article.author)+'</p>':'')+'<p class="entertainment-post-excerpt">'+escapeHTML(excerpt.slice(0,230))+(excerpt.length>230?'…':'')+'</p><span class="entertainment-read-more">LER MATÉRIA COMPLETA ↗</span></div></article>';
+  const image=article.image&&/^https?:\/\//i.test(article.image)?'<div class="entertainment-post-image"><img src="'+escapeHTML(article.image)+'" alt="'+escapeHTML(article.title)+'" loading="lazy"></div>':'<div class="entertainment-post-image entertainment-no-image">NOV.B.L · ENTRETENIMENTO</div>';
+  const excerpt=String(article.summary||'') .replace(/\s+/g,' ').trim();
+  return '<article class="entertainment-post-card" role="button" tabindex="0" data-entertainment-article="'+escapeHTML(article.id||'')+'">'+image+'<div class="entertainment-post-copy"><div class="entertainment-post-meta"><span>'+escapeHTML(article.country||'MATÉRIA ESPECIAL')+'</span>'+(dateText?'<time>'+escapeHTML(dateText)+'</time>':'')+'</div><h3>'+escapeHTML(article.title)+'</h3>'+(article.author?'<p class="entertainment-byline">Por '+escapeHTML(article.author)+'</p>':'')+'<p class="entertainment-post-excerpt">'+escapeHTML(excerpt.slice(0,230))+(excerpt.length>230?'…':'')+'</p><span class="entertainment-read-more">LER MATÉRIA COMPLETA ↗</span></div></article>';
  }).join('');
  root.querySelectorAll('[data-entertainment-article]').forEach(card=>{
   const open=()=>{const article=articles.find(x=>String(x.id)===card.dataset.entertainmentArticle);if(article)openEntertainmentArticle(article)};
@@ -909,13 +909,13 @@ function openEntertainmentArticle(article){
  const view=document.getElementById('entertainmentArticleView');if(!view)return;
  const date=article.date?new Date(article.date):null;
  const dateText=date&&!isNaN(date)?date.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'';
- document.getElementById('entArticleCategory').textContent=article.category||'ENTRETENIMENTO';
+ document.getElementById('entArticleCategory').textContent=article.country||'ENTRETENIMENTO';
  document.getElementById('entArticleTitle').textContent=article.title||'';
  document.getElementById('entArticleAuthor').textContent=article.author?'Por '+article.author:'Novidades do Mundinho BL';
  document.getElementById('entArticleDate').textContent=dateText;
- const img=document.getElementById('entArticleImage');if(article.image&&/^https?:\\/\\//i.test(article.image)){img.src=article.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+ const img=document.getElementById('entArticleImage');if(article.image&&/^https?:\/\//i.test(article.image)){img.src=article.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
  const body=document.getElementById('entArticleBody');
- body.innerHTML=String(article.summary||'').split(/\\n\\s*\\n/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+escapeHTML(p).replace(/\\n/g,'<br>')+'</p>').join('');
+ body.innerHTML=String(article.summary||'') .split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+escapeHTML(p).replace(/\n/g,'<br>')+'</p>').join('');
  view.hidden=false;document.body.classList.add('ent-article-open');
  history.pushState({entertainmentArticle:true},'', '#materia-'+encodeURIComponent(article.id||''));
  window.scrollTo(0,0);
@@ -1409,7 +1409,7 @@ loadTpop();
  function clearEditor(){
   $('adminContentForm').reset();$('adminContentId').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
  }
- function updateColumnistField(){$('adminColumnistField').hidden=$('adminCategory').value.trim().toUpperCase()!=='ENTRETENIMENTO ASIÁTICO';}
+ function updateColumnistField(){const editorial=$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO';$('adminColumnistField').hidden=!editorial;const countryLabel=document.querySelector('label[for="adminCountry"]');if(countryLabel)countryLabel.textContent=editorial?'Tipo de matéria':'País';$('adminCountry').placeholder=editorial?'Crítica, Opinião, Análise, Especial...':'TAILÂNDIA';}
  $('adminCategory').addEventListener('input',updateColumnistField);
  $('adminClear').addEventListener('click',clearEditor);
  $('adminContentType').addEventListener('change',()=>{const agenda=$('adminContentType').value==='agenda';$('adminDateField').hidden=!agenda;$('adminPlatformField').hidden=!agenda});
