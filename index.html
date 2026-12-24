@@ -540,7 +540,8 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      <div class="tpop-music-heading"><span>♫ PLAYLIST DO MUNDINHO</span><h3>Para dar play hoje</h3><p>Uma descoberta tailandesa para entrar no seu repeat.</p></div>
      <div class="tpop-music-grid">
       <article class="tpop-track-card"><span class="tpop-track-label">MÚSICA DO DIA</span><div class="tpop-track-content"><img id="tpopDailyImage" alt="" hidden><div><h4 id="tpopDailyTitle">A música de hoje</h4><p id="tpopDailyArtist"></p><p id="tpopDailyByline" class="tpop-track-byline"></p><a id="tpopDailyLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
-      <article class="tpop-track-card tpop-track-recommendation"><span class="tpop-track-label">INDICAÇÃO MUSICAL</span><div class="tpop-track-content"><img id="tpopRecommendImage" alt="" hidden><div><h4 id="tpopRecommendTitle">Uma indicação para conhecer</h4><p id="tpopRecommendArtist"></p><a id="tpopRecommendLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
+      <article class="tpop-track-card tpop-track-recommendation"><span class="tpop-track-label">INDICAÇÃO MUSICAL 1</span><div class="tpop-track-content"><img id="tpopRecommendImage" alt="" hidden><div><h4 id="tpopRecommendTitle">Uma indicação para conhecer</h4><p id="tpopRecommendArtist"></p><p id="tpopRecommendByline" class="tpop-track-byline"></p><a id="tpopRecommendLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
+      <article class="tpop-track-card tpop-track-recommendation"><span class="tpop-track-label">INDICAÇÃO MUSICAL 2</span><div class="tpop-track-content"><img id="tpopRecommend2Image" alt="" hidden><div><h4 id="tpopRecommend2Title">Mais uma descoberta para conhecer</h4><p id="tpopRecommend2Artist"></p><p id="tpopRecommend2Byline" class="tpop-track-byline"></p><a id="tpopRecommend2Link" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>OUVIR NO SPOTIFY ↗</a></div></div></article>
      </div>
     </section>
     <div class="tpop-editorial">
@@ -750,13 +751,18 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
      </div>
     </section>
     <section id="adminTabMusic" hidden>
-       <div class="admin-panel"><h4>♫ Música do dia e indicação musical</h4><p class="admin-help">Cadastre duas faixas, envie as capas e cole os links diretos do Spotify.</p>
+       <div class="admin-panel"><h4>♫ Música do dia e indicações musicais</h4><p class="admin-help">Cadastre a música do dia e duas indicações independentes. Cada publicação tem seus próprios campos, capa e botão de salvar.</p>
         <h5>Música do dia</h5><div class="admin-grid">
          <div class="admin-field"><label for="setTpopDailyTitle">Nome da música</label><input id="setTpopDailyTitle" maxlength="140"></div><div class="admin-field"><label for="setTpopDailyArtist">Artista</label><input id="setTpopDailyArtist" maxlength="120"></div><div class="admin-field"><label for="setTpopDailyByline">Indicação de</label><input id="setTpopDailyByline" maxlength="100" placeholder="Nome de quem está indicando a música"></div><div class="admin-field"><label for="setTpopDailyLink">Link do Spotify</label><input id="setTpopDailyLink" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopDailyImageFile">Capa</label><input id="setTpopDailyImageFile" type="file" accept="image/*"><small id="setTpopDailyImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopDailyImagePreview"></div></div>
         </div><h5>Indicação musical</h5><div class="admin-grid">
-         <div class="admin-field"><label for="setTpopRecommendTitle">Nome da música</label><input id="setTpopRecommendTitle" maxlength="140"></div><div class="admin-field"><label for="setTpopRecommendArtist">Artista</label><input id="setTpopRecommendArtist" maxlength="120"></div><div class="admin-field"><label for="setTpopRecommendLink">Link do Spotify</label><input id="setTpopRecommendLink" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopRecommendImageFile">Capa</label><input id="setTpopRecommendImageFile" type="file" accept="image/*"><small id="setTpopRecommendImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopRecommendImagePreview"></div></div>
-        </div><div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopDailyMusic">Salvar somente Música do Dia</button></div><div class="admin-status" id="tpopDailyMusicStatus" role="status"></div>
-        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopRecommendedMusic">Salvar somente Indicação Musical</button></div><div class="admin-status" id="tpopRecommendedMusicStatus" role="status"></div></div>
+         <div class="admin-field"><label for="setTpopRecommendTitle">Nome da música</label><input id="setTpopRecommendTitle" maxlength="140"></div><div class="admin-field"><label for="setTpopRecommendArtist">Artista</label><input id="setTpopRecommendArtist" maxlength="120"></div><div class="admin-field"><label for="setTpopRecommendByline">Indicação de</label><input id="setTpopRecommendByline" maxlength="100" placeholder="Nome de quem está indicando a música"></div><div class="admin-field"><label for="setTpopRecommendLink">Link do Spotify</label><input id="setTpopRecommendLink" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopRecommendImageFile">Capa</label><input id="setTpopRecommendImageFile" type="file" accept="image/*"><small id="setTpopRecommendImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopRecommendImagePreview"></div></div>
+        </div>
+        <h5>Segunda indicação musical</h5><div class="admin-grid">
+         <div class="admin-field"><label for="setTpopRecommend2Title">Nome da música</label><input id="setTpopRecommend2Title" maxlength="140"></div><div class="admin-field"><label for="setTpopRecommend2Artist">Artista</label><input id="setTpopRecommend2Artist" maxlength="120"></div><div class="admin-field"><label for="setTpopRecommend2Byline">Indicação de</label><input id="setTpopRecommend2Byline" maxlength="100" placeholder="Nome de quem está indicando a música"></div><div class="admin-field"><label for="setTpopRecommend2Link">Link do Spotify</label><input id="setTpopRecommend2Link" type="url" placeholder="https://open.spotify.com/track/..."></div><div class="admin-field"><label for="setTpopRecommend2ImageFile">Capa</label><input id="setTpopRecommend2ImageFile" type="file" accept="image/*"><small id="setTpopRecommend2ImageName" class="admin-help">Escolha uma imagem da galeria.</small><div id="setTpopRecommend2ImagePreview"></div></div>
+        </div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopDailyMusic">Salvar somente Música do Dia</button></div><div class="admin-status" id="tpopDailyMusicStatus" role="status"></div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopRecommendedMusic">Salvar somente Indicação Musical 1</button></div><div class="admin-status" id="tpopRecommendedMusicStatus" role="status"></div>
+        <div class="admin-actions"><button class="admin-btn" type="button" id="saveTpopRecommended2Music">Salvar somente Indicação Musical 2</button></div><div class="admin-status" id="tpopRecommended2MusicStatus" role="status"></div></div>
        </div>
 
     </section>
@@ -1520,7 +1526,7 @@ loadTpop();
   brandShine:true,brandShineSpeed:'2.6',coverTitle:'',coverText:'A cada mês, uma nova história, um novo talento ou um ship que merece estar na capa.',coverImage:'',weeklyCoverPeriod:'CAPA DA SEMANA',weeklyCoverType:'DESTAQUE DA SEMANA',weeklyCoverTitle:'O que movimentou o mundinho BL nesta semana.',weeklyCoverText:'Uma seleção especial com os assuntos que marcaram os últimos dias.',weeklyCoverImage:'',weeklyCoverTextColor:'#ffffff',coverArchive:[],frontHighlights:[],
   colorPrimary:'#3158d8',colorSecondary:'#7652d8',colorBackground:'#f7f8ff',colorText:'#171b3b',
   filmingTitle:'BLs em gravação',companiesTitle:'Empresas no nosso radar',tpopTitle:'O som tailandês está no repeat.',
-  tpopDailyMusic:{title:'',artist:'',link:'',image:''},tpopRecommendedMusic:{title:'',artist:'',link:'',image:''},
+  tpopDailyMusic:{title:'',artist:'',byline:'',link:'',image:''},tpopRecommendedMusic:{title:'',artist:'',byline:'',link:'',image:''},tpopRecommended2Music:{title:'',artist:'',byline:'',link:'',image:''},
   awardsTitle:'Prêmios do Mundinho BL',creatorsTitle:'Creators BL Brasil',agendaTitle:'Agenda de Lançamentos BL',
   footerText:'Um portal feito por fãs, para quem acompanha cada novidade.',
   creatorsCovers:[{period:'DESTAQUE DO MÊS',category:'CREATOR EM DESTAQUE',title:'Creators BL Brasil',text:'As vozes que movimentam o nosso mundinho.',image:'',link:''},{period:'CAPA ESPECIAL',category:'ESCOLHA DA REDAÇÃO',title:'Uma história para contar',text:'Uma vitrine livre para o próximo destaque.',image:'',link:''}],
@@ -1585,7 +1591,7 @@ function applySiteSettings(cfg){
   const tpopTitle=document.querySelector('#tpop .tpop h2');if(tpopTitle&&v.tpopIntroTitle)tpopTitle.textContent=v.tpopIntroTitle;
   const tpopText=document.querySelector('#tpop .tpop p');if(tpopText&&v.tpopIntroText)tpopText.textContent=v.tpopIntroText;
   const tpopCover=document.querySelector('#tpop .tpop-cover');if(tpopCover){const image=v.tpopIntroImage||'';tpopCover.style.backgroundImage=image?'linear-gradient(135deg,#10153b66,#36206c55),url("'+image.replace(/"/g,'%22')+'")':'radial-gradient(circle at 85% 18%,#b5aaff88 0 9%,transparent 10%),linear-gradient(145deg,#7187ed,#6745c5 58%,#a36be2)';tpopCover.style.backgroundSize=image?'cover':'auto';tpopCover.style.backgroundPosition='center';}
-  renderTpopMusic(v.tpopDailyMusic||{},v.tpopRecommendedMusic||{});
+  renderTpopMusic(v.tpopDailyMusic||{},v.tpopRecommendedMusic||{},v.tpopRecommended2Music||{});
   renderCreatorsCovers(v.creatorsCovers||defaultSiteSettings.creatorsCovers);
   const sectionIds={interviews:'paises',filming:'gravacoes',companies:'empresas',tpop:'tpop',awards:'premios',creators:'creators',agenda:'agenda'};
   Object.entries(sectionIds).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.hidden=v.sections[key]===false;});
@@ -1603,7 +1609,7 @@ function applySiteSettings(cfg){
    $('setCoverTextColor').value=siteSettings.coverTextColor||'#ffffff';$('setWeeklyCoverPeriod').value=siteSettings.weeklyCoverPeriod||'CAPA DA SEMANA';$('setWeeklyCoverType').value=siteSettings.weeklyCoverType||'DESTAQUE DA SEMANA';$('setWeeklyCoverTitle').value=siteSettings.weeklyCoverTitle||'';$('setWeeklyCoverText').value=siteSettings.weeklyCoverText||'';$('setWeeklyCoverImage').value=siteSettings.weeklyCoverImage||'';$('setWeeklyCoverTextColor').value=siteSettings.weeklyCoverTextColor||'#ffffff';
    $('setTpopIntroTitle').value=siteSettings.tpopIntroTitle||'O som tailandês está no repeat.';
    $('setTpopIntroText').value=siteSettings.tpopIntroText||'Com música nova, grupos em ascensão, artistas solo, videoclipes, charts e palcos pelo mundo. Aqui o T-Pop ganha uma editoria própria, com notícias em português e radar de artistas.';
-   [['Daily',siteSettings.tpopDailyMusic||{}],['Recommend',siteSettings.tpopRecommendedMusic||{}]].forEach(([p,x])=>{['Title','Artist','Link'].forEach(f=>{$('setTpop'+p+f).value=x[f.toLowerCase()]||'';});$('setTpop'+p+'ImageName').textContent=x.image?'Imagem já cadastrada. Escolha outra para substituir.':'Nenhuma imagem selecionada.';if(p==='Daily')$('setTpopDailyByline').value=x.byline||'';});
+   [['Daily',siteSettings.tpopDailyMusic||{}],['Recommend',siteSettings.tpopRecommendedMusic||{}],['Recommend2',siteSettings.tpopRecommended2Music||{}]].forEach(([p,x])=>{['Title','Artist','Byline','Link'].forEach(f=>{$('setTpop'+p+f).value=x[f.toLowerCase()]||'';});$('setTpop'+p+'ImageName').textContent=x.image?'Imagem já cadastrada. Escolha outra para substituir.':'Nenhuma imagem selecionada.';});
    const cc=Array.isArray(siteSettings.creatorsCovers)?siteSettings.creatorsCovers:defaultSiteSettings.creatorsCovers;
    cc.forEach((item,i)=>{const n=i+1;$('setCreatorsCover'+n+'Period').value=item.period||'';$('setCreatorsCover'+n+'Category').value=item.category||'';$('setCreatorsCover'+n+'Title').value=item.title||'';$('setCreatorsCover'+n+'Text').value=item.text||'';$('setCreatorsCover'+n+'Link').value=item.link||'';$('setCreatorsCover'+n+'ImageName').textContent=item.image?'Imagem atual salva. Escolha outra para substituir.':'Escolha uma foto da galeria (máx. 50 MB).';$('setCreatorsCover'+n+'ImagePreview').innerHTML=item.image?'<img src="'+escape(item.image)+'" alt="Prévia da capa '+n+'" style="display:block;width:100%;max-width:240px;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px">':'';});
    $('setTpopIntroImageName').textContent=siteSettings.tpopIntroImage?'Imagem atual salva. Escolha outra para substituir.':'Escolha uma foto da galeria do celular ou computador (máx. 50 MB).';
@@ -1682,26 +1688,27 @@ async function saveEditorialSection(prefix,statusId){
    statusEl.textContent=prefix==='tpop'?'Destaques do T-Pop salvos e publicados!':'Destaques do Creators Brasil salvos e publicados!';
   }catch(err){statusEl.textContent=err.message||'Não foi possível salvar esta editoria.';}
  }
- function renderTpopMusic(daily,recommended){
-  [['Daily',daily],['Recommend',recommended]].forEach(([p,x])=>{const title=$('tpop'+p+'Title'),artist=$('tpop'+p+'Artist'),link=$('tpop'+p+'Link'),img=$('tpop'+p+'Image');title.textContent=x.title||'Uma descoberta para hoje';artist.textContent=x.artist||'Artista a descobrir';const byline=$('tpop'+p+'Byline');if(byline)byline.textContent=x.byline?'Indicação de '+x.byline:'';const valid=/^https:\/\/open\.spotify\.com\/(track|album|playlist)\//i.test(x.link||'');link.href=valid?x.link:'https://open.spotify.com/';link.hidden=!valid;if(x.image){img.src=x.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true;}});
+ function renderTpopMusic(daily,recommended,recommended2){
+  [['Daily',daily],['Recommend',recommended],['Recommend2',recommended2]].forEach(([p,x])=>{x=x||{};const title=$('tpop'+p+'Title'),artist=$('tpop'+p+'Artist'),link=$('tpop'+p+'Link'),img=$('tpop'+p+'Image');title.textContent=x.title||'Uma descoberta para hoje';artist.textContent=x.artist||'Artista a descobrir';const byline=$('tpop'+p+'Byline');if(byline)byline.textContent=x.byline?'Indicação de '+x.byline:'';const valid=/^https:\/\/open\.spotify\.com\/(track|album|playlist)\//i.test(x.link||'');link.href=valid?x.link:'https://open.spotify.com/';link.hidden=!valid;if(x.image){img.src=x.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true;}});
  }
- ['Daily','Recommend'].forEach(p=>{$('setTpop'+p+'ImageFile').addEventListener('change',()=>{const input=$('setTpop'+p+'ImageFile'),file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>50*1024*1024){status('tpopMusicStatus','Escolha uma imagem válida de até 50 MB.');input.value='';return;}$('setTpop'+p+'ImageName').textContent='Foto selecionada: '+file.name;$('setTpop'+p+'ImagePreview').innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="Prévia da capa" style="width:110px;height:110px;object-fit:cover;border-radius:9px;margin-top:8px">';});});
+ ['Daily','Recommend','Recommend2'].forEach(p=>{$('setTpop'+p+'ImageFile').addEventListener('change',()=>{const input=$('setTpop'+p+'ImageFile'),file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>50*1024*1024){status('tpopMusicStatus','Escolha uma imagem válida de até 50 MB.');input.value='';return;}$('setTpop'+p+'ImageName').textContent='Foto selecionada: '+file.name;$('setTpop'+p+'ImagePreview').innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="Prévia da capa" style="width:110px;height:110px;object-fit:cover;border-radius:9px;margin-top:8px">';});});
  async function saveTpopMusicItem(prefix,key,statusId){
   const out=$(statusId);out.textContent='Salvando…';
   try{
    const cfg={...siteSettings},prev=cfg[key]||{},file=$('setTpop'+prefix+'ImageFile').files?.[0],link=$('setTpop'+prefix+'Link').value.trim();
    if(link&&!/^https:\/\/open\.spotify\.com\/(track|album|playlist)\//i.test(link))throw new Error('Use um link de faixa, álbum ou playlist do Spotify.');
    const item={...prev,title:$('setTpop'+prefix+'Title').value.trim(),artist:$('setTpop'+prefix+'Artist').value.trim(),link,image:file?await uploadImage(file):(prev.image||'')};
-   if(prefix==='Daily')item.byline=$('setTpopDailyByline').value.trim();
+   item.byline=$('setTpop'+prefix+'Byline').value.trim();
    cfg[key]=item;
    await api('site_settings?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',settings:cfg,updated_at:new Date().toISOString()})});
-   siteSettings=cfg;renderTpopMusic(cfg.tpopDailyMusic||{},cfg.tpopRecommendedMusic||{});
+   siteSettings=cfg;renderTpopMusic(cfg.tpopDailyMusic||{},cfg.tpopRecommendedMusic||{},cfg.tpopRecommended2Music||{});
    if(file){$('setTpop'+prefix+'ImageFile').value='';$('setTpop'+prefix+'ImageName').textContent='Imagem salva.';$('setTpop'+prefix+'ImagePreview').innerHTML='';}
    out.textContent='Salvo! Esta publicação foi atualizada sem alterar a outra.';
   }catch(err){out.textContent=err.message||'Não foi possível salvar esta música.';}
  }
  $('saveTpopDailyMusic').addEventListener('click',()=>saveTpopMusicItem('Daily','tpopDailyMusic','tpopDailyMusicStatus'));
  $('saveTpopRecommendedMusic').addEventListener('click',()=>saveTpopMusicItem('Recommend','tpopRecommendedMusic','tpopRecommendedMusicStatus'));
+ $('saveTpopRecommended2Music').addEventListener('click',()=>saveTpopMusicItem('Recommend2','tpopRecommended2Music','tpopRecommended2MusicStatus'));
  const tpopIntroFile=$('setTpopIntroImageFile');
  tpopIntroFile.addEventListener('change',()=>{
   const file=tpopIntroFile.files?.[0];if(!file)return;
