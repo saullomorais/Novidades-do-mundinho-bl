@@ -441,20 +441,28 @@ def main():
         except Exception as exc:
             print(f"Feed direto indisponível ({source}): {exc}")
 
-    # Divide as buscas do Google em oito grupos. Como a automação roda a cada
-    # três horas, todas as consultas são cobertas ao longo de 24 horas sem
-    # disparar dezenas de requisições em sequência em cada execução.
-    slot = int(datetime.now(timezone.utc).timestamp() // (3 * 60 * 60)) % 8
-    selected_queries = [(i, item) for i, item in enumerate(QUERIES) if i % 8 == slot]
-    print(f"Grupo de buscas {slot + 1}/8: {len(selected_queries)} consultas.")
+    # Divide as buscas em dois grupos: com a execução a cada três horas,
+    # todas as consultas são repetidas a cada seis horas (antes: 24 horas).
+    # Os feeds diretos continuam sendo consultados em TODA execução.
+    slot = int(datetime.now(timezone.utc).timestamp() // (3 * 60 * 60)) % 2
+    selected_queries = [(i, item) for i, item in enumerate(QUERIES) if i % 2 == slot]
+    print(f"Grupo de buscas {slot + 1}/2: {len(selected_queries)} consultas; cobertura completa a cada 6 horas.")
+    query_success = 0
+    query_failures = 0
     for index, (query, country, category) in selected_queries:
         try:
             url = BASE.format(urllib.parse.quote(query))
-            for article in fetch_url(url, country, category, "Google Notícias"):
+            results = fetch_url(url, country, category, "Google Notícias")
+            before = len(found)
+            for article in results:
                 found.setdefault(article["url"], article)
+            query_success += 1
+            print(f"Busca OK [{category}/{country}]: {len(results)} resultados, {len(found) - before} links novos.")
             time.sleep(1.2)
         except Exception as exc:
-            print(f"Busca indisponível ({query}): {exc}")
+            query_failures += 1
+            print(f"Busca indisponível [{category}/{country}] ({query}): {exc}")
+    print(f"Resumo das buscas: {query_success} consultas concluídas; {query_failures} falhas; {len(found)} notícias únicas coletadas.");
 
     # Preserva os dados anteriores para que uma falha temporária da fonte
     # não apague imagens já publicadas nem traduções existentes.
