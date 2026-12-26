@@ -469,25 +469,26 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
 }
 
 /* INTERAÇÕES DAS PUBLICAÇÕES DA PREMIAÇÃO */
-#awardContent .award-social{position:relative;z-index:2;display:grid;gap:8px;margin-top:9px}
-#awardContent .award-like-btn{justify-self:start;border:1px solid #ffffff8c;background:#ffffff20;color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;cursor:pointer;backdrop-filter:blur(8px)}
-#awardContent .award-like-btn.liked{background:#fff;color:#b52d75;border-color:#fff}
-#awardContent .award-comments{width:100%;color:#fff}
-#awardContent .award-comments summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;border:1px solid #ffffff80;background:#ffffff20;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;backdrop-filter:blur(8px)}
+#awardContent .award-social{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;margin:14px 0 4px;padding:13px 14px;background:linear-gradient(110deg,#f0f1ff,#f7f1ff);border:1px solid #e0defb;border-radius:12px}
+#awardContent .award-like-btn{justify-self:start;border:1px solid #c9c6f3;background:#fff;color:#4437a8;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:850;cursor:pointer}
+#awardContent .award-like-btn.liked{background:#fce8f1;color:#b52d75;border-color:#efbfd5}
+#awardContent .award-comments{width:100%;color:#34315e}
+#awardContent .award-comments summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;border:1px solid #c9c6f3;background:#fff;color:#4437a8;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:850}
 #awardContent .award-comments[open] summary{margin-bottom:8px}
-#awardContent .award-comment-list{display:grid;gap:6px;max-height:115px;overflow:auto}
-#awardContent .award-comment{padding:8px 10px;background:#ffffffed;color:#29264b;border-radius:9px}
+#awardContent .award-comment-list{display:grid;gap:6px;max-height:180px;overflow:auto}
+#awardContent .award-comment{padding:9px 11px;background:#fff;color:#29264b;border:1px solid #e5e3fa;border-radius:9px}
 #awardContent .award-comment strong{font:800 11px system-ui}
 #awardContent .award-comment time{float:right;font-size:9px;color:#777}
 #awardContent .award-comment p{margin:4px 0 0;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
-#awardContent .award-comments-empty{font-size:11px;color:#fff}
+#awardContent .award-comments-empty{font-size:11px;color:#55517c}
 #awardContent .award-comment-form{display:grid;gap:6px;margin-top:8px}
-#awardContent .award-comment-form input,#awardContent .award-comment-form textarea{width:100%;border:1px solid #ffffff90;border-radius:8px;padding:9px;background:#ffffffed;color:#252448;font:12px system-ui}
+#awardContent .award-comment-form input,#awardContent .award-comment-form textarea{width:100%;border:1px solid #d8d5f3;border-radius:8px;padding:9px;background:#fff;color:#252448;font:12px system-ui}
 #awardContent .award-comment-form textarea{min-height:54px;resize:vertical}
 #awardContent .award-emoji-row{display:flex;flex-wrap:wrap;gap:5px}
-#awardContent .award-emoji-row button{border:1px solid #ffffff70;background:#ffffff25;border-radius:7px;padding:4px 7px;font-size:17px;cursor:pointer}
-#awardContent .award-comment-send{justify-self:start;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#4437a8;font-weight:850;cursor:pointer}
-#awardContent .award-comment-status{font-size:10px;color:#fff}
+#awardContent .award-emoji-row button{border:1px solid #d8d5f3;background:#fff;border-radius:7px;padding:4px 7px;font-size:17px;cursor:pointer}
+#awardContent .award-comment-send{justify-self:start;border:0;border-radius:8px;padding:8px 12px;background:#4437a8;color:#fff;font-weight:850;cursor:pointer}
+#awardContent .award-comment-status{font-size:10px;color:#55517c}
+@media(max-width:600px){#awardContent .award-social{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -1318,11 +1319,13 @@ function renderAwardDetails(){
       const countryMatch=rawDetail.match(/\[\[PAIS:([^\]]+)\]\]/i);
       const country=countryMatch?countryMatch[1]:'';
       const detail=rawDetail.replace(/\[\[PAIS:[^\]]+\]\]\s*/i,'').trim();
-      return '<article class="nominee-card" data-award-post="'+escapeHTML(n.id)+'"><div class="nominee-photo">'+photo+'</div><div class="nominee-copy">'+(country?'<span class="award-country">'+escapeHTML(country)+'</span>':'')+'<strong>'+escapeHTML(n.name)+'</strong>'+(detail?'<small>'+escapeHTML(detail)+'</small>':'')+(voting?'<small>Votos: '+(awardResults[n.id]||0)+'</small>':'')+(votingOpen?'<button class="award-vote-btn" type="button" data-category="'+escapeHTML(category.id)+'" data-nominee="'+escapeHTML(n.id)+'">Votar</button>':'')+'<div class="award-social"><button type="button" class="award-like-btn" data-award-like="'+escapeHTML(n.id)+'">♡ <span>0</span> Curtir</button><details class="award-comments" data-award-comments="'+escapeHTML(n.id)+'"><summary>💬 Comentários</summary><div class="award-comment-list"></div><form class="award-comment-form" data-award-comment-form="'+escapeHTML(n.id)+'"><input name="author" maxlength="40" required placeholder="Seu apelido"><div class="award-emoji-row">'+['😍','🥹','❤️','🔥','👏','✨','💜','😂'].map(emoji=>'<button type="button" data-award-emoji="'+emoji+'" aria-label="Inserir '+emoji+'">'+emoji+'</button>').join('')+'</div><textarea name="body" maxlength="1200" required placeholder="Deixe seu comentário..."></textarea><button class="award-comment-send" type="submit">Comentar 💜</button><small class="award-comment-status" aria-live="polite"></small></form></details></div></div></article>';
+      return '<article class="nominee-card" data-award-post="'+escapeHTML(n.id)+'"><div class="nominee-photo">'+photo+'</div><div class="nominee-copy">'+(country?'<span class="award-country">'+escapeHTML(country)+'</span>':'')+'<strong>'+escapeHTML(n.name)+'</strong>'+(detail?'<small>'+escapeHTML(detail)+'</small>':'')+(voting?'<small>Votos: '+(awardResults[n.id]||0)+'</small>':'')+(votingOpen?'<button class="award-vote-btn" type="button" data-category="'+escapeHTML(category.id)+'" data-nominee="'+escapeHTML(n.id)+'">Votar</button>':'')+'</div></article>';
     }).join('');
-    return '<article class="award-category"><span class="award-status">DESTAQUE DO ANO</span><h3>'+escapeHTML(category.name)+'</h3>'+(category.description?'<p>'+escapeHTML(category.description)+'</p>':'')+'<div class="nominee-grid">'+(winnersHTML||'<div class="award-message">Destaques em breve.</div>')+'</div></article>';
+    const socialId=winners[0]?.id;
+    const socialHTML=socialId?'<div class="award-social" data-award-post="'+escapeHTML(socialId)+'"><button type="button" class="award-like-btn" data-award-like="'+escapeHTML(socialId)+'">♡ <span>0</span> Curtir</button><details class="award-comments" data-award-comments="'+escapeHTML(socialId)+'"><summary>💬 Comentários</summary><div class="award-comment-list"></div><form class="award-comment-form" data-award-comment-form="'+escapeHTML(socialId)+'"><input name="author" maxlength="40" required placeholder="Seu apelido"><div class="award-emoji-row">'+['😍','🥹','❤️','🔥','👏','✨','💜','😂'].map(emoji=>'<button type="button" data-award-emoji="'+emoji+'" aria-label="Inserir '+emoji+'">'+emoji+'</button>').join('')+'</div><textarea name="body" maxlength="1200" required placeholder="Deixe seu comentário sobre esta categoria..."></textarea><button class="award-comment-send" type="submit">Comentar 💜</button><small class="award-comment-status" aria-live="polite"></small></form></details></div>':'';
+    return '<article class="award-category"><span class="award-status">DESTAQUE DO ANO</span><h3>'+escapeHTML(category.name)+'</h3>'+(category.description?'<p>'+escapeHTML(category.description)+'</p>':'')+'<div class="nominee-grid">'+(winnersHTML||'<div class="award-message">Destaques em breve.</div>')+'</div>'+socialHTML+'</article>';
   }).join('');
-  awardContent.querySelectorAll('[data-award-post]').forEach(loadAwardPostLikes);
+  awardContent.querySelectorAll('.award-social[data-award-post]').forEach(loadAwardPostLikes);
   if(votingOpen)awardContent.querySelectorAll('.award-vote-btn').forEach(button=>button.addEventListener('click',()=>submitAwardVote(button)));
 }
 async function loadAwardPostLikes(card){
