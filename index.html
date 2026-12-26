@@ -1012,19 +1012,17 @@ function renderTpopNews(articles){
   const items=(articles||[]).filter(a=>String(a.category||'').toUpperCase().replace(/[^A-Z]/g,'').includes('TPOP'))
     .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,8);
   if(!items.length){grid.innerHTML='<div class="tpop-empty">As próximas notícias musicais aparecerão aqui assim que forem encontradas pelas fontes monitoradas. ♡</div>';return;}
-  grid.innerHTML=items.map(a=>{
+  grid.innerHTML=items.map((a,itemIndex)=>{
     const date=a.date?new Date(a.date).toLocaleDateString('pt-BR',{timeZone:'UTC'}):'Atualização recente';
     const url=typeof a.url==='string'&&a.url.startsWith('https://')?a.url:'#';
     const image=a.image&&/^https:\/\//i.test(a.image)?a.image:'';
     const gallery=(Array.isArray(a.gallery)?a.gallery:[]).filter(x=>typeof x==='string'&&/^https:\/\//i.test(x));
     const photos=[...new Set([...(image?[image]:[]),...gallery])];
-    const visual=photos.length>1?'<div class="news-carousel tpop-news-carousel" data-tpop-carousel><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(a.title||'Foto da publicação T-Pop')+'" loading="lazy" referrerpolicy="no-referrer"><div class="news-carousel-controls"><button type="button" data-tpop-prev aria-label="Foto anterior">‹</button><button type="button" data-tpop-next aria-label="Próxima foto">›</button></div><span class="news-carousel-count">1 / '+photos.length+'</span></div>':photos.length?'<div class="tpop-news-image"><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(a.title||'Imagem da notícia T-Pop')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'';
+    const visual=photos.length>1?'<div class="news-carousel tpop-news-carousel" data-tpop-carousel data-tpop-index="'+itemIndex+'"><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(a.title||'Foto da publicação T-Pop')+'" loading="lazy" referrerpolicy="no-referrer"><div class="news-carousel-controls"><button type="button" data-tpop-prev aria-label="Foto anterior">‹</button><button type="button" data-tpop-next aria-label="Próxima foto">›</button></div><span class="news-carousel-count">1 / '+photos.length+'</span></div>':photos.length?'<div class="tpop-news-image"><img src="'+escapeHTML(photos[0])+'" alt="'+escapeHTML(a.title||'Imagem da notícia T-Pop')+'" loading="lazy" referrerpolicy="no-referrer"></div>':'';
     return '<article class="tpop-news-card">'+visual+'<div class="tpop-news-meta"><span class="tpop-news-tag">T-Pop</span><time>'+escapeHTML(date)+'</time></div><h4>'+escapeHTML(a.title||'Novidade musical')+'</h4><p>'+escapeHTML(a.summary||'Confira os detalhes na publicação original.')+'</p><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Ler na fonte original ↗</a></article>';
   }).join('');
   grid.querySelectorAll('[data-tpop-carousel]').forEach(carousel=>{
-    const card=carousel.closest('.tpop-news-card');
-    const title=card?.querySelector('h4')?.textContent||'';
-    const item=items.find(x=>String(x.title||'')===title);
+    const item=items[Number(carousel.dataset.tpopIndex)];
     const image=item?.image&&/^https:\/\//i.test(item.image)?item.image:'';
     const gallery=(Array.isArray(item?.gallery)?item.gallery:[]).filter(x=>typeof x==='string'&&/^https:\/\//i.test(x));
     const photos=[...new Set([...(image?[image]:[]),...gallery])];
