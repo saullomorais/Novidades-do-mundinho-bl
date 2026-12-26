@@ -1183,6 +1183,11 @@ async function loadAwards(){
   try{
     awardList=await supabaseRequest('awards?select=id,name,edition,description,status,starts_at,ends_at&status=in.(open,closed)&order=created_at.desc');
     if(!awardList.length){awardEdition.innerHTML='<option value="">Nenhuma edição publicada</option>';awardMessage('As premiações estão sendo preparadas. Em breve você poderá votar nos seus favoritos! ♡');return;}
+    awardList.sort((a,b)=>{
+      const ae=/\\[\\[PADRAO:MINHA_SELECAO\\]\\]/i.test(a.description||'')||/\\[\\[MODO:EDITORIAL\\]\\]/i.test(a.description||'');
+      const be=/\\[\\[PADRAO:MINHA_SELECAO\\]\\]/i.test(b.description||'')||/\\[\\[MODO:EDITORIAL\\]\\]/i.test(b.description||'');
+      return Number(be)-Number(ae);
+    });
     awardEdition.innerHTML=awardList.map(a=>'<option value="'+escapeHTML(a.id)+'">'+escapeHTML(a.name+' · '+a.edition)+'</option>').join('');
     await loadAwardDetails(awardEdition.value);
   }catch(error){console.error(error);awardEdition.innerHTML='<option value="">Indisponível</option>';awardMessage('Não foi possível carregar as premiações. Confira a configuração do banco e tente novamente.',true);}
@@ -1194,9 +1199,13 @@ async function loadAwardDetails(awardId){
     awardCategories=await supabaseRequest('award_categories?select=id,award_id,name,description,position&award_id=eq.'+encodeURIComponent(awardId)+'&order=position.asc');
     const categoryIds=awardCategories.map(c=>c.id);
     awardNominees=categoryIds.length?await supabaseRequest('award_nominees?select=id,category_id,name,detail,image_url,position&category_id=in.('+categoryIds.join(',')+')&order=position.asc'):[];
-    const results=await supabaseRequest('rpc/get_award_results',{method:'POST',body:JSON.stringify({p_award_id:awardId})});
     awardResults={};
-    (results||[]).forEach(r=>awardResults[r.nominee_id]=Number(r.total_votes||0));
+    const activeAward=awardList.find(a=>a.id===awardId);
+    const voting=!!(activeAward&&/\\[\\[MODO:VOTACAO\\]\\]/i.test(activeAward.description||''));
+    if(voting){
+      const results=await supabaseRequest('rpc/get_award_results',{method:'POST',body:JSON.stringify({p_award_id:awardId})});
+      (results||[]).forEach(r=>awardResults[r.nominee_id]=Number(r.total_votes||0));
+    }
     renderAwardDetails();
   }catch(error){console.error(error);awardMessage('Não foi possível carregar os indicados ou resultados. Verifique as permissões do banco.',true);}
 }
