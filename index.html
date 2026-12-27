@@ -714,7 +714,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9edff 0,transparent 32%),radi
         <div class="admin-field"><label for="adminContentType">Tipo</label><select id="adminContentType"><option value="post">Post / matéria</option><option value="news">Notícia</option><option value="agenda">Item da agenda</option></select></div>
         <div class="admin-field"><label for="adminTitleInput">Título</label><input id="adminTitleInput" maxlength="220" required></div>
         <div class="admin-field"><label for="adminSummary">Texto completo da matéria</label><textarea id="adminSummary" rows="12" placeholder="Escreva aqui a crítica, análise ou matéria completa. Separe os parágrafos com uma linha em branco."></textarea><small class="admin-help">Esse texto será exibido integralmente quando o leitor abrir a matéria. Na página principal aparece apenas uma chamada.</small></div>
-        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoFile">Enviar vídeo do dispositivo</label><input id="adminVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><small class="admin-help">Envie um arquivo MP4, WebM ou MOV de até 500 MB. O envio é feito em partes e pode continuar após uma queda de conexão.</small><label for="adminVideoUrl">Ou usar link do YouTube/Vimeo</label><input id="adminVideoUrl" type="url" placeholder="https://..."><small class="admin-help">Se enviar um arquivo, ele terá prioridade sobre o link.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
+        <div class="admin-field"><label for="adminImageUrl">Imagem principal (URL) ou envie uma foto</label><input id="adminImageUrl" type="url" placeholder="https://..."><input id="adminImageFile" type="file" accept="image/*"></div><div class="admin-field" id="adminVideoField"><label for="adminVideoUrl">Link do vídeo (YouTube ou Vimeo)</label><input id="adminVideoUrl" type="url" placeholder="https://youtube.com/watch?v=... ou https://vimeo.com/..."><small class="admin-help">Cole o link do vídeo. Ele será incorporado à matéria quando o leitor abrir a publicação. Não é necessário enviar arquivos de vídeo.</small></div><div class="admin-field"><label for="adminGalleryFiles">Carrossel de fotos (selecione várias imagens)</label><input id="adminGalleryFiles" type="file" accept="image/*" multiple><small class="admin-help">As fotos aparecem em sequência no post. Você pode adicionar mais imagens ao editar uma publicação.</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></div>
         <div class="admin-field"><label for="adminSource">Link da fonte (opcional)</label><input id="adminSource" type="url" placeholder="https://..."></div>
         <div class="admin-field" id="adminColumnistField" hidden><label for="adminColumnist">Nome do colunista / autor da matéria</label><input id="adminColumnist" maxlength="100" placeholder="Ex.: Saullo Morais"><small class="admin-help">Esse nome aparecerá como assinatura na publicação de Entretenimento.</small></div>
         <div class="admin-grid">
@@ -1582,7 +1582,7 @@ loadTpop();
  let editorGallery=[];
  function renderEditorGallery(){const root=$('adminGalleryPreview');if(!root)return;root.innerHTML=editorGallery.map((url,i)=>'<span style="display:inline-flex;flex-direction:column;gap:4px"><img src="'+escape(url)+'" alt="Foto '+(i+1)+'"><button type="button" data-gallery-remove="'+i+'">Remover</button></span>').join('');root.querySelectorAll('[data-gallery-remove]').forEach(b=>b.addEventListener('click',()=>{editorGallery.splice(Number(b.dataset.galleryRemove),1);renderEditorGallery()}));}
  function clearEditor(){
-  $('adminContentForm').reset();$('adminContentId').value='';$('adminVideoUrl').value='';$('adminVideoFile').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
+  $('adminContentForm').reset();$('adminContentId').value='';$('adminVideoUrl').value='';editorGallery=[];renderEditorGallery();$('adminEditorTitle').textContent='Nova publicação';$('adminColumnistField').hidden=true;status('adminEditorStatus','');
  }
  function updateColumnistField(){const editorial=$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO';$('adminColumnistField').hidden=!editorial;const countryLabel=document.querySelector('label[for="adminCountry"]');if(countryLabel)countryLabel.textContent=editorial?'Tipo de matéria':'País';$('adminCountry').placeholder=editorial?'Crítica, Opinião, Análise, Especial...':'TAILÂNDIA';}
  $('adminCategory').addEventListener('input',updateColumnistField);
@@ -1598,45 +1598,12 @@ loadTpop();
   if(error)throw error;
   return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
  }
- async function uploadVideo(file){
-  if(!file)return '';
-  if(!file.type.startsWith('video/'))throw new Error('Escolha um arquivo de vídeo.');
-  const maxVideoSize=500*1024*1024;
-  if(file.size>maxVideoSize)throw new Error('O vídeo ultrapassa o limite de 500 MB.');
-  if(!window.tus||!window.tus.Upload)throw new Error('O sistema de envio de vídeos não carregou. Atualize a página e tente novamente.');
-  const {data,error:sessionError}=await client.auth.getSession();
-  if(sessionError)throw sessionError;
-  const accessToken=data?.session?.access_token;
-  if(!accessToken)throw new Error('Sua sessão expirou. Entre novamente no painel.');
-  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
-  const path=session.user.id+'/videos/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
-  const projectId='lhqgcpahgonxpaabhpjy';
-  const endpoint='https://'+projectId+'.storage.supabase.co/storage/v1/upload/resumable';
-  status('adminEditorStatus','Preparando envio do vídeo…');
-  await new Promise((resolve,reject)=>{
-   const upload=new window.tus.Upload(file,{
-    endpoint,
-    retryDelays:[0,1000,3000,5000,10000,20000],
-    headers:{authorization:'Bearer '+accessToken,apikey:key},
-    metadata:{bucketName:'site-media',objectName:path,contentType:file.type,cacheControl:'3600'},
-    chunkSize:6*1024*1024,
-    onError:error=>reject(new Error('Falha no envio do vídeo: '+error.message)),
-    onProgress:(uploaded,total)=>status('adminEditorStatus','Enviando vídeo: '+Math.round(uploaded/total*100)+'%'),
-    onSuccess:()=>resolve()
-   });
-   upload.findPreviousUploads().then(previous=>{
-    if(previous.length)upload.resumeFromPreviousUpload(previous[0]);
-    upload.start();
-   }).catch(reject);
-  });
-  status('adminEditorStatus','Vídeo enviado! Salvando a matéria…');
-  return client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
- }
+
  async function saveContent(publish){
   const id=$('adminContentId').value,type=$('adminContentType').value;
   let image=$('adminImageUrl').value.trim();
   const file=$('adminImageFile').files[0];if(file)image=await uploadImage(file);
-  let video=$('adminVideoUrl').value.trim();const videoFile=$('adminVideoFile').files[0];if(videoFile)video=await uploadVideo(videoFile);
+  let video=$('adminVideoUrl').value.trim();
   for(const photo of Array.from($('adminGalleryFiles').files||[]))editorGallery.push(await uploadImage(photo));
   const row={type,title:$('adminTitleInput').value.trim(),published_at:publish?new Date().toISOString():null,summary:$('adminSummary').value.trim(),image_url:image,source_url:$('adminSource').value.trim()||null,country:$('adminCountry').value.trim()||null,category:$('adminCategory').value.trim()||null,release_date:$('adminDate').value||null,platform:$('adminPlatform').value.trim()||null,creator_handle:$('adminCategory').value.trim().toUpperCase()==='ENTRETENIMENTO ASIÁTICO'?($('adminColumnist').value.trim()||null):null,status:publish?'published':'draft',updated_at:new Date().toISOString()};
   if(!row.title)throw new Error('Informe um título.');
@@ -1658,7 +1625,7 @@ loadTpop();
  }
  function editItem(id){
   const x=manualItems.find(v=>v.id===id);if(!x)return;
-  $('adminContentId').value=x.id;$('adminVideoUrl').value=(siteSettings.postVideos||{})[x.id]||'';$('adminVideoFile').value='';editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
+  $('adminContentId').value=x.id;$('adminVideoUrl').value=(siteSettings.postVideos||{})[x.id]||'';editorGallery=(siteSettings.postGalleries||{})[x.id]||[];renderEditorGallery();$('adminGalleryFiles').value='';$('adminContentType').value=x.type;$('adminTitleInput').value=x.title||'';$('adminSummary').value=x.summary||'';$('adminImageUrl').value=x.image_url||'';$('adminSource').value=x.source_url||'';$('adminCountry').value=x.country||'';$('adminCategory').value=x.category||'';$('adminColumnist').value=x.creator_handle||'';updateColumnistField();$('adminDate').value=x.release_date||'';$('adminPlatform').value=x.platform||'';$('adminEditorTitle').textContent='Editar publicação';$('adminContentType').dispatchEvent(new Event('change'));document.querySelector('[data-admin-tab="editor"]').click();
  }
  async function deleteItem(id){if(!confirm('Excluir esta publicação?'))return;try{await api('site_content?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await loadManualItems();await publishManualContent()}catch(e){status('adminManageStatus',e.message)}}
  async function publishManualContent(){
