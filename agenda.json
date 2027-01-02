@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:49:48.304493+00:00",
+  "updatedAt": "2027-01-02T09:36:20.259359+00:00",
   "note": "Agenda atualizada automaticamente a partir de calendários especializados. Datas e plataformas podem mudar; confirme nos canais oficiais.",
   "titles": [
     {
@@ -37,6 +37,15 @@
       "source": "https://matchaandmeow.com/upcoming-bl-series/",
       "sourceName": "Matcha & Meow",
       "poster": "https://matchaandmeow.com/wp-content/uploads/2026/12/Utsukushii-Koto-poster.jpg"
+    },
+    {
+      "title": "Tsunami Lover",
+      "country": "China",
+      "date": "2027-01-08",
+      "platform": "A confirmar",
+      "source": "https://matchaandmeow.com/upcoming-bl-series/",
+      "sourceName": "Matcha & Meow",
+      "poster": "https://matchaandmeow.com/wp-content/uploads/2027/01/image-819x1024.png"
     },
     {
       "title": "Ore to Yuu-nii!",
